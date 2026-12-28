@@ -1,0 +1,32 @@
+\section{Why bounded-size subset tests fail}\label{ip:simplex}
+We return to the full range $-1\le\ell<p<1$. The algebraic obstruction of the preceding section refers to a fixed number of data. There is a different difficulty even for tests that can perform arbitrary nonalgebraic operations on a bounded number of samples.
+
+\begin{thm}\label{ip:arity}
+For every $k\ge1$ there are $O_{p,\ell}(k+1)$ planar samples with a prescribed minimizer at zero such that any at most $k$ samples admit an interpolant with that unique minimizer. All samples together are infeasible even after isometric embedding into an arbitrary real Hilbert space.
+\end{thm}
+The theorem concerns tests that check whether each small subset can be interpolated separately. It leaves room for global auxiliary variables. At the excluded lower-curvature endpoint $\ell=p$ the classical pairwise conditions suffice with a prescribed minimizer.
+
+\subsection{A short construction in growing dimension}
+First consider a version allowing dimension to grow with $k$. Take $n>k$, orthonormal directions $w,e_1,\ldots,e_n$, and
+\[
+ \max(0,\lambda)<l<a,\qquad b=\sqrt{(a-l)/(2a)},\qquad c=\sqrt{1-b^2}.
+\]
+In the transformed coordinates prescribe
+\[
+ Y_i=0,\quad E_i=a/2,\qquad
+ g_i=acw+ab\left(ne_i-\sum_{j=1}^n e_j\right),\qquad 1\le i\le n .
+\]
+Use the common minimizer $-cw$. The input positions are $x_i=g_i$ and $f_i=E_i+\norm{g_i}^2/2$. If all data were interpolable then the convex function $\norm x^2/2-F(x)$ would have minimum $-a/2$ at all $x_i$, hence also at their average $acw$. The gradient of $F$ at the average equals $acw$. PL there requires $\norm{acw}\ge a$, a contradiction.
+
+Omit the $j$th sample. Use the same path for all remaining indices, in reversed time $s$ increasing from zero to one,
+\[
+ Y(s)=-scw+bs(1-s)e_j,\qquad E(s)=a(1-s)^2/2 .
+\]
+It ends at the common minimizer, and its speed is at most one. For $i\ne j$ the support with the stronger transformed curvature $l$ requires
+\[
+ a(1-s/2)+ls\big(c^2+b^2(1-s)^2\big)/2
+ \le ac^2+ab^2(1-s) .
+\]
+This follows from $a-l=2ab^2$ and $c^2+b^2=1$. The support at the common minimizer follows from the speed bound. By Theorem~\ref{ip:walks} the remaining samples have an interpolant with lower curvature $l/(1+l)>0$, so the minimizer is unique. Translating places it at zero.
+
+This argument uses growing dimension to create a common violation at the mean. For a plane construction we will instead sample constraints along a short turning path. An upper estimate on the endpoint uses all the walls through a positive measure. A missing interval allows a local path modification, which changes the attainable endpoint by a quantifiable amount.

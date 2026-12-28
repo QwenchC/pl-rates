@@ -1,0 +1,41 @@
+{
+  "PG": {
+    "pg_high.hpp": "d0da98aec143929596b30476661e4822256d56d64627d3a19bade75fa41df4d3",
+    "pg_intervals.hpp": "56bb07ba97483695443599c67c347c58ab604798e74ca5765339ca86aab1bdd1",
+    "pg_low.hpp": "bbdf9749e57acf7c1a3f7345eb67010fda6bfa01b15aca2255ef5e2e81aa4760",
+    "pg_signs.py": "6079eb126db5a856daefd6355a864c4521f418b09735138969124b9f14d6cd13",
+    "pg_verify.cpp": "d2f809ded87af439891e08624dcbeb8acf7d58f4b4fa2539959484109e4ede42"
+  },
+  "R027": {
+    "sha256": "b0cbcc838a245affe42421745eae510b6e05052f41aa7f93b8a8f13169a3d750",
+    "zero_based_rows": [
+      5,
+      7,
+      17,
+      19,
+      21,
+      23,
+      25,
+      35,
+      37
+    ]
+  },
+  "R036": {
+    "sha256": "d004165afab88ba9b83a3a61c22838e12568e94cebdcf10ab88211a5bc4f881c",
+    "zero_based_rows": [
+      5,
+      8,
+      9,
+      10
+    ]
+  },
+  "R059": 15,
+  "R060": 15,
+  "R064": 13,
+  "R067": "dd8df4d800d0d3950e9cb7347941b422f50c3d156c85351d9419e3fc499a80e9",
+  "R077": {
+    "series_sha256": "88a5d9d73bf990530861b1533cd017f3d3f64c6679b0ca78cdb3a239707238fa"
+  },
+  "R094": "398f575206b70760170df4d911d529023211fce2b857bd7d577f560a75b07e75",
+  "archive_sha256": "be7658a9cc472c362d2980e44ef6acc7a8bcd0516af9b80d339247699ad72c6d"
+}

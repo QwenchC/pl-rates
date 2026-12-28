@@ -1,0 +1,712 @@
+\section{Optimal tables at a fixed query budget}\label{part:fixed}
+\subsection{Deterministic values and randomized upper bounds}
+Let $0<p<1$. We use real Euclidean spaces of arbitrary dimension and the class
+\[
+ f(0)=1,\qquad \min f=0,\qquad
+ f\text{ convex},\qquad \Lip(\nabla f)\le1,\qquad
+ \|\nabla f\|^2\ge 2pf\quad\text{everywhere}.
+\]
+The algorithm knows the normalization and $p$. A query returns the value and gradient at any chosen position. There are $N$ queries, indexed $0,\ldots,N-1$. The output $x_N$ is arbitrary. We minimize the supremum of $f(x_N)$, or of its expectation for each fixed $f$, over algorithms of the respective type. Write $V_N$ and $\ran_N$ for the deterministic and randomized values, taking the supremum over finite dimensions after optimizing separately in each dimension. We assume measurable policies. All upper bounds hold in real Hilbert spaces.
+
+Define
+\begin{align}
+ \delta&=\sqrt{p/(1-p)},\qquad c_0=c_N=1/\sqrt2,\qquad c_i=1\quad(0<i<N),\nonumber\\
+ W&=\sum c_j=N-1+\sqrt2,\qquad k=\lfloor N/2\rfloor,\label{dt:W}\\
+ D_i&=\sum_{j<i}c_j(i-j)+\sum_{j>i}c_j(j-i-1)\quad(i<N),\qquad B=\sqrt{2D_k}.\nonumber
+\end{align}
+Write $g_i=\nabla f(x_i)$ and $Y_i=x_i-g_i$. An increment table $d$ means
+\begin{equation}\label{dt:table}
+ x_0=0,\qquad x_i=Y_{i-1}-\sum_{j<i}d_{ij}g_j\quad(1\le i\le N).
+\end{equation}
+With general smoothness $L$ use $g_i/L$ in both definitions of the update.
+
+\begin{thm}[Deterministic solution]\label{dt:det}
+For every fixed $N\ge2$, for all sufficiently small $p>0$, a fixed table $d^*$ is optimal even against unrestricted deterministic adaptive methods. Equations \eqref{dt:system} specify a solution analytic at $\delta=0$, with $d_{ij}^*(0)=2c_ic_j$. Its value \eqref{dt:value} satisfies
+\begin{equation}\label{dt:exp}
+ V_N=1-2W^2p+4W^2 B p^{3/2}+O_N(p^2).
+\end{equation}
+Dimension $2N+2$ suffices for equality, $2N+1$ with first query fixed at zero, and $N+1$ if queries and output are restricted to the span of the available gradients.
+\end{thm}
+
+\begin{thm}[Randomized improvement]\label{dt:rand}
+For every fixed $N\ge2$ and $p>0$ sufficiently small, two fixed tables mixed with equal probabilities beat the optimum in Theorem~\ref{dt:det} by at least $c_N' p^4$ with $c_N'>0$. Moreover, set
+\[
+ \alpha_n=(8\cdot25^n+2)^{-1},\qquad
+ \chi_N=\prod_{n=1}^{N-1}\alpha_n^{N-n}\prod_{n=1}^{N-2}\alpha_n .
+\]
+For $K\ge1$ integer, put $r=\max(\sqrt\delta,2^{-K})$ and
+\[
+ m_K=2+N(N+1)+K\big(N(N-1)/2+N-2\big).
+\]
+Denote by $W_m$ the optimal value using at most $m$ preassigned tables with arbitrary mixing probabilities. Uniformly in $K$,
+\begin{equation}\label{dt:lots}
+ 1-2W^2\delta^2\le \ran_N\le W_{m_K}
+ \le 1-2W^2\delta^2+O_N(\delta^3 r^{\chi_N/2}).
+\end{equation}
+Consequently,
+\[
+ \ran_N=1-2W^2p+O_N(p^{3/2+\chi_N/8}).
+\]
+\end{thm}
+
+Choose $K=\max(1,\lceil\log_2(1/\sqrt\delta)\rceil)$ for the power estimate. Even an arbitrarily slowly growing branch budget suffices for a remainder $o_N(p^{3/2})$. This counts tables, with just one executed per run. We give a finite set for optimization of the probability vector. Specifying arbitrary weights to high precision can cost further random bits.
+
+\head{Scope}
+The threshold may depend on $N$. The coefficient in \eqref{dt:exp} at $N=2$ is $27.724828\ldots$. The companion analysis \cite{two} covers that deterministic case for every $p$, with a fair-bit separation throughout. A sharper randomized remainder is available at $N=2$ (Theorem~\ref{ra:main}). Our exponent for general $N$ is small and only sufficient. Uniform bounds when $N$ varies are given in \cite{ob}, including the first inequality of \eqref{dt:lots}, which holds even with arbitrary local information. Exact oracle bounds in the convex and strongly convex settings are developed in \cite{drori,drnew}. The global PL class requires an extra path test that will determine the term of order $p^{3/2}$.
+
+\subsection{Data and the active constraints}
+For the analysis give the output an extra value and gradient. Write
+\[
+ g_i=-\delta U_i,\quad M_{ij}=\ip{U_i}{U_j},\quad E_i=f(x_i)-\hh\delta^2 M_{ii},
+ \quad b_j(Y)=E_j-\delta\ip{U_j}{Y-Y_j}.
+\]
+Use $U$ for the column operator. The convex interpolation theorem in \cite{ip} says precisely that $E_i\ge0$ and there must exist paths
+\begin{equation}\label{dt:inter}
+ X_i(1)=Y_i,\qquad \Lip(X_i)\le\sqrt{2E_i}/\delta,\qquad
+ b_j(X_i(s))\le E_i s^2\quad(0\le s\le1)
+\end{equation}
+for every $i,j$. The starts may differ. These conditions also suffice. In a finite span a realization is the Moreau envelope with parameter one of the bottom boundary of the convex hull of $(X_i(s),E_i s^2)$, extended by $+\infty$ off its base. One can project all paths onto the finite span used in each calculation.
+
+For \eqref{dt:table} we have $y_i=Y_i/\delta$, $y_0=U_0$ and
+\begin{align}
+ y_i&=y_{i-1}+U_i+\sum_{j<i}d_{ij}U_j,\qquad
+ a_i=M_{ii}+\sum_{j<i}d_{ij}M_{ij},\nonumber\\
+ H_{ij}&=(E_i-b_j(Y_i))/\delta^2
+ =(E_i-E_j)/\delta^2+\ip{U_j}{y_i-y_j},\qquad l_i=H_{i-1,i}.\label{dt:slack}
+\end{align}
+Thus $l_i\ge0$, $E_0=1-\delta^2 M_{00}/2$, $E_i=E_{i-1}-\delta^2(a_i+l_i)$ and
+\begin{equation}\label{dt:J}
+ (1-f(x_N))/\delta^2=J(M,d)+\sum_{i=1}^N l_i,\qquad
+ J(M,d)=\sum_{i=0}^N c_i^2 M_{ii}+\sum_{j<i}d_{ij}M_{ij}.
+\end{equation}
+Throughout the local construction set $l=0$. All $H_{ij}$ are then polynomials in $M,d$ independent of $\delta$. Write
+\begin{equation}\label{dt:ref}
+ M^0=\operatorname{diag}(2W/c_i),\qquad d^0_{ij}=2c_ic_j,\qquad
+ w=M^{-1}\one,\quad m=\one\tr w,\quad \sigma=m^{-1/2}.
+\end{equation}
+At these reference data $w=c/(2W)$, $m=1/2$, and for $i<N$,
+\[
+ H_{ij}=2W\max(i-j,j-i-1),\qquad w\tr H_i=D_i
+\]
+with $H_i$ the row written as a column. Exactly $H_{ii}$ and $H_{i,i+1}$ vanish and they stay zero. Our neighborhoods are taken around these data with $N$ fixed. No local restriction will be imposed on the actual instance in the upper bound. In the lower bound we can place the auxiliary final point independently of the algorithm's output.
+
+\subsection{The exact test near the reference data}
+Fix a row $i<N$. Put $H=H_i$, $T=\sqrt{2E_i}$. With
+$X_i(t/T)=Y_i+\delta^{-1}\int_t^T v(r)\,\dd r$, condition \eqref{dt:inter} becomes
+\begin{equation}\label{dt:test}
+ \|v\|\le1,\qquad \int_t^T(r-\ip{U_j}{v(r)})\,\dd r\le\delta^2 H_j
+ \qquad(0\le t\le T,\ 0\le j\le N).
+\end{equation}
+We give a local explicit formula for the largest possible $T$.
+
+\subsubsection{Circular arcs}
+Set length $b_j^{\circ}=0$ for each zero coordinate of $H$. For brevity write $b_j$ for these lengths and the positive lengths of all other coordinates in this subsection only. Put $z=\max b_j$, $T_*=\sigma+\delta z$, $y=(T_*-t)/\delta$. At $t=\sigma$ let $v=\sigma Uw$. As $t$ increases to $T_*$, keep $v$ continuous and use, between switches,
+\begin{equation}\label{dt:v}
+ I=\{j:b_j<y\},\quad q_I=U_I M_{II}^{-1}\one,\quad
+ \rho_I=\|q_I\|^2,\qquad v'=\frac{q_I-\rho_I t v}{1-\rho_I t^2}.
+\end{equation}
+Every such $I$ is proper. For $M$ close to $M^0$ and bounded lengths the denominator is uniformly positive for small $\delta$, since $\rho_I<m$ at the diagonal reference. Starting an interval at $t_0$ gives
+\[
+ v(t)=t q_I+(v(t_0)-t_0q_I)\sqrt{\frac{1-\rho_I t^2}{1-\rho_I t_0^2}}.
+\]
+The sets $I$ only shrink. We have $\|v\|=1$ and $\ip{U_j}{v}=t$ on $I$. On leaving $I$ the derivative of $t-\ip{U_j}{v}$ is
+\[
+ \frac{1-\ip{U_j}{q_I}-\rho_I t(t-\ip{U_j}{v})}{1-\rho_I t^2}>0
+\]
+by the diagonal reference, continuity and total length $O(\delta)$. Solve for the positive lengths by
+\begin{equation}\label{dt:length}
+ H_j=\sch_j(b,M,\delta):=\int_0^z
+ \frac{t-\ip{U_j}{v(t)}}{\delta}\,\dd y,\qquad t=\sigma+\delta(z-y).
+\end{equation}
+The two zero coordinates are automatic.
+
+\subsubsection{Solving for lengths}
+On each weak ordering of the positive lengths these formulas extend analytically to $\delta=0$. Use a Cholesky realization of $U$. The numerator vanishes identically at zero and, interval by interval, the endpoints and integrands are analytic after division. Adjacent orderings agree at a tie. At $M^0,\delta=0$ the derivative formula above and reversal of integration give
+\begin{equation}\label{dt:tri}
+ \sch_j=\int_0^{b_j}\frac{y}{1-\rho_{I(y)}/m}\,\dd y .
+\end{equation}
+Lengths have the order of the positive entries of $H$. Consecutive differences of these equations are positive constants times consecutive differences of squared lengths, starting at zero. This triangular system has a unique solution. Its inverse is locally Lipschitz including ties, with invertible Jacobian on each closed ordering region. The positive lengths stay separated from zero.
+
+Write $\sch_0$ for \eqref{dt:tri}. On a sufficiently small ball around its solution the Lipschitz constant in $b$ of $\sch-\sch_0$ tends to zero with $(M,\delta)\to(M^0,0)$. Indeed there are finitely many analytic extensions and a segment splits at ordering planes. For parameters near the reference the map $b\mapsto\sch_0^{-1}(H-\sch(b,M,\delta)+\sch_0(b))$ is a self-map of that ball and a contraction. We get a unique nearby solution, locally Lipschitz with analytic extensions for each ordering.
+
+For general nearby $M$ at $\delta=0$ one also has
+\begin{equation}\label{dt:z}
+ z^2=2w\tr H/m .
+\end{equation}
+To see this, sum the integrands of \eqref{dt:length} against $w$. The first variation of the unit vector $v$ at $\sigma Uw$ is orthogonal to $Uw$. Thus the limiting weighted integrand is $m(z-y)$.
+
+\subsubsection{A bound valid for other data}
+Use $v(\sigma)$ on $[0,\sigma]$. There every integrand in \eqref{dt:test} is nonpositive. Thereafter each integrand is zero until it becomes positive, and the full positive integral is precisely its budget. This proves feasibility at $T_*$. Left translation of the velocity by $T_*-T$ and restriction give all smaller $T$.
+
+For the converse define column weights $\theta(t)$ by $\theta(\sigma)=w$, $U\theta=L v$ with $L(\sigma)=1/\sigma$ and $L'/L=\rho_I t/(1-\rho_I t^2)$. In \eqref{dt:v} this gives
+\[
+ \theta'_I=L M_{II}^{-1}\one/(1-\rho_I t^2),\qquad \theta'_{I^c}=0 .
+\]
+All entries of $M_{II}^{-1}\one$ are positive. Write the weights in variable $y$ as $\Theta(y)$, nonincreasing with $\Theta(z)=w$. Freeze $z,\Theta$ at the constructed data. For any other feasible $T,M,H$ with $T\ge\delta z$,
+\begin{equation}\label{dt:price}
+ T\le\mathcal L(M,H):=
+ \frac{\int_0^z[\sqrt{\Theta\tr M\Theta}+\delta y\,\one\tr\Theta]\,\dd y+
+             \delta \Theta(0)\tr H}{\int_0^z\one\tr\Theta\,\dd y}.
+\end{equation}
+On $[T-\delta z,T]$ integrate \eqref{dt:test} against an initial atom of weights $\Theta(z)$ followed by the increasing weights' increments, and use Cauchy--Schwarz. At the constructing data there is equality. All budgets bind at the initial atom. A growing coordinate has lost none of its budget, and the velocity is aligned with the weighted direction. In particular \eqref{dt:test} is equivalent to $T\le T_*$ here.
+
+\subsubsection{Regularity through ties}
+For fixed $\delta>0$ the derivative of $T_*$ in $M,H$ is the derivative of \eqref{dt:price} with the weights and length frozen. Apply the two nearby certificates to each other's data. The two first-order bounds have uniformly bounded second-order errors. The frozen derivatives converge to each other by continuity of the lengths, velocities and weights through collapsing intervals. This proves differentiability and continuity of the derivative in the free variables.
+
+The derivative of $z$ is locally Lipschitz in these variables uniformly down to $\delta=0$. Indeed it is continuous for positive $\delta$ by $z=(T_*-\sigma)/\delta$. All branch extensions have bounded first and second derivatives, and satisfy \eqref{dt:z} at zero. A continuous selection from finitely many uniformly Lipschitz derivatives has the same bound along segments. For instance, near each point only branches agreeing there can be selected, giving the bound on upper directional difference quotients. Thus the constraint for row $i<N$ is $F_i\le0$, with
+\begin{equation}\label{dt:F}
+ \begin{aligned}
+ F_i(M,d,\delta)&=\frac{\sqrt{2E_i}-\sigma-\delta z(M,H_i,\delta)}{\sqrt2}\\
+ &=1-\frac1{\sqrt{2m}}-\delta\sqrt{\frac{w\tr H_i}{m}}+O_N(\delta^2).
+ \end{aligned}
+\end{equation}
+The same order of remainder holds after one derivative in $M,d$. The gradient of $F_i-(1-1/\sqrt{2m})$ has Lipschitz constant $O_N(\delta)$ locally.
+
+\subsection{Local equations and a global bound}
+Use independent entries of the symmetric matrix, counting off-diagonal entries once. Solve
+\begin{equation}\label{dt:system}
+ F_k=0,\qquad \nabla_{M,d}(J+\Lambda F_k)=0,\qquad
+ (M,d,\Lambda)\longrightarrow(M^0,d^0,4W^2).
+\end{equation}
+Use stars to denote the solution. We will prove
+\begin{equation}\label{dt:value}
+ \boxed{\displaystyle V_N=1-\delta^2 J(M^*,d^*).}
+\end{equation}
+
+\head{Local uniqueness}
+We have $\dd m=-w\tr(\dd M)w$. Substitution gives \eqref{dt:system} at zero. The Jacobian in the unknowns there is invertible. In the homogeneous linearization the $d$ equations kill the off-diagonal changes. The constraint makes the remaining diagonal change tangent to $\dd m=0$. Now
+\[
+ \hh\dd^2 m[\Delta,\Delta]=(\Delta w)\tr M^{-1}(\Delta w)
+\]
+is strictly positive for a nonzero diagonal change. Pairing the diagonal stationarity equations with that change forces it to vanish. Then the multiplier and table variations vanish in turn. By \eqref{dt:F} the perturbation from the zero-parameter system has both magnitude and Lipschitz constant $O_N(\delta)$. Using the inverse Jacobian at zero as a fixed Newton matrix gives a contraction of a sufficiently small ball for small $\delta$. The nearby solution is unique and moves $O_N(\delta)$.
+
+Each possible ordering gives an analytic extension of the solution by the analytic implicit function theorem. At ties use the derivative from an adjacent full-dimensional piece. Test each candidate's own analytic length differences. Each is identically zero or has constant strict sign on a small right neighborhood. Since only finitely many orderings occur, at least one solution works throughout such a neighborhood. This proves the claimed analyticity including the endpoint.
+
+At zero $J=2W^2$. By stationarity and $F_k=0$ the derivative of its value along the solution is $\Lambda\partial_\delta F_k=-4W^2 B$ there. This gives \eqref{dt:exp} once \eqref{dt:value} is proved. Also $F_k$ is independent of $d_{Nj}$ since the dependence cancels in $H_{kN}$. Hence
+\begin{equation}\label{dt:last}
+ M^*_{Nj}=0\qquad(j<N).
+\end{equation}
+
+\head{Global upper bound}
+Fix $d=d^*$. Use the actual $M,l$ of any instance and freeze \eqref{dt:price} at the starred data for row $k$. Write
+\[
+ \ddp(M,l)=(\sqrt{2E_k}-\mathcal L(M,H_k))/\sqrt2 .
+\]
+At $(M^*,0)$ this is zero, $\partial_M\ddp=\partial_M F_k$, and $\partial_l\ddp=O_N(\delta)$ by the factors $\delta,\delta^2$ on $H_k$ and the changes of energy. Mix the starred and actual data in an orthogonal direct sum with weights $1-t,t$, scaling positions and gradients by square roots of weights. Energies, Gram entries and slacks mix linearly. Paths for row $k$ mix at equal normalized times since squared speeds and support heights scale by the weights. Only that one starred path is needed. For small $t\ge0$ we have $\sqrt{2E_k}\ge\delta z$ and $\ddp\le0$ on this segment. Differentiation at zero gives
+\[
+ \partial_M F_k[M-M^*]+\partial_l\ddp\cdot l\le0 .
+\]
+By linearity in $M$ and \eqref{dt:system},
+\[
+ J(M,d^*)+\sum l_i-J(M^*,d^*)\ge(\one+\Lambda^*\partial_l\ddp)\cdot l\ge0.
+\]
+This proves the upper bound for every instance, including singular Gram matrices.
+
+\subsection{The other central path}
+By \eqref{dt:W}, $D_i$ has its minimum at $k$ alone for odd $N$, and at $k-1,k$ for even $N$. For $D_i>D_k$, \eqref{dt:F} gives $F_i^*\le-c\delta$ for some $c>0$. When $N=2k$ we need the more precise identity
+\begin{equation}\label{dt:gap}
+ F_k^*-F_{k-1}^*=\frac W{B^2}\big(W(W-1)-D_k\big)\delta^2+O_N(\delta^3).
+\end{equation}
+
+\subsubsection{First variations}
+In this subsection $N=2k$, $C=(W-1)/2=k-1+1/\sqrt2$. Write first-order changes as $M=M^0+\delta P$, $d=d^0+\delta t$, and put
+\[
+ Z_i=(Pc)_i/(2W),\quad T_i=\sum_{j<i}t_{ij},\quad
+ A_i=P_{ii}+2c_i\sum_{j<i} c_jP_{ij}.
+\]
+Thus $A_i=\dot a_i$. Use \eqref{dt:last} to set $P_{Nj}=0$ for $j<N$ and leave $d_N$ fixed. The constraint gives $\dot m=B$, or $\sum c_i Z_i=-2WB$. Put $D'_i=w\tr H_i$, so the prime distinguishes a varying quantity from its value $D_i$ at the reference. For $1\le i<N$,
+\begin{equation}\label{dt:diff}
+ \begin{aligned}
+ D'_i-D'_{i-1}&=1+\sum_{j<i}d_{ij}-ma_i,\\
+ \dot D'_i-\dot D'_{i-1}&=T_i-2WB-A_i/2,\\
+ A_i&=2W Z_i+\sum_{j<i}c_jP_{ij}-\sum_{j>i}c_jP_{ji}.
+ \end{aligned}
+\end{equation}
+The first line uses $\ip{U_j}{Uw}=1$. Put $\widehat C_l=\sum_{j>l} c_j-W\mathbf 1_{\{l\le k\}}$ for $1\le l<N$, and $\widehat C_0=\widehat C_N=0$. For $j>0$,
+\[
+ H_{0j}=\sum_{l=1}^{j-1}a_l-
+ \sum_{q<j}M_{jq}\left(\mathbf 1_{\{q>0\}}+\sum_{q<i<j}d_{iq}\right).
+\]
+Since $\dot w_i=-c_i Z_i/(2W)$, summing with \eqref{dt:diff} gives
+\begin{equation}\label{dt:Dlin}
+ \begin{aligned}
+ 2W\dot D'_k={}&-2W\sum_i c_i(i-1)_+ Z_i+\sum_{l=1}^{N-1}\widehat C_l A_l\\
+ &-\sum_{q<l}c_l P_{lq}\big[\mathbf 1_{\{q>0\}}+2c_q(l-q-1)\big]
+   +2W\sum_{l=1}^k T_l-4W^2 k B .
+ \end{aligned}
+\end{equation}
+
+\subsubsection{Tangential stationarity}
+On $\sum c_i Z_i=-2WB$, stationarity to first order is stationarity of
+\begin{equation}\label{dt:tangent}
+ \sum_{q<l}t_{lq}P_{lq}+2W\sum_i c_i Z_i^2-\frac{4W^2}B\dot D'_k .
+\end{equation}
+Indeed expand $J+4W^2 F_k$ to second order. The first term comes from $J$, and the second from the quadratic term of $4W^2m$. Other terms of $1-1/\sqrt{2m}$ depend only on the fixed $\dot m$. In $-\sqrt{D'_k/m}$ only $-\dot D'_k/B$ matters at first order. Variation of the multiplier has no tangential contribution.
+
+Taking $Z$ and the off-diagonal entries of $P$ as independent variables, the $t$ equations give $P_{lq}=4W^2\mathbf 1_{\{l\le k\}}/B$ for $q<l<N$. The $Z$ and $P$ equations give
+\begin{align*}
+ Z_i&=-2B+\frac W B\left[k+\widehat C_i/c_i-(i-1)_+\right],\\
+ t_{lq}&=\frac{2W}B\left[\widehat C_l c_q-\widehat C_q c_l-
+             c_l(\mathbf 1_{\{q>0\}}+2c_q(l-q-1))\right]\qquad(q<l<N).
+\end{align*}
+Here $\sum\widehat C_i-\sum c_i(i-1)_+=-Wk$. In particular
+\[
+ Z_k=-2B-WC/B,\quad A_k=2WZ_k+4W^2 C/B,\quad
+ T_k=\frac{2W}B\left[(C-W)C+\frac{C-D_k}{2}\right].
+\]
+Substitution in \eqref{dt:diff} gives
+\[
+ \dot D'_k-\dot D'_{k-1}=-W\big(D_k+W(W-1)\big)/B.
+\]
+At the reference the two central $H$ rows agree under reversal of the indices, which also preserves $M^0$. Hence the explicit $\delta$ derivatives of $z$ at fixed data agree. The second-order coefficient in $\sqrt{E_k}-\sqrt{E_{k-1}}$ is $-W$. Using \eqref{dt:z}, the coefficient for $F_k-F_{k-1}$ is
+$-W+W(D_k+W(W-1))/B^2$, proving \eqref{dt:gap}.
+
+\subsection{An adversary for nearby queries}
+Work first in the gradient span. The algorithm can choose each row of $d$ after seeing all previous answers. We return values and gradients causally, and verify consistency of the entire transcript by constructing one global function at the end.
+
+Take $M_{00}=M_{00}^*$. A positive definite prefix allows us to recover the actual $d_{ij}$ from $x_i$ and prior gradients. For $1\le i<N$ let $t_{ij}=d_{ij}-d^*_{ij}$ and set
+\begin{equation}\label{dt:reply}
+ P_{ij}=-\beta_i t_{ij}/c_j,\quad M_{ij}=M_{ij}^*+P_{ij}\quad(j<i),
+ \qquad M_{ii}=a_i^*-\sum_{j<i}d_{ij}M_{ij}.
+\end{equation}
+Take $\beta_i=\ve$ for small fixed $\ve>0$, except for $i=k$ when $N$ is even, where $\beta_k=W/(1+C)$. Realize this Gram row by a vector $U_i$ and use $E_i=E_{i-1}-\delta^2a_i^*$ to return $f_i=E_i+\delta^2 M_{ii}/2$ and $g_i=-\delta U_i$. All prefixes stay positive definite in a sufficiently small fixed neighborhood.
+
+For an auxiliary final row use $M_{Nj}=0$ for $j<N$, $M_{NN}=M^*_{NN}$. Initially take $d_N=d_N^*$. The value of $J$ and all $E_i$ remain unchanged. All $H_{iN}$ for $i<N$ are independent of $d_N$, so we can later move this point freely in the span of the first $N$ directions.
+
+\head{The central path stays feasible}
+Complete the off-diagonal changes $P$ symmetrically with $P_{ii}=-2c_i\sum_{j<i}c_jP_{ij}$, the linearization at zero used only in the quadratic term below. Put
+\[
+ Q(t)=\sum_{j<i}t_{ij}P_{ij}+\frac1{2W}\sum_i c_i
+       \left(\sum_{j>i}c_jP_{ji}-\sum_{j<i}c_jP_{ij}\right)^2 .
+\]
+Then
+\begin{equation}\label{dt:quad}
+ \Lambda^* F_k(M,d,\delta)=Q(t)+O_N\big((\delta+\|t\|)\|t\|^2\big).
+\end{equation}
+Indeed $J$ is unchanged and \eqref{dt:system} cancels the linear term in the Lagrangian. The gradient of its difference from $J+4W^2(1-1/\sqrt{2m})$ has Lipschitz constant $O_N(\delta)$ by \eqref{dt:F}. The latter expression is stationary at the reference, and $P$ has $\dd m[P]=0$. Use the quadratic term of $m$ and $c_i=1$ for interior rows to get $Q$. The actual diagonal differs from this linearization by $O_N((\delta+\|t\|)\|t\|)$, absorbed in the remainder.
+
+For odd $N$, $Q\le-c\|t\|^2$ since the negative term is of order $\ve$ and the positive term of order $\ve^2$. For even $N$ put $S=\sum_{j<k}t_{kj}^2/c_j$. The squared terms with only row $k$ varied are at most $(1+C)\beta_k^2 S/(2W)$ by Cauchy--Schwarz. Given any small $\xi>0$, taking $\ve$ sufficiently small gives $c>0$ with
+\begin{equation}\label{dt:negative}
+ Q\le-\left(\frac W{2(1+C)}-\xi\right)S-c\|t\|^2 .
+\end{equation}
+Indeed the cross terms are $O_N(\ve\sqrt S\|t_{\rm other}\|)$, absorbed by an arbitrarily small multiple of $S$ and $O_{N,\xi}(\ve^2)\|t_{\rm other}\|^2$. Thus $F_k\le0$.
+
+\head{The remaining queries}
+For $D_i>D_k$, $F_i-F_k$ starts at most $-c'\delta$ and has gradient $O_N(\delta)$. Shrink the fixed neighborhood. If $N=2k$, \eqref{dt:F}, \eqref{dt:gap}, \eqref{dt:diff} and \eqref{dt:reply} give
+\begin{equation}\label{dt:adj}
+ \begin{aligned}
+ \Lambda^*(F_{k-1}-F_k)={}&-\frac{4W^3}{B^2}(W(W-1)-D_k)\delta^2
+   +\frac{4W^2}B\delta\sum_{j<k}t_{kj}\\
+ &+O_N\big(\delta^3+\delta^2\|t\|+\delta\|t\|^2\big).
+ \end{aligned}
+\end{equation}
+Only one row enters the linear term since $a_k$ stays fixed and $\dd m[P]=0$. Now $|\sum_{j<k}t_{kj}|\le\sqrt{CS}$ and
+\[
+ \max_{S\ge0}\left(\frac{4W^2}B\delta\sqrt{CS}-\frac W{2(1+C)}S\right)
+   =\frac{8W^3}{B^2}C(1+C)\delta^2.
+\]
+We have $2C(1+C)<W(W-1)-D_k$, equivalently $D_k<2C^2$, using $D_k=(k-1)^2+(2k-1)/\sqrt2$. Choose $\xi$ small so \eqref{dt:quad}--\eqref{dt:adj} leave a strictly negative multiple of $\delta^2+\|t\|^2$. The remainders are absorbed by first shrinking the neighborhood and then taking $\delta$ small. Consequently $F_{k-1}<0$.
+
+All $H_{ij}$ for $i<N$ stay nonnegative by strict positivity away from the two forced zeros. Move $x_N$ far enough in the span of the earlier $U_j$ that all their supports are negative at $Y_N$. The earlier vectors are independent, so a direction pairing to one with each exists. The last path takes $v=U_N/\|U_N\|$ in \eqref{dt:test}. Earlier supports are constant along it and $\|U_N\|>\sqrt{2E_N}$ for small $\delta$, proving feasibility. By \eqref{dt:inter} one function realizes all answers. The final gradient is orthogonal to the entire query span, so convexity bounds the value at every output in that span from below by $f_N=1-\delta^2 J(M^*,d^*)$.
+
+\subsection{Arbitrary departures and dimension}
+Take $\eta>0$ so all choices with row norms $\|t_i\|\le\eta$ are covered by the preceding argument. At the first row $i$ with $\|t_i\|>\eta$, compute a hypothetical response by \eqref{dt:reply} using $\widehat t_i=\eta t_i/\|t_i\|$ and $d'_i=d_i^*+\widehat t_i$. Its support
+\[
+ b_i(Y)=E_{i-1}^*-\delta\ip{U_i}{Y-Y_{i-1}}
+\]
+uses only past data and this direction. It is compatible with those past data. With the \emph{actual} coefficients, since $M^*_{ij}=O_N(\delta)$ for $j<i$, we have
+\begin{equation}\label{dt:far}
+ M_{ii}+\sum_{j<i}d_{ij}M_{ij}
+ =a_i^*+\sum_{j<i}(d_{ij}-d'_{ij})M_{ij}\le a_i^* .
+\end{equation}
+Indeed the change is a nonnegative multiple of the inner product of $\widehat t_i$ with the off-diagonal row. The negative term from \eqref{dt:reply} dominates for fixed $\eta,\ve$ and small $\delta$, independently of the departure. Also $M_{ij}\le M_{ii}$ for $j<i$.
+
+Use fresh orthogonal unit coordinates $e_j$ for $j>i$ and set
+\[
+ U_j=\sqrt{a_j^*}\,e_j,\qquad b_j(Y)=E_{j-1}^*-\delta\ip{U_j}{Y}.
+\]
+The full Gram matrix has $m<1/2$ with fixed slack. Indeed first complete the hypothetical history with zero further deviations by the preceding subsection. Equations \eqref{dt:quad}, \eqref{dt:negative} and their odd counterpart give $F_k\le-c\eta^2$. Thus $1-1/\sqrt{2m}\le-c\eta^2+O_N(\delta)$. Replacing the later rows by the orthogonal ones changes the matrix by $O_N(\delta)$ since their previous off-diagonal entries were $O_N(\delta)$ and $a_j^*$ are fixed.
+
+\head{A single function for the rest of the run}
+Choose $1<T_0\le1/(2m)$. Take
+\begin{equation}\label{dt:farf}
+ \begin{aligned}
+ Z(Y)&=\max_{0\le j\le N} b_j(Y),\qquad
+ \phi(u)=\begin{cases}
+ 0&u\le0,\\ u&0\le u\le T_0,\\
+ (T_0+u)^2/(4T_0)&u\ge T_0,
+ \end{cases}\\
+ f(x)&=\min_Y\{\phi(Z(Y))+\hh\|x-Y\|^2\}.
+ \end{aligned}
+\end{equation}
+It is convex, $1$-smooth, and zero far enough along $Uw$. Where $Z>0$ any subgradient of $\phi\circ Z$ pairs with $Uw$ to $-\delta\phi'(Z)$, with $\|Uw\|^2=m$. Since $\phi/\phi'^2\le T_0$ on that range, squared subgradient norm is at least $2\delta^2\phi$. At a proximal point the subgradient is $\nabla f$ and $f=\phi+\|\nabla f\|^2/2$, giving the desired PL inequality. Earlier answers stay valid since $0<E_l\le1$ and no new support exceeds $E_l$ at $Y_l$.
+
+At the actual $x_i$, first compute the proximal point $Y$ using supports only up to $i$. If their maximum were below $E_i^*<1$, optimality would give
+\[
+ Y=x_i+\delta\sum_{j\le i}\theta_j U_j,\qquad
+ \theta_j\ge0,\qquad\sum_{j\le i}\theta_j\le1 .
+\]
+Then \eqref{dt:far} and $M_{ij}\le M_{ii}$ give $b_i(Y)\ge E_i^*$, a contradiction. Therefore no later support changes this response, since $Y$ has zero later coordinates. Likewise at each subsequent query $x_j$ supported in directions before $j$, the prefix through $j$ suffices. If the prefix maximum at its proximal point were below $E_j^*$, the same argument gives $\langle Y,e_j\rangle\le\delta\sqrt{a_j^*}$ and $b_j(Y)\ge E_j^*$. At the output in the first $N$ directions, $\phi(Z)\ge b_N$ gives lower bound $E_{N-1}^*-\delta^2a_N^*/2=1-\delta^2 J(M^*,d^*)$. Repeated positions cause no problem.
+
+\head{Embedding}
+Realize at most one new direction per answer. Even when an answer reveals no new component we may reserve one. For unrestricted queries in dimension $2N+2$, project each proposed position, including the first query and the output, onto the already placed prefix. Reserve its remaining component in an orthogonal complement and orient each new direction perpendicular to all reserved components. Return the projected response plus the value and gradient of half the squared norm on the complement. At most $N+1$ directions and $N+1$ reservations are needed, saving one reservation when the first query is fixed. The completed function with the complementary quadratic realizes every answer and gives at least the projected loss. This proves Theorem~\ref{dt:det}. The adversary can depend on the queries of this one deterministic run. A randomized lower bound would require simultaneous control of different possible runs.
+
+\subsection{A certificate with slack}
+We next prove the fair-bit part of Theorem~\ref{dt:rand}. The starred solution provides dual weights controlling two runs simultaneously. From the starred row $k$ take $T=\sqrt{2E_k^*}$, $z,\Theta$ of \eqref{dt:price}, and write
+\[
+ t=T-\delta y,\quad 0\le y\le z,\qquad
+ D=\int_0^z\one\tr\Theta\,\dd y,\quad
+ \omega=\sqrt{\Theta\tr M^*\Theta},\qquad \theta=\Theta(0).
+\]
+All $\theta_j>0$ and $D,T$ have positive limits. For an arbitrary actual table $d$ and instance, denote the actual row-$k$ path with argument $t/T$ by $X(y)$ and put $\widetilde T=\sqrt{2E_k}$. Use the notation of \eqref{dt:slack} for the actual supports. Then
+\[
+ \|X'\|\le\widetilde T/T,\quad X(0)=Y_k,\quad
+ S_j(y)=\big(E_k(t/T)^2-b_j(X(y))\big)/\delta\ge0.
+\]
+For several runs of one function we may use paths respecting the supports from \emph{all} the runs by \eqref{dt:inter}.
+
+Define
+\begin{equation}\label{dt:G}
+ G=\frac1{\sqrt2}\left[\frac{E_k}T-
+  \frac1{2D}\int_0^z\frac{\Theta\tr M\Theta}{\omega}\,\dd y
+  -\frac{\delta}D\sum_j\theta_j H_{kj}\right].
+\end{equation}
+Then
+\begin{equation}\label{dt:control}
+ -\sqrt2 D G\ge
+ \sum_j\left[\Theta_j(z)S_j(z)+\int_0^z S_j(-\dd\Theta_j)\right]
+ +\hh\int_0^z\omega\left\|X'-\frac{U\Theta}{\omega}\right\|^2\dd y .
+\end{equation}
+Indeed $S_j(0)=\delta H_{kj}$ and $S_j'=-(\widetilde T/T)^2 t+\ip{U_j}{X'}$. Integrate by parts and complete the square with the speed bound. The simplification uses
+\[
+ \int_0^z(2t\,\one\tr\Theta-\omega)\,\dd y=T D .
+\]
+In fact $t\one\tr\Theta-\omega$ vanishes at $z$ and has derivative $-\delta\one\tr\Theta$ since each varying weight is tangent to its wall.
+
+At the starred data $G=0$, and its $M,d$ derivatives are those of $F_k$ by \eqref{dt:price}. For fixed $d$, $G,J$ are affine in $M,l$, and for fixed $M,l$ they are affine in $d$. The $l$ coefficients are independent of $d$. Consequently the stationarity equations give the identity
+\begin{equation}\label{dt:identity}
+ \frac{V_N-f(x_N)}{\delta^2}=\slk+\xx_M(d-d^*),\qquad
+ \slk=-\Lambda^*G+\sum_{i=1}^N\zeta_i l_i\ge0,
+\end{equation}
+where $\zeta_i=1+\Lambda^*\partial_{l_i}G=1+O_N(\delta)>0$ and $\xx_M=\partial_d(J+\Lambda^*G)$. This remains valid for singular $M$.
+
+\head{One triangular elimination}
+Use $\gamma=\Lambda^*\delta/(\sqrt2D)$ and let $\xx_{ij}$ denote the coefficient of entry $(i,j)$ in $\xx_M$. Direct differentiation gives
+\begin{equation}\label{dt:eliminate}
+ \xx_{ij}=\begin{cases}
+ \displaystyle\left(1-\frac{\Lambda^*\delta^2}{\sqrt2 T}+
+    \gamma\sum_{l<i}\theta_l\right)M_{ij}
+        -\gamma\sum_{l<i}\theta_l M_{lj} & i\le k,\\[2mm]
+ \displaystyle M_{ij}-\gamma\sum_{l\ge i}\theta_l(M_{ij}-M_{lj})&i>k.
+ \end{cases}
+\end{equation}
+Define $C(M)=\sum_{j<k}d^*_{kj}(M_{kj}-M_{k+1,j})$. For $i>k$ work downwards from the last row to express $M_{ij}$ in the $\xx$ coefficients. In particular $M^*_{ij}=0$ for every such $i,j<i$. For $i\le k$ work upwards. This expresses $M_{ij}$ as a combination of $\xx$ plus a nonnegative combination of earlier diagonal entries with positive coefficient on $M_{jj}$. Denominators tend to one and $d_{kj}^*>0$. Expand $C$ and negate its $\xx$ coefficients to form a single table $H$ satisfying
+\begin{equation}\label{dt:H}
+ \xx_M(H)=\sum_{j<k}\nu_j M_{jj}-C(M),\qquad \nu_j>0 .
+\end{equation}
+This $H$ is a table, distinct from the path slacks $H_{ij}$ in \eqref{dt:slack}. For clarity write $H^{\rm tab}=H$ below. The diagonal weights $\nu_j$ are of order $\delta$ by the direct term from the row $k$ equation.
+
+\subsection{A fair coin}
+Let $R$ retain only row $k$ of $d^*$. Use a fair coin to select
+\begin{equation}\label{dt:fair}
+ d^\pm=d^*+\tau(eH^{\rm tab}\pm R).
+\end{equation}
+The parameters $e,\tau>0$ will be specified below. Write
+\[
+ \rho=1-\Lambda^*\delta^2/(\sqrt2 T)+\gamma\sum_{j<k}\theta_j,\quad
+ \zeta=\min_i\zeta_i,\quad U_c=\sqrt2D/\Lambda^*,\quad
+ \omega_0=1/\sigma,\quad L_c=\min_{b_j^\circ>0} b_j^\circ .
+\]
+Here $\sigma$ is at $M^*$. By elimination $H^{\rm tab}_{kj}=-d_{kj}^*/\rho$. Require $\tau(1+e/\rho)<1$ and $|d_{ij}^\pm|\le J_{ij}:=|d_{ij}^*|+1/100$. The two runs agree through query $k-1$. Put
+\[
+ v=\sum_{j<k}d^*_{kj}U_j,\quad V=\|v\|,\quad P=U_k^+-U_k^-,
+ \quad S=\slk^++\slk^-,\quad C^\pm=C(M^\pm).
+\]
+Let $\bar C=(C^++C^-)/2$. Then $x_k^+-x_k^-=2\delta\tau v$ and $\|P\|^2\le-2\tau\ip{P}{v}$ by cocoercivity. Both the gradient and the map $x\mapsto x-\nabla f(x)$ are nonexpansive. Set
+\[
+ D_i^c=0\ (i<k),\qquad D_k^c=1,\qquad
+ D_i^c=D_{i-1}^c+\sum_{j<i}J_{ij}D_j^c\ (i>k),\qquad
+ F_c=\sum_i D_i^c\theta_i/\omega_0 .
+\]
+Thus $\|U_i^+-U_i^-\|\le2\tau V D_i^c$.
+
+\head{Comparing the supports}
+At their own lifted points the two $k$-th supports dominate each other by nonnegative amounts summing to $-\delta^2\ip{P}{2\tau v+P}\le\delta^2\tau^2 V^2$. At $Y_{k-1}$ their slacks are $\delta^2 l_k^\pm\le\delta^2 S/\zeta$. Subtract the comparison at $Y_k^-$ and use
+\[
+ Y_k^--Y_{k-1}=\delta[U_k^-+(1-\tau-e\tau/\rho)v].
+\]
+Since $\ip{P}{v}\le0$, this gives $\ip{P}{U_k^-}\ge-S/\zeta$. Apply $b_{k+1}^-$ at $Y_k^+$, using its slack $\delta^2 l_{k+1}^-$ at $Y_k^-$. We obtain
+\begin{equation}\label{dt:both}
+ 2\tau C^-+\ip{P}{U_k^--U_{k+1}^-}\le S/\zeta+\tau^2 V^2,\qquad
+ \bar C\le C^-+\tau V^2 D_{k+1}^c.
+\end{equation}
+
+\head{Two moments of the last arc}
+Let $q=1/M^*_{kk}$ and $s=1/M^*_{k+1,k+1}$. On $0\le y\le L_c$, $\omega\ge\omega_0$ and $-\Theta_k'\ge\delta\omega_0 q$ by \eqref{dt:v} and the orthogonality in \eqref{dt:eliminate}. Equation \eqref{dt:control} gives
+\[
+ \int_0^{L_c}(S_k^++S_k^-)\,\dd y\le\frac{U_c S}{\delta\omega_0 q},\qquad
+ \sum_\pm\int_0^{L_c}\|(X^\pm)'-U^\pm\Theta/\omega\|^2\dd y
+       \le\frac{2U_c S}{\omega_0}.
+\]
+Put $\Pi(y)=U^-\int_0^y\Theta/\omega$. Use the other support on each path to get
+\[
+ -\ip{P}{X^--Y_k^-}\le S_k^-+\delta\tau^2V^2,\qquad
+ \ip{P}{X^+-Y_k^+}\le S_k^++\delta\tau^2V^2.
+\]
+By Cauchy--Schwarz on both velocity errors and
+$\|(U^+-U^-)\Theta/\omega\|\le 2\tau VF_c$,
+\[
+ |\ip{P}{\Pi}|\le S_k^++S_k^-+\delta\tau^2V^2+
+ 2\tau V\big[2\sqrt{L_c U_c S/\omega_0}+2\tau VL_c F_c\big].
+\]
+On this arc $\Theta/\omega$ is the coefficient vector of the explicit velocity \eqref{dt:v}. For a constant vector $b$ and coordinate vectors $e_j$,
+\begin{align*}
+ \int_0^y\Theta/\omega&=(q e_k+s e_{k+1})W_c(y)+bZ_c(y),\\
+ W_c(y)&=Ty-\delta y^2/2,\quad
+ Z_c(y)=\int_0^y\sqrt{1-(q+s)(T-\delta u)^2}\,\dd u.
+\end{align*}
+Let $l=\int_0^{L_c}yZ_c(y)\,\dd y/\int_0^{L_c}Z_c(y)\,\dd y$. Since $Z_c(y)/y$ increases, $l\ge2L_c/3$. Direct integration gives
+$\int_0^{L_c}(l-y)W_c(y)\,\dd y\ge\delta L_c^4/72$.
+Multiplying by $l-y$ and dividing by this integral cancels $Z_c$ with absolute weight at most $K_c=72/(\delta L_c^3)$. Use
+\[
+ 4\tau V L_c\sqrt{L_c U_c S/\omega_0}
+ \le U_c S/(\delta\omega_0 q)+4\tau^2 V^2 L_c^3\delta q .
+\]
+It follows that
+\begin{align*}
+ \ip{P}{qU_k^-+sU_{k+1}^-}&\le A_q S+B_q\tau^2V^2,\\
+ A_q&=2K_c U_c/(\delta\omega_0 q),\quad
+ B_q=K_c L_c(\delta+4L_c F_c+4L_c^2\delta q).
+\end{align*}
+Substitute into \eqref{dt:both} using $\ip{P}{U_k^-}\ge-S/\zeta$ to obtain
+\[
+ 2\tau\bar C\le A S+B_c\tau^2V^2,\qquad
+ A=(2+q/s)/\zeta+A_q/s,\quad B_c=1+B_q/s+2D_{k+1}^c.
+\]
+
+\head{Parameter choice}
+The $\pm R$ contribution to the average of \eqref{dt:identity} is $\tau\rho\ip{P}{v}/2\ge-\tau^2\rho V^2$. Write $r_V=\sum_{j<k}(d_{kj}^*)^2/\nu_j$. Then $V^2\le r_V\sum_{j<k}\nu_j M_{jj}$. Using \eqref{dt:H},
+\begin{equation}\label{dt:profit}
+ \frac{V_N-\E f(x_N)}{\delta^2}\ge
+ \hh(1-eA)S+\big[e\tau-(\rho+eB_c/2)\tau^2r_V\big]\sum_{j<k}\nu_j M_{jj}.
+\end{equation}
+Choose $e=1/(2A)$ and $\tau=e/[2r_V(\rho+eB_c/2)]$. Use $M_{00}\ge2/(1+\delta^2)$. For fixed $N$, $A$ is of order $\delta^{-2}$, $B_c$ and $r_V$ of order $\delta^{-1}$, and $\nu_0$ of order $\delta$. Thus $\tau$ is of order $\delta^3$, the required parameter restrictions hold for small $\delta$, and the gain is at least a positive constant times $\delta^8$. This proves the fair-bit statement.
+
+\subsection{Finite precision and the meaning of the examples}
+The local theorem concerns sufficiently small $p$ at each fixed $N$. The following separate tests enclose the worst case of actual decimal tables. They do not identify a threshold for the local theorem. The last column compares one fair-bit upper bound to the lower bound for the indicated \emph{fixed} table.
+\begin{center}\small
+\begin{tabular}{rrrl}
+\toprule
+$N$ & $p$ & Fixed worst case, truncated & Reduction exceeds\\
+\midrule
+2  & $10^{-4}$ & $0.99886154605109627$ & $1.47\cdot10^{-20}$\\
+3  & $10^{-4}$ & $0.99774655167719074$ & $9.98\cdot10^{-20}$\\
+5  & $10^{-4}$ & $0.99449492860701189$ & $8.59\cdot10^{-20}$\\
+10 & $10^{-4}$ & $0.98105337173992892$ & $9.08\cdot10^{-21}$\\
+20 & $10^{-4}$ & $0.93695539476427214$ & $8.43\cdot10^{-24}$\\
+3  & $10^{-6}$ & $0.99997676466066647$ & $1.51\cdot10^{-27}$\\
+2  & $10^{-8}$ & $0.99999988345917729$ & $1.98\cdot10^{-36}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Read the final column as a strict lower bound on the reduction. These deliberately small perturbations illustrate a certificate. They are far from the best randomization for two queries.
+
+\head{Upper bound}
+Use the archived decimal matrix, lengths and multiplier as given numbers. For each active block verify positive definiteness, $M_{II}^{-1}\one>0$, $\ip{U_j}{q_I}<1$ on released rows and $1-\rho_I t^2>0$. Integrate the explicit velocity, using positive arctangents for angle differences. The integration by parts in \eqref{dt:control} uses only tangency at varying weights. Thus it still holds. Replace $V_N$ in \eqref{dt:identity} by $1-\delta^2\Lambda/(\sqrt2T)$. A residual linear form $\sum_{j\le i}R_{ij} M_{ij}$ is now retained, collected directly from \eqref{dt:G} and the energy recursion. Check all $\zeta_i>0$. Set $K_0=1$ and $K_i=K_{i-1}+\sum_{j<i}J_{ij}K_j$, with $J_{ij}$ bounding absolute entries of the tables. Since $\sqrt{2f}$ is $1$-Lipschitz and $f(Y_i)\le f(x_i)$, one has $\sqrt{f_i}\le K_i$ and $|M_{ij}|\le 2K_i K_j/\delta^2$. Charge $2\sum|R_{ij}|K_iK_j$ in final loss.
+
+\head{Lower bound}
+Inflate the decimal matrix by $1+10^{-44}$, keep the given coefficients, use $l=0$, and recompute all energies and slacks. Multiply the proposed lengths by $1-10^{-45}$. For each query check that the resulting $T_*$ exceeds $\sqrt{2E_i}$ and every positive slack exceeds the required integrated cost. On release $r_j=t-\ip{U_j}{v}$ satisfies $(1-\rho_I t^2)r_j'=1-\ip{U_j}{q_I}-\rho_I t r_j$ with strictly positive forcing, so it remains nonnegative. As before, the auxiliary final gradient is orthogonal to the query span and can support the output lower bound from a remote point in that span. A direct check gives $\|U_N\|^2>2E_N$.
+
+\head{Rounding the two branches}
+Round $e,\tau$ down to 40 decimal places and recheck the restrictions and \eqref{dt:profit}. For coefficient rounding errors $\epsilon_{ij}$ at 54 decimal places use
+\[
+ P_0=0,\qquad P_i=P_{i-1}+\sum_{j<i}(J_{ij}P_j+\epsilon_{ij} K_j).
+\]
+Nonexpansiveness bounds the position error by $\sqrt2 P_i$, so another $2K_NP_N$ covers the final loss. The tests use outward integer intervals and give width $10^{-40}$ for each of 15 deterministic tables. A preceding 56-digit trial could not resolve the smallest separation because its auxiliary inflation was too large. The final inputs use 74 significant digits.
+
+\subsection{A finite list of tables}
+We now prove \eqref{dt:lots}. This argument uses the limiting coefficients $d^0$ only. To avoid ambiguity, start fresh in the scaled coordinates
+\begin{equation}\label{dt:sc}
+ \begin{aligned}
+ G(s)&=\frac{f(\delta s)-1}{\delta^2},\qquad U_s=-\nabla G(s),\qquad y_s=s+U_s,\\
+ E_s&=G(s)-\|U_s\|^2/2,\qquad L_s(y)=E_s-\ip{U_s}{y-y_s}.
+ \end{aligned}
+\end{equation}
+Thus the lifted energy in original units is $1+\delta^2E_s$. We write $U_i=U_{s_i}$ and similarly for other quantities. Use absolute coefficients $s_i=\sum_{j<i}h_{ij}U_j$, with $s_0=0$ and $x_i=\delta s_i$. Put in the list
+\begin{enumerate}
+ \item a table outputting $U_0$, padding with repeated queries at zero,
+ \item the reference table $d^0$ with $h^0_{ij}=1+2c_j\sum_{l=j+1}^i c_l$,
+ \item all $N(N+1)$ tables changing just one increment $d_{ij}^0$ by $\pm\sqrt\delta$.
+\end{enumerate}
+Other tables are specified in the following subsections. All coefficients will be bounded in terms of $N$ alone.
+
+\head{One common function}
+For any finite list the set of possible vectors of output losses is compact and convex. Combine functions by $f(x)=\sum_l\omega_l f_l(x_l/\sqrt{\omega_l})$ with positive weights summing to one, giving convex combinations because all entries of the tables are fixed. For compactness project joint data onto the gradient span with a gradient included at each output. All positions and data are bounded, and the paths of \eqref{dt:inter} are bounded and equicontinuous. Use finite-dimensional subsequences and uniform convergence. Thus the smallest worst expected loss over probabilities is attained as a simultaneous lower bound on all table losses by a single function. Indeed if the loss set missed the corresponding upper orthant, strict separation would give a better probability vector after normalizing the nonnegative normal \cite{games}.
+
+We can therefore assume for this common function
+\begin{equation}\label{dt:common}
+ G(s_{\rm out})\ge-2W^2\quad\text{on every listed table}.
+\end{equation}
+Otherwise the desired upper bound follows at once. The unit table implies $\|U_0\|\le2W$. Hence all scaled positions, gradients, and energies, even at intermediate points of the segments used below, are bounded in terms of $N$ only. In the remainder all order constants may depend on $N$, uniformly in $K$. Inner products are also denoted by juxtaposition.
+
+\head{A test for weighted gradients}
+Take a bounded position $s$ and any nonnegative combination $Z=\sum\omega_j U_{s_j}$ of gradients with our negative sign and weights summing to $W$. Put $D=\sum\omega_j(E_s-L_{s_j}(y_s))\ge0$. At relative parameter $1-\delta x$ in \eqref{dt:inter} we obtain
+\begin{equation}\label{dt:weighted}
+ \|Z\|^2\ge2W^2(1+\delta^2 E_s)(1-\delta x)-2W\delta D/x,
+ \qquad 0<x\le1/\delta .
+\end{equation}
+In fact the original lifted point is $\delta y_s$ with height $H=1+\delta^2 E_s$, and the path displacement is at most $\sqrt{2H}x$. The weighted supports give
+$WH(2-\delta x)\le\sqrt{2H}\|Z\|+\delta D/x$. Apply Young's inequality. In particular $x=1$ gives a uniform lower bound $2W^2-O(\delta)$.
+
+By \eqref{dt:J} for any increment table
+\begin{equation}\label{dt:base}
+ -G(s_N)=\Big\|\sum c_i U_i\Big\|^2+\sum_{i=1}^N l_i+
+             \sum_{j<i}(d_{ij}-2c_i c_j)U_i U_j,\qquad
+ l_i=E_{i-1}-L_i(y_{i-1})\ge0 .
+\end{equation}
+On the reference trajectory put $z=\sum c_i U_i$, $V_i=\sum_{j<i}c_j U_j$, $R_i=\sum_{j>i}c_jU_j$. We have
+\[
+ \|z\|^2=2W^2+O(\delta),\quad l_i=O(\delta),\quad G(s_N)+2W^2=O(\delta).
+\]
+For a single perturbed increment, all gradients change by $O(\sqrt\delta)$. Applying \eqref{dt:base} with both signs gives $U_i U_j=O(\sqrt\delta)$ for $i\ne j$ on the reference. Varying any two weights oppositely by $\sqrt\delta$ in \eqref{dt:weighted} gives $z(U_i-U_j)=O(\sqrt\delta)$. Thus
+\begin{equation}\label{dt:orth}
+ \begin{aligned}
+ \|U_i\|^2&=2W/c_i+O(\sqrt\delta),\\
+ E_i-L_j(y_i)&=2W\max(i-j,j-i-1)+O(\sqrt\delta)\qquad(i<N).
+ \end{aligned}
+\end{equation}
+For any interior row $i$ and bounded position with gradient change $P=U_s-U_i$, use $z+P/2$ in \eqref{dt:weighted} to get
+\begin{equation}\label{dt:zP}
+ zP\ge-\|P\|^2/4-O(\delta).
+\end{equation}
+The interpolation tests are on one common function. They do not add any queries to the algorithms.
+
+\subsection{A bound through the later queries}
+For a move from $s$ to $s+X$ with negative gradient change $P$, the smooth convex inequalities give
+\begin{equation}\label{dt:move}
+ \begin{aligned}
+ e&=E_{s+X}-L_s(y_{s+X}),\qquad 0\le e\le-P(X+P),\\
+ L_{s+X}(w)-L_s(w)&=e+P(y_s+X+P-w),\\
+ e+\|P\|^2/2&=G(s+X)-G(s)+U_s X .
+ \end{aligned}
+\end{equation}
+Fix $1\le i<N$, $n=N-i$, $S_j=N-1-j+c_N$. Keep the reference before row $i$ and change that row to a prescribed position, with negative gradient change $P_i=P$. Choose
+\[
+ (\lambda,b)=(1,2)\quad\text{or}\quad(0,2+1/S_i).
+\]
+For $i<l<N$ let
+\begin{equation}\label{dt:suffix}
+ \beta_l=(1-\lambda)S_l/S_i,\qquad
+ h_{lj}=h^0_{lj}-\beta_l c_j\mathbf 1_{\{j\le i\}}\quad(j<l).
+\end{equation}
+Keep the reference absolute output row, setting $\beta_N=0$. The actual later positions are $s_l-\beta_l V_{i+1}+X_l$, where $X_l=\sum_{j=i}^{l-1}h_{lj}P_j$ and $P_j$ is the change of row $j$'s gradient with our sign. Suppose, only when $\lambda=0$, that
+\[
+ \|U_{s_l-V_{i+1}}-U_l\|\le d\qquad(i<l<N).
+\]
+For $\lambda=1$ or no later queries take $d=0$. Allow any $0\le d\le C_N$.
+
+\begin{lem}\label{dt:transfer}
+Whenever the resulting table is listed,
+\begin{equation}\label{dt:trans}
+ (\lambda U_{i+1}+b R_i)P\le25^n\|P\|^2+O(\sqrt\delta+d).
+\end{equation}
+\end{lem}
+\begin{proof}
+For $i<l<N$ write $V=V_{i+1}$, $\beta=\beta_l$, $\mu_l=(1-\beta_l)^{-1}$. Write $e_l$ for the slack of \eqref{dt:move} with move $X_l-\beta V$. Compare supports at $y_{l-1}$. When $\beta>0$ also compare at the lifted point $y_l-V+P_l^-$ of $s_l-V$, with $\|P_l^-\|\le d$, $e_l^-=O(d)$. We get
+\begin{align*}
+ P_l(U_l+2V_l)&\le l_l-e_l-P_l(X_l+P_l)+\beta P_l V,\\
+ (1-\beta)P_l V&\le e_l^- -e_l-P_l(X_l+P_l)+P_lP_l^- .
+\end{align*}
+Use the second line only for $\beta>0$. At the new lifted point the reference support $L_{l+1}$ and \eqref{dt:orth} give
+\[
+ (U_l-U_{l+1})P_l\le e_l-(U_l-U_{l+1})X_l+O(\sqrt\delta).
+\]
+Write $U_{l+1}+2R_l=2z-(U_l+2V_l)-(U_l-U_{l+1})$. Use \eqref{dt:zP} and $P_lP_l^-\le\|P_l\|^2/4+\|P_l^-\|^2$. We obtain
+\begin{align*}
+ (U_{l+1}+2R_l)P_l
+ &\ge (U_l-U_{l+1})X_l+\mu_l(P_l X_l+\|P_l\|^2/4)-O(\sqrt\delta+d)\\
+ &\ge (U_l-U_{l+1})X_l-\mu_l\|X_l\|^2-O(\sqrt\delta+d).
+\end{align*}
+Here $(\mu_l-1)e_l\ge0$ was dropped and the squared coefficient is at least $3\mu_l/4-1/2\ge\mu_l/4$.
+
+At the output, \eqref{dt:common} and smoothness imply $U_N X_N\le\|X_N\|^2/2+O(\delta)$. Telescope \eqref{dt:suffix} to get
+\[
+ h_{Nj} U_N+\sum_{j<l<N} h_{lj}(U_l-U_{l+1})=
+ \begin{cases}
+ U_{j+1}+2R_j & j>i,\\
+ \lambda U_{i+1}+bR_i& j=i .
+ \end{cases}
+\]
+Indeed consecutive coefficients differ by the corresponding coefficient on the right. On summing and changing order we have the bound in \eqref{dt:trans} with quadratic part $\|X_N\|^2/2+\sum_{i<l<N}\mu_l\|X_l\|^2$.
+
+At $s_l-\beta V$ the first-order remainder relative to $s_l$ is at most $\beta(e_l^-+\|P_l^-\|^2/2)=O(d)$ by convexity, and zero if $\beta=0$. Thus $\|P_l\|\le\|X_l\|+O(\sqrt d)$. Since $0\le h_{lj}\le1+2(l-j)$ for $j\ge i$,
+\[
+ \|X_{i+k}\|\le5^k\|P\|+O(\sqrt d)\qquad(1\le k\le n)
+\]
+by induction using $\sum_{a\ge1}(1+2a)5^{-a}=7/8$. Its square is at most $(3/2)25^k\|P\|^2+O(d)$. Since $\mu_{i+k}\le n/k\le 1+n-k$, the claim follows from
+\[
+ \frac32\left(\frac12+\sum_{a\ge1}(1+a)25^{-a}\right)<1.\qedhere
+\]
+\end{proof}
+
+\subsection{A geometric mesh of tests}
+Let $\widetilde y=y_{i-1}+D_0$ where $D_0$ is a fixed bounded-coefficient combination of $U_0,\ldots,U_{i-2}$, possibly zero. Suppose
+$\|U_{s_{i-1}+D_0}-U_{i-1}\|\le d$, increasing the preceding error bound to the larger one if needed. Put
+\[
+ s_*=\widetilde y+\frac b{b-\lambda}V_i,\qquad
+ D=s_*-s_i,\qquad I(t)=G(s_i+tD)-G(s_i)+tU_i D,\quad 0\le t\le1 .
+\]
+The vector $D$ lies in the earlier gradient span. Replace just row $i$ by $s_i+tD$ and use \eqref{dt:suffix} thereafter. At every $t$ included in the list,
+\begin{equation}\label{dt:I}
+ (1-t) I'(t)\le 2\cdot25^{N-i} I(t)+O(\sqrt\delta+d).
+\end{equation}
+Indeed let $P=U_{s_i+tD}-U_i$. Then $I(t)=e+\|P\|^2/2$, $I'(t)=-PD$. Compare supports at the actual lifted point of $s_{i-1}+D_0$. It differs from $\widetilde y$ by at most $d$. The slack there for $L_i$ is $O(\sqrt\delta+d)$ by \eqref{dt:orth} and \eqref{dt:move}, since $D_0$ uses only directions earlier than $i-1$. At the changed point use $L_{i+1}$. The two comparisons give
+\begin{align*}
+ P(U_i+s_i-\widetilde y)&\le-e-tPD-\|P\|^2+O(\sqrt\delta+d),\\
+ (U_i-U_{i+1})P&\le e+O(\sqrt\delta).
+\end{align*}
+Using $R_i=z-U_i-V_i$ and \eqref{dt:zP},
+\begin{align*}
+ (\lambda U_{i+1}+bR_i)P
+ &\ge (b-\lambda)(1-t)I'(t)+(b-\lambda-b/4)\|P\|^2\\
+ &\hspace{14mm}+(b-2\lambda)e-O(\sqrt\delta+d).
+\end{align*}
+Both extra terms are nonnegative and $b-\lambda\ge1$, so Lemma~\ref{dt:transfer} implies \eqref{dt:I}.
+
+For $q_n=4\cdot25^n/(1+4\cdot25^n)$ include just the tests
+\begin{equation}\label{dt:mesh}
+ t_j=1-q_n^j,\qquad 1\le j\le K,\qquad t_0=0\ \text{for reference}.
+\end{equation}
+Convexity at the right endpoint and \eqref{dt:I} give
+\[
+ I(t_j)-I(t_{j-1})\le(t_j-t_{j-1})I'(t_j)
+ \le I(t_j)/2+O(\sqrt\delta+d).
+\]
+For all $0\le j\le K$ this yields
+\begin{align*}
+ I(t_j)&\le O(2^j(\sqrt\delta+d)),\\
+ \|U_{s_*}-U_i\|&\le O\big(2^{j/2}\sqrt{\sqrt\delta+d}+q_n^j\big)
+\end{align*}
+by Lipschitz continuation to the actual endpoint. No endpoint query is needed. If $d=O(r^\beta)$ with $0<\beta\le1$, take $j=\lfloor\beta\log_2(1/r)/2\rfloor\le K$. The first term is $O(r^{\beta/4})$ and the second is $O(r^{\beta\alpha_n})$, since $-\log_2 q_n\ge1/(4\cdot25^n+1)$. Thus this step replaces the error exponent $\beta$ by $\beta\alpha_n$.
+
+\subsection{Ordering and counting the tests}
+Use \eqref{dt:mesh} for each of the following targets. All the rows can be written down before the first oracle call.
+\begin{enumerate}
+ \item For $u=N-1,N-2,\ldots,1$ in this order, take $i=u,u+1,\ldots,N-1$. Target $s_i-V_u$. If $i=u$ choose $\lambda=0,D_0=0$. The needed later targets $s_l-V_{i+1}$ are already controlled. If $i>u$ choose $\lambda=1,D_0=-V_u$. This uses the preceding target in the same group.
+ \item For $i=2,\ldots,N-1$ target $s_i-\sum_{u=1}^i V_u$. Choose $\lambda=0,D_0=-\sum_{u=1}^{i-1}V_u$. The case $i=1$ was already covered and the first group supplies every needed later target.
+\end{enumerate}
+Indeed $s_i=y_{i-1}+2V_i$ on the reference for $i<N$, giving exactly these endpoints. In absolute coefficients at row $i$, subtract $t_j c_l\mathbf 1_{\{l<u\}}$ in column $l$ for the first type, or $t_j(i-l)c_l$ for the second. Use the reference rows before $i$, the later queries of \eqref{dt:suffix}, and the unchanged absolute output row.
+
+Start with $\beta=1$ and multiply the common available exponent by $\alpha_{N-i}$ for each group of $K$ tests. In the first type each $n=N-i$ occurs $N-n$ times, and in the second type $1\le n\le N-2$ occur once more. This gives $\chi_N$ and exactly the count $m_K$ in Theorem~\ref{dt:rand}. The bounds on all coefficients are independent of $K$.
+
+\head{Collapse of the support slacks}
+At $s_*=s_{N-1}-\sum_{u=1}^{N-1} V_u$, the gradient differs from $U_{N-1}$ in our sign convention by $O(r^{\chi_N})$. By \eqref{dt:orth} and \eqref{dt:move}, its lifted energy also changes by $O(r^{\chi_N})$. For $j<N-1$, support $L_j$ increases by
+\[
+ (N-1-j)c_j\|U_j\|^2+O(r^{\chi_N})
+ =2W(N-1-j)+O(r^{\chi_N}).
+\]
+The last two supports change only by the error term. Thus all reference slacks here are $O(r^{\chi_N})$. Use \eqref{dt:weighted} with $Z=z$ and $x=r^{\chi_N/2}$ to obtain
+\[
+ \|z\|^2\ge 2W^2-O_N(\delta r^{\chi_N/2}).
+\]
+Equation \eqref{dt:base} for the reference table and rescaling by $\delta^2$ now give \eqref{dt:lots}. This proves Theorem~\ref{dt:rand}.

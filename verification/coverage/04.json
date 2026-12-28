@@ -1,0 +1,171 @@
+[
+  {
+    "label": "th:main",
+    "title": "常步长精确比率与同时取等",
+    "status": "proved",
+    "refs": [
+      "PL01.Family.PG.Outer.strong",
+      "PL01.Family.PG.Outer.unit",
+      "PL01.Family.PG.Outer.ends",
+      "PL01.Family.PG.Transfer.Domain.sharp_all",
+      "PL01.Family.PG.Transfer.Frame.Join.middle_lower",
+      "PL01.Family.PG.Fan.Motion.Similar.horizons",
+      "PL01.Family.PG.Transfer.Columns.First.bounds",
+      "PL01.Family.PG.Transfer.Columns.First.solves",
+      "PL01.Family.PG.Transfer.Columns.First.evaluated",
+      "PL01.Family.PG.Transfer.Columns.enclosure",
+      "PL01.Family.PG.Transfer.Columns.Record.correct",
+      "PL01.Family.PG.Transfer.Columns.verified",
+      "PL01.Family.PG.Transfer.Columns.entries",
+      "PL01.Family.PG.Transfer.Columns.Fixed.example_value",
+      "PL01.Family.PG.Transfer.Columns.fixed_gap",
+      "PL01.Family.PG.Transfer.Columns.conventional",
+      "PL01.Family.PG.example_ratio",
+      "PL01.Family.PG.Crossing.quadratic",
+      "PL01.Family.PG.Split.well_defined",
+      "PL01.Family.PG.Split.target",
+      "PL01.Family.PG.Split.stationary",
+      "PL01.Family.PG.Split.raise_parameter",
+      "PL01.Family.PG.same_parameter",
+      "PL01.Family.PG.Outer.maximum",
+      "PL01.Family.PG.Outer.schedule",
+      "PL01.Family.PG.SharpBand.iterate",
+      "PL01.Family.PG.middle_theorem"
+    ],
+    "scope": "ℓ=p 和 p=1 分支分别使用一维取等构造。−1≤ℓ<p<1 且 p>0 时存在同一参数框架和唯一接合点，对每个 β>0 及每个自然数 N 给出实际可达最大值。中段的同一平面实例同时实现全部轮数。第 1 节数值用中点两列级数展开证明，逐项连接到 ODE 与传递矩阵。核对 p=2/3、ℓ=0、步长 3/2 时的二次模型上界 1/4、实际例子 152/605、真实最坏比率的 20 位开区间。补证有效域上每一步存在且唯一、零间隙处保持原位、ℓ≥p 时提高 PL 参数保持问题同值。变步长的有限步乘积上界和同一外段上的取等另列。",
+    "missing": ""
+  },
+  {
+    "label": "prop:mon",
+    "title": "两支的单调性、唯一接合点与最优步长",
+    "status": "proved",
+    "refs": [
+      "PL01.Family.PG.Transfer.Frame.junction",
+      "PL01.Family.PG.Transfer.Frame.Join.radial_increasing",
+      "PL01.Family.PG.Transfer.Frame.Join.line_decreasing",
+      "PL01.Family.PG.Transfer.Frame.Join.crest",
+      "PL01.Family.PG.Transfer.Frame.Join.unique_best",
+      "PL01.Family.PG.Outer.strong_opt",
+      "PL01.Family.PG.Outer.unit_opt",
+      "PL01.Family.PG.Transfer.Columns.use_opt",
+      "PL01.Family.PG.Transfer.Columns.quadratic_opt",
+      "PL01.Family.PG.Transfer.Columns.quadratic_bound",
+      "PL01.Family.PG.Transfer.Columns.entire_table",
+      "PL01.Family.PG.Transfer.Columns.Best.unique",
+      "PL01.Family.PG.Transfer.Columns.at_two_thirds",
+      "PL01.Family.PG.Transfer.Frame.Join.coordinate_strict",
+      "PL01.Family.PG.Transfer.Frame.Join.coordinate_ct",
+      "PL01.Family.PG.Transfer.Frame.Join.coordinate_end",
+      "PL01.Family.PG.Transfer.Frame.Join.coordinate_radial",
+      "PL01.Family.PG.Transfer.Frame.Join.coordinate_straight",
+      "PL01.Family.PG.Transfer.Frame.Join.coordinate_best",
+      "PL01.Family.PG.Transfer.Frame.Join.unique_peak",
+      "PL01.Family.PG.Transfer.Frame.Join.at_peak"
+    ],
+    "scope": "中段以 mark=1/2 给出唯一峰值，最优 β 同时适用于全部正轮数。九行中三列共 27 个八位舍入数均已核准。第 1 节开头更长的最优比率 0.2644064104 为四舍五入值，精确小数以 0.26440641036644899217 开头，原文的省略号需改为近似写法。将有界坐标显式换回论文的 Y，证明它严格递增、连续且右端趋于正无穷。Y=1 给出任意正轮数的唯一最优点。",
+    "missing": ""
+  },
+  {
+    "label": "lem:env",
+    "title": "包络估计",
+    "status": "proved",
+    "refs": [
+      "PL01.Family.PG.Split.Data.envelope"
+    ],
+    "scope": "给出满足目标上界的具体可行点，取下确界得到文中估计。",
+    "missing": ""
+  },
+  {
+    "label": "lem:two",
+    "title": "两个活跃斜率",
+    "status": "proved",
+    "refs": [
+      "PL01.Family.PG.Fan.Motion.FanLaw.two",
+      "PL01.Family.PG.Fan.Motion.FanLaw.pair"
+    ],
+    "scope": "对非零点的两个支撑面证明距离估计和线段上全部凸组合的 PL 不等式。",
+    "missing": ""
+  },
+  {
+    "label": "prop:all",
+    "title": "所有次梯度",
+    "status": "proved",
+    "refs": [
+      "PL01.Family.PG.Fan.Motion.FanLaw.all"
+    ],
+    "scope": "包含零点和全部次梯度的全局不等式。",
+    "missing": ""
+  },
+  {
+    "label": "lem:suff",
+    "title": "路径加权充分条件",
+    "status": "proved",
+    "refs": [
+      "PL01.Family.PG.Action.Modes.Round.upper",
+      "PL01.Family.PG.Action.Modes.Flat.upper",
+      "PL01.Family.PG.Transfer.Seed.Radial.upper",
+      "PL01.Family.PG.Transfer.Seed.Straight.upper"
+    ],
+    "scope": "以合法权重、预算和正则性表达径向与直线分支的充分条件，得到一步上界。",
+    "missing": ""
+  },
+  {
+    "label": "lem:low",
+    "title": "全弧 Riccati 证书",
+    "status": "proved",
+    "refs": [
+      "PL01.Family.PG.Transfer.Seed.Mirror.Reed.ready",
+      "PL01.Family.PG.Transfer.Seed.Mirror.Reed.riccati",
+      "PL01.Family.PG.Transfer.Seed.Mirror.Reed.normalize",
+      "PL01.Family.PG.Transfer.Seed.Mirror.Reed.backward_solution",
+      "PL01.Family.PG.Transfer.Seed.Mirror.Reed.both_radial",
+      "PL01.Family.PG.Transfer.Frame.Spot.low_signs",
+      "PL01.Family.PG.Transfer.Frame.Join.all_checks",
+      "PL01.Family.PG.Transfer.Frame.Join.sharp_by_checks"
+    ],
+    "scope": "在两条开分支构造同一个贯穿整弧的反向解。用八组有理多项式和 145 次闭区间符号检验证明负半弧的下界，在接触点比较导数。换回 y=θ/z 后得到 τ(1)=2/(1+q)、方程 (ric) 和 (tauineq) 全部三式。与高曲率的预算合并，经原稿的两项检查归约得到锐界。",
+    "missing": ""
+  },
+  {
+    "label": "lem:poly",
+    "title": "高曲率显式权重的多项式符号",
+    "status": "proved",
+    "refs": [
+      "PL01.Family.PG.Polys.polynomial_signs",
+      "PL01.Family.PG.Transfer.Frame.Spot.signs",
+      "PL01.Family.PG.Transfer.Seed.Bend.radial",
+      "PL01.Family.PG.Transfer.Seed.Bend.line"
+    ],
+    "scope": "用内核整数检验得到符号与两支的内部条件。",
+    "missing": ""
+  },
+  {
+    "label": "lem:high",
+    "title": "高曲率两条积分预算",
+    "status": "proved",
+    "refs": [
+      "PL01.Family.PG.Transfer.Seed.Bank.integrate",
+      "PL01.Family.PG.Transfer.Seed.Bank.line_budget",
+      "PL01.Family.PG.Transfer.Seed.Bank.round_budget",
+      "PL01.Family.PG.Transfer.Frame.Spot.high_signs",
+      "PL01.Family.PG.Transfer.Frame.Join.sharp_all"
+    ],
+    "scope": "以七个有理系数包络、十四个多项式检验、切线与弦线估计和原函数比较证明相同结论。区间细分程序不参与证明。",
+    "missing": ""
+  },
+  {
+    "label": "prop:der",
+    "title": "逆振幅导数与严格改进",
+    "status": "proved",
+    "refs": [
+      "PL01.Family.PG.Transfer.Frame.Spot.radial_change",
+      "PL01.Family.PG.Transfer.Frame.Spot.straight_change",
+      "PL01.Family.PG.Transfer.Change.derive",
+      "PL01.Family.PG.Transfer.Change.derive_neg",
+      "PL01.Family.PG.Transfer.Frame.Join.slopes",
+      "PL01.Family.PG.Transfer.Frame.Join.strict_amp"
+    ],
+    "scope": "两支分别换元求导，接合点不要求可导。整个中间开区间均严格超过两条外段公式。",
+    "missing": ""
+  }
+]

@@ -1,0 +1,86 @@
+\section{A path supplied by global PL}\label{s:flow}
+Normalize by replacing $f$ with $(f-f_*)/L$. Henceforth $L=1$, $f_*=0$, and $g(x)=\nabla f(x)$. For all $x,v$,
+\begin{equation}\label{e:taylor}
+ \ell\norm v^2\le 2f(x+v)-2f(x)-2\ip{g(x)}v\le\norm v^2,\qquad
+ 2pf(x)\le\norm{g(x)}^2\le 2f(x).
+\end{equation}
+The last bound uses $v=-g(x)$ in the upper estimate. It implies the amplitude $|1-h|$ is an upper bound for $h\le0$ or $h\ge2$ by substituting $-hg(x)$ in \eqref{e:taylor}. The same argument works for all $h$ if $p=1$, by equality in the gradient bound. A quadratic of curvature one realizes these bounds.
+
+For $p<1$, translate coordinates so the current point equals its gradient, denoted $g$, with $G=\norm g$. Write $d=h-1$, so the new point is $-dg$. If $E=f(g)-G^2/2=0$, \eqref{e:taylor} gives $f(-dg)\le d^2 f(g)$. For $E>0$ rescale once more by $s^{-2}f(s\,\cdot)$ with $s=\sqrt{2aE}$. Continuing to use the same letters gives
+\begin{equation}\label{e:scaling}
+ 2f(g)=1/a+G^2,\quad \nabla f(g)=g,\quad G\ge1 .
+\end{equation}
+The last inequality is PL at the starting point.
+
+\begin{lem}[A common path of upper quadratics]\label{l:flow}
+Fix $0<S<1/a$ and put $w(s)=1-as$, $\Lambda(s)=-2s+as^2$. For every sufficiently small $\varepsilon>0$ there is a continuously differentiable $Y$ on $[0,S]$ satisfying
+\begin{align}
+ Y(0)=0,\quad \norm{Y'}&\le1,\label{e:path}\\
+ 2\ip gY-m\norm Y^2&\le\Lambda(s)+\varepsilon s^2,\label{e:obs}\\
+ 2f(u)&\le w(s)^2/a+\norm{u-Y(s)}^2+O(\varepsilon).\label{e:cap}
+\end{align}
+The last estimate is uniform in $s$ and in $u$ in any fixed bounded set. In particular the same path works for all the test points.
+\end{lem}
+\begin{proof}
+Put $\lambda=1-\eta$, $\eta=\varepsilon/(1+2m^2)$ and take $\varepsilon<1/2$. Consider
+\[
+ e_\lambda(u)=\sup_x\left\{f(x)-\frac{\norm{x-u}^2}{2\lambda}\right\}.
+\]
+The objective is strongly concave in $x$. The maximizing point $x(u)$ exists by the contraction mapping theorem applied to $x=u+\lambda\nabla f(x)$. The map $x(\cdot)$ is $1/(1-\lambda)$-Lipschitz. Testing the maximizers at each other's arguments and bounding the resulting quadratic errors yields
+\[
+ \nabla e_\lambda(u)=\frac{x(u)-u}{\lambda}=\nabla f(x(u)),\qquad
+ e_\lambda(u)=f(x(u))-\lambda\norm{\nabla e_\lambda(u)}^2/2 .
+\]
+In particular the gradient is Lipschitz. Substitution in PL shows that
+\begin{equation}\label{e:invPL}
+ 2a e_\lambda(u)\le(1+a\eta)\norm{\nabla e_\lambda(u)}^2 .
+\end{equation}
+The lower curvature of $e_\lambda$ is at least $\ell/(1-\lambda\ell)$. Indeed, in the supremum at $u+\Delta$ replace $f$ by its lower quadratic support at $x(u)$ and maximize this quadratic. The result has value $e_\lambda(u)$ and gradient $\nabla e_\lambda(u)$ at $\Delta=0$, with precisely that curvature. Its difference below $-m$ is
+\[
+ -m-\frac{\ell}{1-\lambda\ell}
+ =\frac{\ell^2\eta}{(1-\ell)(1-\lambda\ell)}
+ \le 2m^2\eta\le\varepsilon.
+\]
+
+Set $u_0=\eta g$. Then $x(u_0)=g$, $\nabla e_\lambda(u_0)=g$ and $2e_\lambda(u_0)=1/a+\eta G^2$. Solve
+\[
+ U(0)=u_0,\qquad
+ U'=-\frac{\nabla e_\lambda(U)}{\max\{1-aS,\norm{\nabla e_\lambda(U)}\}}.
+\]
+The vector field is globally Lipschitz and its norm is at most one. Compare $e_\lambda(U(s))$ with $H_s=e_\lambda(u_0)+\Lambda(s)/2$. Wherever $e_\lambda(U(s))>H_s$, inequality \eqref{e:invPL} gives
+\[
+ (1+a\eta)\norm{\nabla e_\lambda(U)}^2>
+ w(s)^2+a\eta G^2\ge(1+a\eta)w(s)^2 .
+\]
+At every such point the derivative of the difference is strictly negative since $w(s)\ge 1-aS$. The difference starts at zero and remains nonpositive. Put $Y=U-u_0$. The lower quadratic support at $u_0$ and $\norm Y\le s$ give \eqref{e:obs}. The definition of $e_\lambda$ yields
+\[
+ 2 f(u)\le w(s)^2/a+\eta G^2+\lambda^{-1}\norm{u-Y(s)-\eta g}^2 .
+\]
+This proves the uniform assertion.
+\end{proof}
+
+\head{Steps up to one}
+At $h=1$ the new point is zero. Take $S=1/(1+a)$ in \eqref{e:cap} and use $\norm{Y(S)}\le S$. Then $2f(0)\le1/(a(1+a))$, which is at most $(1-p)^2(1/a+G^2)$. The case $E=0$ is immediate. For $0<h<1$ apply this unit-step estimate to $hf$ with PL parameter $hp$. This argument only needs the general lower curvature $-1$. A quadratic of curvature $p$ realizes the bound at every iteration.
+
+\head{An elementary improvement in the full class}
+Here $m=1/2$. Use \eqref{e:obs} in \eqref{e:cap} at $u=-dg$ with $0<d\le1$, then $\norm{Y(s)}^2\le s^2$. Letting $\varepsilon\downarrow0$ gives
+\[
+ 2f(-dg)\le 1/a+d^2G^2-2(1+d)s+(1+a+d A)s^2.
+\]
+Taking $s=S=(1+d)/(1+a+dA)<1/a$ and rearranging,
+\begin{equation}\label{e:crude}
+ 2a\{f(-dg)-d^2 f(g)\}\le
+ \frac{(1+d)(1-Ad(1+d))}{1+a+dA}.
+\end{equation}
+Using $2af(g)\ge1+a$ when the right-hand side is positive yields a bound without any root finding. If $C=1-ph(3-h-p)$, then
+\begin{equation}\label{e:noRoot}
+ \rate(p,-1,h)\le U=\max\left\{d^2,\ C-\frac{pdh(1-p)^2}{2+(1+p)d}\right\}< C
+ \qquad (1<h<2-p).
+\end{equation}
+Indeed $C-d^2=h(1-p)(2-p-h)>0$. At $p=1/2,h=4/3$ this gives $U=1/5$.
+
+For $1<h<h_1$ even the first inequality in \eqref{e:noRoot} is strict. To see this, let $Y_1=Y(S)$, $Y_m=Y(S/2)$ and $V=Y_1-2Y_m$. The parallelogram identity gives $\norm{Y_1}^2+\norm V^2\le S^2$. Use \eqref{e:obs} at the two times to bound $2\ip g{Y_1}$ by either $-2S+(A+\varepsilon)S^2$ or $-2S+(A+\varepsilon)S^2/2+2\ip gV$. Average with weights $1-\theta,\theta$, multiply by $d$, and use $\norm{V-d\theta g}^2\ge0$. This adds
+\[
+ -d\theta AS^2/2+d^2\theta^2G^2
+\]
+to the upper estimate for the squared distance before taking the limit. It is negative for $\theta=AS^2/(AS^2+4dG^2)$. As $d^2<U$ here, strictness holds for every individual objective. The existence result of Section~\ref{s:construction} passes strictness to the supremum.

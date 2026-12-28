@@ -1,0 +1,114 @@
+\section{Which schedules multiply exactly?}\label{s:schedule}
+The product of sharp one-step ratios always bounds a schedule of predetermined steps. Even for two steps, equality in this bound depends on the stepsizes. We give a complete criterion.
+
+\begin{thm}[Multiplication criterion]\label{t:schedule}
+Assume $0<p<1$ and $-1\le\ell<p$. Fix a finite list of real steps $h_i$ and take $x_{i+1}=x_i-h_i g(x_i)$. Delete the zero steps. The worst ratio over real Hilbert spaces is a maximum. It equals
+\begin{equation}\label{e:prod}
+ \prod_i \amp(h_i)^2
+\end{equation}
+if and only if at least one of the following holds.
+\begin{enumerate}[label=(\roman*)]
+ \item Every step belongs to $(0,h_0]$.
+ \item Every step belongs to $(-\infty,0)\cup[h_1,\infty)$.
+ \item All the steps are identical.
+\end{enumerate}
+Otherwise the maximum is strictly less than \eqref{e:prod}. In case (i) dimension $N+2$ suffices for a list of length $N$.
+\end{thm}
+For instance, at $p=1/2,\ell=-1$, alternating $1.1$ and $1.2$ admits the product as an exact worst-case ratio, while alternating $1.3$ and $1.4$ makes that bound strict. The theorem does not determine the exact ratio in the latter case.
+
+\subsection{An invariant at both ends of a sharp step}
+For $h\ne0$ put
+\begin{equation}\label{e:mark}
+ e(h)=\begin{cases}
+ p,&0<h\le h_0,\\
+ \eta(z),&h=1+D(z),\ z>0,\\
+ 1,&h<0\text{ or }h\ge h_1.
+ \end{cases}
+\end{equation}
+Write $G=g(x)$, $y=x-hG$ and $U=g(y)$. We will show that $f(x)>0$ and $f(y)=\amp(h)^2f(x)$ imply
+\begin{equation}\label{e:both}
+ \norm G^2/(2f(x))=\norm U^2/(2f(y))=e(h).
+\end{equation}
+The open critical branch follows from Theorem~\ref{t:rigid}. We treat the other cases, including both transition points.
+
+\head{Positive steps at most one}
+We have $2f(x)>\norm G^2$, because otherwise the amplitude would be at most $1-h<1-ph$. Use \eqref{e:scaling} with $x=G$ and set $S=h/(1+a)$. In \eqref{e:cap},
+\[
+ w(S)=1-ph,\quad
+ \norm{(1-h)G-Y(S)}\le (1-h)\norm G+S\le(1-ph)\norm G.
+\]
+Equality forces $\norm G=1$. Comparison at the endpoint as in \eqref{e:end} gives $\norm U=(1-ph)\norm G$.
+
+\head{Short curves including the first transition}
+For $1<h\le h_0$ use the short branch including its final parameter. In the same normalization we have $z=0$, $c=\norm G\ge1$. Proposition~\ref{p:compare} gives $\norm U=R\norm G$ as in \eqref{e:end}, and
+\[
+ \lim_{\varepsilon\downarrow0}\norm{Y(\tau)+dG}=cP .
+\]
+Indeed the estimate at $S$ is tight and the final straight continuation adds at most $\Delta$. If $\Delta>0$, this already forces $c=1$. At $\Delta=0$ the following argument also works. Since $j=0$ and $\lambda_1>0$, the identity in \eqref{e:distance} shows $\mathcal P(\tau)\to0$. For $z=0$ the signed term $(1-c^2)z^2/B^3$ in \eqref{e:potential} vanishes. Integrating as in Section~\ref{s:rigid} gives, for each fixed $s\in(0,\tau)$,
+\[
+ e_Y(s)-\frac{X(s)}{X(\tau)}e_Y(\tau)\longrightarrow0 .
+\]
+By the speed bound, $c\norm{Z(s)}\le s+(1+c)\tau X(s)/X(\tau)$. Now $X'(0)=0$ and $\norm{Z'(0)}=1$, so division by $s$ and passage to zero give $c\le1$. This proves \eqref{e:both} even at $h_0$.
+
+\head{The upper transition}
+Put $d=q_\infty$, so $k=1+md>0$. Suppose $2f(x)>\norm G^2$ and use \eqref{e:scaling}. Set
+\[
+ S=\frac{1+d}{1+a+dA}<1/a,\qquad Y_1=Y(S),\quad
+ V=Y_1-2Y(S/2).
+\]
+Using only the endpoint obstacle and $\norm{Y_1}\le S$ in \eqref{e:cap} would give
+\[
+ 2a\big(f(y)-d^2 f(x)\big)\le
+ \frac{(1+d)\{1-(1+a-m)d-Ad^2\}}{1+a+dA}=0.
+\]
+This bound is strict. To see it directly for either sign of $m$, combine the endpoint bound on $2\ip G{Y_1}$ with the one obtained from $2Y(S/2)=Y_1-V$. Give the latter weight $\theta\in(0,1]$. Before bounding the norm terms, this yields
+\begin{align*}
+ \norm{Y_1+dG}^2
+ &\le d^2\norm G^2+d(-2S+aS^2)-d\theta a S^2/2\\
+ &\quad +(k-d\theta m/2)\norm{Y_1}^2+d\theta m\norm V^2/2\\
+ &\quad +d\theta\ip{2G-mY_1}V+O(\varepsilon).
+\end{align*}
+Since $k-d\theta m\ge k_0=\min(k,1)>0$ and $\norm{Y_1}^2+\norm V^2\le S^2$, the change in the bound from using only the endpoint is at most
+\[
+ -d\theta AS^2/2-k_0\norm V^2+
+ d\theta(2\norm G+|m|S)\norm V+O(\varepsilon).
+\]
+Taking $\theta=k_0 AS^2/(k_0 AS^2+d(2\norm G+|m|S)^2)$ and completing a square bounds this by $-d\theta AS^2/4+O(\varepsilon)$. Thus equality at $h_1$ requires $\norm G^2=2f(x)$.
+
+\head{All remaining steps}
+For $h>h_1$, equality requires equality at $h_1$ by the propagation bound in Section~\ref{s:calculus}. For $h<0$, the smoothness estimate $2f(y)\le2f(x)-h(2-h)\norm G^2$ requires $\norm G^2=2f(x)$ as well. In every one of these cases, including $h_1$, the upper quadratic $\norm{\cdot-(x-G)}^2/2$ is tight at $y$. Its gradient at $y$ equals $U$, giving $\norm U^2=2f(y)$.
+
+\head{Necessity and strictness}
+By Theorem~\ref{t:compact} the whole schedule has a maximizing model. All factors are positive. If the product is attained, every step is sharp, so \eqref{e:both} forces all nonzero steps to have the same $e(h)$. On the open critical branch $e(h)$ is strictly increasing from $p$ to $1$. This proves necessity of the classification and strictness in the other cases.
+
+\subsection{Prescribing arbitrary short steps}
+Case (ii) is realized by a quadratic of curvature one and case (iii) by Theorem~\ref{t:fixed}. To prove sufficiency in case (i), use the appropriately scaled short arc and its straight continuation at each step $h_i>1$. Its initial and final gradients are opposite to the corresponding unit tangents since $z=0$. For $0<h_i\le1$ use just a straight segment, reducing the remaining weight $w$ to $(1-ph_i)w$. It has length $h_i w/(1+a)$. The identity $x_{i+1}=x_i-h_i g_i$ holds in both cases by \eqref{e:flip} or direct substitution.
+
+The angles now vary between pieces. Write $c_i$ for the cosine of the turn in piece $i$, equal to one on straight pieces. By Lemma~\ref{l:cone}, $\lambda\le c_i\le1$ with
+\[
+ \lambda=0\quad(m\le0),\qquad
+ \lambda=\max\{0,(m-a)/(4m)\}\quad(m>0).
+\]
+Take orthonormal vectors $b_0,e_0,\ldots,e_N$. Construct the joint tangents backwards using
+\begin{align*}
+ u_N&=e_N,\qquad t_i=(c_i-\lambda)/(1-\lambda),\\
+ u_i&=t_i u_{i+1}+\sqrt{1-t_i^2}\,e_i,\qquad
+ T_i=\sqrt\lambda\,b_0+\sqrt{1-\lambda}\,u_i .
+\end{align*}
+All $T_i$ have norm one, $\ip{T_i}{T_{i+1}}=c_i$, and $\ip{T_i}{T_j}\ge\lambda$ since every $u_i$ has nonnegative coordinates. We also have
+\begin{equation}\label{e:jumps}
+ \ip{T_i-c_iT_{i+1}}{T_j}\ge0\qquad\text{for all }i<N,\ j\le N .
+\end{equation}
+For $j\ge i+1$ the left side equals $(1-t_i)\lambda(1-\ip{T_{i+1}}{T_j})$. For $j=i$ it is $1-c_i^2$. For earlier $j$, use the recursion
+\[
+ T_j=t_jT_{j+1}+(1-t_j)\sqrt\lambda\, b_0+
+ \sqrt{(1-\lambda)(1-t_j^2)}\,e_j .
+\]
+The last term is orthogonal to $T_i,T_{i+1}$, and the $b_0$ term gives a nonnegative contribution.
+
+Place each turning arc in the plane of $T_i,T_{i+1}$. For a turn of angle $\alpha_i>0$, an intermediate tangent at angle $\beta$ from $T_i$ equals
+\[
+ \frac{\sin(\alpha_i-\beta)}{\sin\alpha_i}T_i+
+ \frac{\sin\beta}{\sin\alpha_i}T_{i+1}.
+\]
+Both coefficients are nonnegative and their sum is at least one. Thus all pairwise tangent inner products are at least $\lambda$, and \eqref{e:jumps} holds with any intermediate tangent on the right. The negative of the terminal normal is a positive multiple of $T_i-c_iT_{i+1}$. Consequently the support proof in Lemma~\ref{l:planes} remains valid. Finish with a straight segment in direction $T_N$ to weight zero. The convex hull in the finite-dimensional lift is compact and the proof of Lemma~\ref{l:earliest} uses only the tangent bounds just established. The envelope therefore realizes a global admissible function. At each joint $\norm{g_i}=w_i$ and $2f(x_i)=w_i^2(1+1/a)$, so the ratios are exactly the prescribed ones. This proves Theorem~\ref{t:schedule}.\hfill$\square$

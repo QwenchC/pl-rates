@@ -1,0 +1,59 @@
+\section{One instance for all horizons}\label{sec:repeat}
+
+We now use the absolute coordinates $(X,U)$ on the plane. The minimizer will be at the origin. Set
+\begin{equation}\label{eq:zig}
+ x_i=\left(\frac{(-1)^iD^i}{1+D},\ \frac{YD^i}{1-D}\right),\qquad i\in\mathbb Z .
+\end{equation}
+Let $R_i=\operatorname{diag}((-1)^i,1)$. The copy labelled $i$ of the contact path has positions $Z_c=x_{i+1}+D^i R_i Z$ and gradients $g_c=D^i R_i g$, with $Z,g$ from \eqref{eq:contact}. Include the appended straight segment when present. Exclude the radial continuation from the contact path.
+
+Travel in order of decreasing $i$. The gradient and position at adjacent ends agree. For the radial case these assertions reduce to $D(1-\rho)=\alpha$ and $D V_+=V_-$, and for the straight case to $D(1+pT_0)V_+=V_-$ and the fact that each segment ends at $x_i$. Thus away from the limiting origin we have a continuous path of pairs. Put
+\[
+ Z_c=(X_c,U_c),\quad g_c=(\psi W,W/k),\qquad
+ R=(g_c)_1-X_c,\qquad
+ \sqrt{HJ}\,t=(g_c)_2-\ell U_c .
+\]
+Here $\psi=(-1)^i\theta$ and $W=D^i V$ on each arc. Along an appended segment $\psi$ stays constant while $W$ increases by the factor $1+p t_{\rm line}$. In particular $|\psi|\le z<1$. On an arc
+$\dd t=D^i S\,\dd\theta/\omega_\theta$ and on a segment $\dd t=D^i V_+\,\dd t_{\rm line}$. Thus $t$ increases strictly, and spans $(0,\infty)$ by scaling.
+
+\begin{figure}[htb]
+\centering
+\begin{tabular}{@{}c@{\qquad\qquad}c@{}}
+\textsf{\small Radial, $\gamma L=1.5$}&\textsf{\small Straight, $\gamma L=1.43$}\\[4pt]
+\pgRadial & \pgLine
+\end{tabular}
+\caption{Two fixed examples at $p=2/3,\ell=0$. Arrows connect the iterates. The green arcs carry prescribed gradients, with some support rays shown from $x_1$. The straight branch inserts the orange segments. On the radial branch the arc junctions lie between vertices. The shaded triangles only guide the eye. Both regularizers are finite everywhere.}
+\label{fig:pgfan}
+\end{figure}
+
+\subsection{A finite convex regularizer}
+Define the support intercept by
+\begin{equation}\label{eq:intercept}
+ C(t)=\hh\ip{\matM Z_c}{Z_c}
+       +\ip{(R,\sqrt{HJ}\,t)}{Z_c}
+       -\frac{\norm{g_c}^2}{2p}.
+\end{equation}
+Writing $r(t)=\sqrt{1-\ell\psi(t)^2}$, differentiation gives
+\begin{equation}\label{eq:abc}
+ R'=-H\psi,\qquad C'=\sqrt{HJ}\,U_c-H\psi X_c,\qquad
+ (Wr)'=p r.
+\end{equation}
+This uses $\ip{g_c'}{g_c}=p\ip{g_c}{Z_c'}$. The identities extend by integration up to the ends of each piece, including a zero initial value of $S$.
+On an arc one may replace $Z_c$ in $C'$ by its vertex $x_{i+1}$. The result is positive since $kY=z/m$ and $(1-D)/(1+D)<1$. On a line segment $C'$ increases since $k\,\dd U_c-\psi\,\dd X_c=(1-\psi^2)\,\dd t$. Also $C(Dt)=D^2 C(t)$ and $R(Dt)=-D R(t)$. Consequently $C(t)\ge c_0t^2$ for some $c_0>0$ by compactness on one period and monotonicity from 0.
+
+Extend $C,R,X_c$ evenly to negative arguments, and $W,\psi,U_c$ oddly. Use zero values at $t=0$. The functions $C,R,Wr$ are locally absolutely continuous, also across zero, by the bounds on their derivatives and their zero limits there. We only need measurability of $\psi$ at zero. On the full plane set
+\begin{equation}\label{eq:fan}
+ f(X,U)=\hh(X^2+\ell U^2),\qquad
+ h(X,U)=\max_{t\in\R}\{R(t)X+\sqrt{HJ}\,t U-C(t)\}.
+\end{equation}
+The maximum on any bounded set of spatial points can be taken over a common compact set of parameters, by the quadratic lower bound on $C$ and linear growth of $R$. Hence $h$ is finite, convex and continuous. Its subdifferential is the convex hull of the active slopes. For completeness, the directional derivative is the largest active linear derivative, by taking a convergent subsequence of maximizers along a shrinking displacement. Separation then proves the convex hull assertion.
+
+At any nonzero spatial point $t=0$ is inactive. If $U\ne0$, choose the sign of $t$ to agree with $U$ and use the alternating sign of $R(D^j t)$ to make the other linear term nonnegative. If $U=0$ and $X\ne0$, first take any $t$ with $R(t)\ne0$, which exists by \eqref{eq:abc}. In both cases scaling to small arguments gives a positive value.
+
+\subsection{The prescribed proximal steps}
+At vertex $x_i$ every support of the arc centered there is active. Indeed for $t>0$ the derivative of the maximand is
+\[
+ H\{k[(x_i)_2-U_c]-\psi[(x_i)_1-X_c]\}.
+\]
+On an arc replace $Z_c$ by its vertex. For any two vertices the vertical distance times $k$ is at least $z/m$ times their horizontal distance, by summing consecutive displacements. Hence the derivative is nonnegative before the indicated arc, zero on it, and nonpositive afterward. The derivative decreases on each appended segment and is continuous at the joints, so the same conclusion holds there. Negative parameters cannot improve the value.
+
+At $x_{i+1}$ the support from the initial endpoint of copy $i$ supplies total subgradient $D^i R_i(-a,bY)$. Since $x_i-x_{i+1}=D^i R_i(1,Y)$ and $f$ has Hessian $\matM$, this is exactly the inclusion in \eqref{eq:step} for $x_i^+=x_{i+1}$. Moreover $F(x_{i+1})=D^{2i} E$ by \eqref{eq:intercept} and \eqref{eq:Einv}. This proves the step and ratio identities. We must still verify the global hypothesis for the sum, especially where several supports are active.

@@ -1,0 +1,87 @@
+\section{An exact closure rule for either sign of curvature}\label{ip:rule}
+Suppose $0<p<1$. A pair $(Y,E)$ consists of a point and a real height. For any two such pairs use the operation
+\[
+ (Y,E)\diamond(V,H)=
+ \left(\frac{Y+V}{2},\frac{E+H}{2}-\frac{\lambda}{8}\norm{Y-V}^2\right).
+\]
+For $0<\tau\le1/2$ put
+\[
+ r_\tau=\frac{1+a\tau}{1+2a\tau+a\lambda\tau^2}.
+\]
+This number lies strictly between zero and one.
+
+\begin{thm}\label{ip:closure}
+The data are interpolable if and only if there is a family $\ssup\subset\HH\times\R$ satisfying the following rules.
+\begin{enumerate}[label=(\roman*)]
+\item It contains all $(Y_i,E_i)$.
+\item Every $(Y,E)\in\ssup$ satisfies $E\ge0$ and $E\ge B_i(Y)$ for all $i$.
+\item The family is closed under $\diamond$.
+\item For each $(Y,E)\in\ssup$ and $\tau=1/n$, $n=2,3,\ldots$, it contains a successor $(Z,D)$ such that
+\begin{equation}\label{ip:succ}
+ D+\frac{\norm{Z-Y}^2}{2\tau}\le r_\tau E.
+\end{equation}
+\end{enumerate}
+In that case one interpolating function is
+\begin{equation}\label{ip:recons}
+ F(x)=\inf_{(Y,E)\in\ssup}\{E+\norm{x-Y}^2/2\}.
+\end{equation}
+For finitely or countably many input samples a countable family suffices.
+\end{thm}
+
+\begin{proof}
+\emph{Necessity.} Given an interpolant, form the possibly extended-valued function
+\[
+ e(Y)=\sup_x\{F(x)-\norm{x-Y}^2/2\}.
+\]
+It is nonnegative and lower semicontinuous. At $Y=x-g(x)$ the upper smoothness inequality gives $e(Y)=F(x)-\norm{g(x)}^2/2$. For each $x$, insert the lower quadratic \eqref{ip:curv} in the supremum and maximize. The result is $B_x(Y)$ as in \eqref{ip:defs} with the sample at $x$. It dominates the term $F(x)-\norm{x-Y}^2/2$ and is bounded above by $e(Y)$. Hence $e=\sup_x B_x$ and $e(Y)-\lambda\norm Y^2/2$ is convex. Its epigraph in the original height coordinates, $\ssup=\epi e$, satisfies the first three rules.
+
+Given $(Y,E)\in\ssup$, solve $x=Y+(1-\tau)g(x)$ by contraction. Set $Z=x-g(x)$, $D=e(Z)$ and $G=g(x)$. Then $Y=Z+\tau G$, and the support at $Z$ and PL imply
+\[
+ E\ge D+(\tau+\lambda\tau^2/2)\norm G^2,\qquad
+ \norm G^2\ge2aD .
+\]
+Since $1+\lambda\tau>0$, the largest possible ratio of $D+\tau\norm G^2/2$ to the first lower bound occurs at $\norm G^2=2aD$ when $D>0$. This yields \eqref{ip:succ}, also directly valid for $D=0$. Starting from countably many inputs, repeatedly retain the required midpoints and a single successor for each reciprocal integer. Their union is countable.
+
+\emph{Sufficiency.} Subtract $\lambda\norm Y^2/2$ from the height, take the upward closure and then its norm closure. The result is closed and convex by the midpoint rule. On restoring the height we get the epigraph of a lower semicontinuous function $e$ with $e\ge0$ and $e\ge B_i$ for each $i$. The infimum in \eqref{ip:recons} is unchanged. The function of $Y$ being minimized is strongly convex with modulus $1+\lambda>0$, so it has a unique minimizer $P_x$ by the Cauchy criterion for minimizing sequences.
+
+Add the two quadratic growth inequalities at $P_x,P_{x'}$ to obtain
+\[
+ \ip{x-x'}{P_x-P_{x'}}\ge(1+\lambda)\norm{P_x-P_{x'}}^2 .
+\]
+In particular $P$ is Lipschitz. Testing each minimizer in the other objective proves differentiability of $F$ with $g(x)=x-P_x$. Expanding $\norm{g(x)-g(x')}^2$ and using $\lambda\ge-1/2$ gives the unit Lipschitz bound. Also
+$\ip{g(x)-g(x')}{x-x'}\ge\lambda\norm{x-x'}^2/(1+\lambda)$, which yields \eqref{ip:curv} by integration. The pair $(Y_i,E_i)$ and its lower support force $P_{x_i}=Y_i$ and the prescribed values.
+
+To prove PL fix $x$. For any original pair $(Y,E)$ and $\tau$ as above, test the successor in \eqref{ip:recons} and complete the square to eliminate $Z$. This gives
+\[
+ F(x)\le r_\tau E+\frac{\norm{x-Y}^2}{2(1-\tau)} .
+\]
+Take a minimizing sequence of original pairs. Strong convexity gives $Y\to P_x$, hence $E\to e(P_x)$. Subtract $F(x)=e(P_x)+\norm{x-P_x}^2/2$, divide by $\tau$ and let $\tau\downarrow0$. We obtain $2a e(P_x)\le\norm{x-P_x}^2$, equivalent to PL. This argument requires no successor at newly added limit points. Nonnegativity and repeated unit gradient steps imply $\inf F=0$. In fact $F$ decreases geometrically and $\norm{g}^2\le2F$, so the iterates converge to a minimizer.
+\end{proof}
+
+\head{A stronger version}
+One can replace $r_\tau$ by $1/(1+a\tau)$. In the necessity proof,
+$J_\tau(Y)=D+\tau\norm G^2/2$ minimizes $e(V)+\norm{V-Y}^2/(2\tau)$ at $V=Z$ by the support inequality. The contraction shows local continuity of this minimizer in $\tau>0$. Testing the minimizers at nearby parameters gives
+\[
+ \partial_\tau J_\tau=-\norm G^2/2\le -aJ_\tau/(1+a\tau).
+\]
+Integrate from $\ve>0$ and use $J_\ve\le E$, then let $\ve\downarrow0$. For sufficiency the stronger rule implies the original one, since $\lambda\le a$.
+
+\subsection{Finite levels and dimension}
+For finite input at level $k=1,2,\ldots$, append all pairwise midpoints of the preceding list and the successors for $n=2,\ldots,k+1$ of each preceding element. Retain old entries. Require rule (ii) on the enlarged list. At every finite level the result is a finite system of linear inequalities on the heights and the Gram matrix of positions and gradients. Midpoint positions are known linear combinations. The Gram matrix is positive semidefinite with the prescribed initial block. If the dimension is capped by $d$, also require rank at most $d$.
+
+\begin{cor}\label{ip:levels}
+Feasibility at every depth is equivalent to interpolation in some real Hilbert space, when isometric embedding of the data is permitted. With the rank restriction it is equivalent to interpolation in the fixed dimension.
+\end{cor}
+\begin{proof}
+At any fixed index both height and position norm are bounded uniformly in the final depth. This follows inductively from the midpoint formula and the successor bound with nonnegative height. Extract a diagonal subsequence of all entries. The limit satisfies each constraint and is a positive semidefinite kernel. The quotient of finite formal combinations by its null space, followed by completion, realizes this Gram matrix. A finite rank bound passes to the limit by vanishing minors. The initial finite span can be aligned by an isometry. In a prescribed infinite-dimensional Hilbert space its orthogonal complement can accommodate countably many additional directions. Now use Theorem~\ref{ip:closure}.
+\end{proof}
+The same argument applies to bounded varying data, for instance to a fixed explicit first-order method with fixed initial point and bounded initial gap. All finite levels can include the valid bounds $\norm{g_i}^2\le2f_i$ and $f_i\le E_0+\norm{x_i-Y_0}^2/2$, which recursively bound each query. The upper estimates then decrease to the Hilbert-space worst case. For negative curvature we make no general assertion identifying the latter with the supremum over finite dimensions.
+
+\subsection{The unit endpoint}
+\begin{prop}\label{ip:one}
+For $p=1$ the criterion is $E_i=0$ and $\ip{g_i}{Y_j-Y_i}\le0$ for every $i,j$. If $\ell>0$ all $Y_i$ must also coincide.
+\end{prop}
+\begin{proof}
+Descent and PL give $\norm{g(x)}^2=2F(x)$ and $P=x-g(x)$ is a minimizer. With $C$ the closed minimizer set, smoothness at minimizers gives $F(x)=\dist(x,C)^2/2$. Any nearest point gives a touching upper quadratic, so differentiability forces it to equal $P$. For $n\ge1$ solve $u=x+(1-1/n)g(u)$ by contraction. Then $u-g(u)$ is also nearest to $x$ since $x$ lies between it and $u$. Thus $u=P+n g(x)$. Comparison of distances from $u$ to $P$ and to any point of $C$, followed by $n\to\infty$, gives
+$\ip{g(x)}{Z-P}\le0$ for $Z\in C$. Each point outside $C$ is separated by such a halfspace, so $C$ is convex. Positive lower curvature forces a singleton. Conversely take the closed convex hull of the $Y_i$. The stated tests give the prescribed projections. The squared distance divided by two is convex with gradient $I-\Pi_C$ of Lipschitz constant one by the projection inequality. For a singleton its curvature is one.
+\end{proof}

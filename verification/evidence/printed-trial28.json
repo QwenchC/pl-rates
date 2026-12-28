@@ -1,0 +1,36 @@
+{
+  "entries": {
+    "Paper01": {
+      "exact": true,
+      "log_sha256": "968d9296e5ac85deb44e5953f7233b53abaa4a403a62fc1e3700437bf17a2ede",
+      "printed": 107
+    },
+    "Paper02": {
+      "exact": true,
+      "log_sha256": "fde2dacfc092c897ca8df833b7333eaa43b16382f6d4d7956824664b4b403c14",
+      "printed": 122
+    },
+    "Paper03": {
+      "exact": true,
+      "log_sha256": "a1b64a03f99172b8336e16ac25694b12dc12861bc7d86ee7a934524246fbb659",
+      "printed": 263
+    },
+    "Paper04": {
+      "exact": true,
+      "log_sha256": "4463dc175a65b95201873b4e24af183ff32cba5fe4dd84a56a99331b5f38493c",
+      "printed": 111
+    },
+    "Paper05": {
+      "exact": true,
+      "log_sha256": "a1efb131cbe99b522ce8923a8ec7e2dde9ebf65ebcf6a2300ad58f1896aa2db5",
+      "printed": 110
+    },
+    "Paper06": {
+      "exact": true,
+      "log_sha256": "6276c7c782f1a9eadeff05422579ab37b5c2d46672b55ea9dbef6a4fb3ad4a22",
+      "printed": 359
+    }
+  },
+  "trial": "trial28",
+  "version": "dev4210"
+}

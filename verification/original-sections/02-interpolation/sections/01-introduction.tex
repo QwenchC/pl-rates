@@ -1,0 +1,37 @@
+\section{Introduction}
+To turn a table of observed values and gradients into a worst-case example, one must first realize all of its entries on a single objective. This extension question is particularly delicate for gradient domination. Two observed gradients may be compatible with smooth convexity, and each may have adequate norm relative to its own value, while every smooth convex extension violates gradient domination elsewhere.
+
+An example in Section~\ref{ip:pair} has just two samples. Two rational choices, $3/8$ and $2/5$, for a single coordinate parameter pass the elementary tests. The exact boundary between feasibility and infeasibility is $\pi/8$. The angle arises from the distance a path can travel while respecting both affine supports. This calculation suggests two questions. How can one encode all the intervening constraints for many samples? Can one obtain certified performance bounds without resolving the geometry of every contact? We treat the two questions separately.
+
+\subsection{The extension problem}
+
+Let $\HH$ be a real Hilbert space. Subtract the prescribed infimum and divide the function and its gradients by the given smoothness constant $L>0$. We seek a differentiable $F:\HH\to\R$ with $\inf F=0$, $g=\nabla F$ and
+\begin{align}
+ \norm{g(x)-g(y)}&\le\norm{x-y},\qquad \norm{g(x)}^2\ge2pF(x),\label{ip:model}\\
+ F(y)&\ge F(x)+\ip{g(x)}{y-x}+\ell\norm{y-x}^2/2.\label{ip:curv}
+\end{align}
+Here $p=\mu/L\in(0,1]$ is the normalized PL constant and $\ell=\nu/L\in[-1,p]$ the normalized lower curvature. The data are a nonempty family of triples $(x_i,f_i,g_i)$ in $\HH\times\R\times\HH$. Interpolation means $F(x_i)=f_i$ and $g(x_i)=g_i$ for every index. All inequalities are required throughout the space. A known minimizer is included as an ordinary sample of value and gradient zero.
+
+Performance estimation for smooth convex optimization was initiated by Drori and Teboulle \cite{DT}. Exact smooth strongly convex interpolation \cite{THG} explains why pairwise inequalities suffice in that setting. Frameworks for strengthening interpolation constraints and treating other classes appear in \cite{RBCH,RH,RHT}. For gradient descent under the PL condition, Hong and Ling \cite[Section 1.1]{HL} discuss the missing interpolation characterization, and Cortild and Ketels \cite[Section 5]{CK} identify the need for such conditions. The global requirement is essential. For example, even if the smooth convex inequalities and PL hold on all prescribed data, the interpolation problem can be infeasible.
+
+\subsection{The main criteria}
+For $p<1$ define
+\begin{align}
+ a&=\frac{p}{1-p},\qquad \lambda=\frac{\ell}{1-\ell}\in[-1/2,a],\qquad
+ Y_i=x_i-g_i,\qquad E_i=f_i-\norm{g_i}^2/2,\nonumber\\
+ B_j(Y)&=E_j+\ip{g_j}{Y-Y_j}+\lambda\norm{Y-Y_j}^2/2 .\label{ip:defs}
+\end{align}
+The $Y_i$ are the centers of upper quadratics, the $E_i$ their heights. In the new coordinates the $B_j$ are lower supports. Here are the results in increasing order of specialization.
+
+\begin{itemize}
+\item For every $\ell$, Theorem~\ref{ip:closure} gives an exact closure rule and a reconstruction by an infimum of upper quadratics. For finitely many samples, feasibility at all finite depths is equivalent to interpolation. The endpoint $p=1$ has a separate elementary test.
+\item For $\ell\ge0$, each $Y_i$ must be reachable at time $\sqrt{2E_i/a}$ by a path of speed at most one, subject to $B_j(X(t))\le at^2/2$. For $\ell>0$ the paths must start at a common point. Theorem~\ref{ip:walks} proves sufficiency.
+\item For two samples with $\ell=0$ we need at most four inverse sines. For a prescribed minimizer and one further sample with $0<\ell<p$, a single angular comparison supplements elementary inequalities. Both tests admit exact decisions for rational input.
+\item For any finite number of samples with $0\le\ell<p$ we give a finite list of arc types and a bound on the number needed. The resulting feasible set in fixed dimension at least two with at least two samples is semialgebraic exactly when
+\[
+ K=\sqrt{\frac{p-\ell}{p(1-\ell)}}\ \text{is rational and different from one}.
+\]
+The bound is large and serves as an existence result. For fixed-step performance estimation the two-sided approximation in Section~\ref{ip:pep} is more economical.
+\end{itemize}
+
+The failure of bounded-size subset tests in Sections~\ref{ip:simplex} and \ref{ip:plane} holds for all $\ell<p$. It is compatible with the existence of a finite test at each fixed sample count, because the latter couples arbitrarily many samples. We do not obtain a general finite test for negative lower curvature.

@@ -1,0 +1,128 @@
+\section{A planar extremizer}\label{s:construction}
+Fix $1<h<h_1$ with its parameters in Sections~\ref{s:comparison} and~\ref{s:calculus}. We construct a single objective on $\R^2$. The auxiliary curve will prescribe a continuum of values and supporting planes. The main issue is to prove PL on every face of the convex hull they generate.
+
+\subsection{Joining the arcs}
+Append to $Z$ the straight segment of length $\Delta$ in direction $T(\tau)$, and keep $T$ constant there. Equations \eqref{e:stopA}--\eqref{e:stopB} give
+\begin{equation}\label{e:flip}
+ g_\circ=-T(0)+z\Nrm(0),\qquad -dg_\circ-Z(S)=-RT(\tau)-zR\Nrm(\tau).
+\end{equation}
+At $Z(S)$ attach a copy of the first piece, scaled by $R$ and oriented by the orthogonal map sending $(T(0),\Nrm(0))$ to $(T(\tau),-\Nrm(\tau))$. Repeat the operation at each new endpoint. The tangent is continuous and the direction of turning reverses. The successive lengths $S,RS,\ldots$ sum to $1/a$. Including the limit $o$ gives a continuous curve $Z$ on $[0,1/a]$, of class $C^1$ and unit speed up to the open end. Write
+\[
+ s_j=(1-R^j)/a,\quad Z_j=Z(s_j),\quad
+ g_j=-R^j T(s_j)+zR^j\Nrm_j,\qquad x_j=Z_j+g_j ,
+\]
+where $\Nrm_j$ denotes the initial normal pointing into the turn of piece $j$. Then $x_j-hg_j=x_{j+1}$ by \eqref{e:flip}. The remaining task is to realize $g_j$ as gradients at $x_j$.
+
+\begin{figure}[ht!]
+\centering
+\tracepicture{Gradient steps}{Auxiliary curve}{Global minimizer}
+\caption{The extremizer for $p=1/4,\ \ell=-1$ at the optimal constant step. The axes are rotated and the scale is common. Each $Z_j=x_j-g_j$ lies on the segment from $x_j$ to $x_{j+1}$. Consecutive gradient directions are perpendicular here.}\label{fig:steps}
+\end{figure}
+
+Every tangent stays in a sector of width $\phi=\alpha-\arctan z\in(0,\pi/2)$. We need an additional bound if $m>0$.
+\begin{lem}[A bound on the turn]\label{l:cone}
+If $0<m\le1/2$, then $\cos\phi\ge(m-a)/(4m)$.
+\end{lem}
+\begin{proof}
+By $P\le\rho$ and \eqref{e:coord}, with $k=1+md$,
+\[
+ \cos\phi-z\sin\phi=M(z)\cos\alpha\ge n\rho/k,\qquad
+ \rho=\cos(\phi/K)-(z/K)\sin(\phi/K).
+\]
+The second formula follows by subtracting angles in $\phi/K$. Since $1/3\le n/k\le1$ and $K>1$, it follows that $\cos\phi\ge\cos(\phi/K)/3$. Set $u=a/m$, so $1/b=u/(1+u)$. Then
+\[
+ \cos\phi\ge\frac{1-\pi^2/(8b)}3\ge
+ \frac{1-5u/(4(1+u))}3\ge\frac{1-u}4 ,
+\]
+using $\pi^2<10$ and $1-u+3u^2>0$.
+\end{proof}
+
+\subsection{A function on the convex hull}
+Put $E_s=w(s)^2/(2a)$ and $G_s=E_s+m\norm{Z(s)}^2/2$. Take the convex hull $\mathcal K$ of all $(Z(s),G_s)$ in $\R^3$. This set is compact by Carath\'eodory's theorem. Define
+\begin{equation}\label{e:lift}
+ \psi(y)=\min\{\xi:(y,\xi)\in\mathcal K\},\qquad e(y)=\psi(y)-m\norm y^2/2 ,
+\end{equation}
+with value $+\infty$ off the projection. The epigraph of $\psi$ is the sum of $\mathcal K$ and the closed upward ray, hence closed and convex. Since the remaining length from $Z(s)$ to $o$ is $w(s)/a$, the lifted points lie above the convex quadratic $a\norm{y-o}^2/2+m\norm y^2/2$ of curvature $A>0$. Consequently
+\begin{equation}\label{e:emin}
+ e(y)\ge a\norm{y-o}^2/2,\qquad e(o)=0 .
+\end{equation}
+Use the convex subdifferential of $\psi$, and write $\partial e(y)=\partial\psi(y)-my$.
+
+\begin{lem}[Supports along the curve]\label{l:planes}
+We have $e(Z(s))=E_s$ for every $s$, and $g_j\in\partial e(Z_j)$ for every $j$.
+\end{lem}
+\begin{proof}
+On the curved part of piece $j$ use the moving frame of that copy, and put
+\[
+ p_s=-w(s)T(s)+B_j(s)\Nrm(s),\qquad
+ B_j(s)=R^j B((s-s_j)/R^j).
+\]
+On a straight part take $p_s=-w(s)T(s)$. Then $\sigma_s=p_s+mZ(s)$ is constant on each arc by \eqref{e:identity}. It has derivative $A T$ on straight parts. At the end of an arc its jump is $-B_j\Nrm$ if a straight part follows, or $-(B_j+zR^{j+1})\Nrm$ if the next arc follows immediately. At the end of a positive straight part there is no jump because $z=0$.
+
+At every jump the outgoing normal of the old arc points outside the sector of tangents, so $\ip{-\Nrm}{T(u)}\ge0$ for all $u<1/a$. Since any two tangents have positive inner product, for each such $u$ the quantity $\ip{\sigma_s}{T(u)}$ is nondecreasing in $s$. On each open part $G_s'=\ip{\sigma_s}{T(s)}$. Fix $s<1/a$ and integrate forward or backward from $s$, using either limit for $\sigma_s$ at a jump. This gives
+\[
+ G_v\ge G_s+\ip{\sigma_s}{Z(v)-Z(s)}\qquad (0\le v\le 1/a).
+\]
+The endpoint follows by continuity. This affine bound persists on the whole convex hull, proving equality of the values and $\sigma_s\in\partial\psi(Z(s))$. Use the right limit at each $s_j$ and \eqref{e:emin} at $o$.
+\end{proof}
+
+\subsection{The PL inequality between arcs}
+\begin{lem}[The earliest contact]\label{l:earliest}
+Every $y\in\operatorname{dom}e$ and $\xi\in\partial e(y)$ satisfy $\norm\xi^2\ge2a e(y)$.
+\end{lem}
+\begin{proof}
+Represent $(y,\psi(y))$ by a finite convex combination of lifted points at times $s_i$ with positive weights. The support of slope $\xi+my$ touches each of them, since their nonnegative errors from the supporting plane average to zero. Take the earliest of these times $s_c$. If $s_c=1/a$, then $y=o$. Otherwise put
+\[
+ u=Z(s_c),\quad T_c=T(s_c),\quad w=w(s_c),\quad
+ D_i=Z(s_i)-u,\quad D=y-u,\quad P_c=\xi+mD .
+\]
+Differentiating the support inequality from the right at $s_c$ gives $\ip{P_c}{T_c}\le-w$. Contact gives
+\begin{align}
+ 2\ip{P_c}{D_i}&=m\norm{D_i}^2+(w(s_i)^2-w^2)/a,\label{e:face}\\
+ 2e(y)&=w^2/a+2\ip{P_c}D-m\norm D^2.\notag
+\end{align}
+Hence
+\begin{equation}\label{e:res}
+ \norm\xi^2-2ae(y)=\norm{P_c}^2-w^2-2A\ip{P_c}D+mA\norm D^2.
+\end{equation}
+If $m\le0$, averaging \eqref{e:face} and using Jensen's inequality gives $2\ip{P_c}D\le m\norm D^2$. This suffices since $\norm{P_c}\ge w$.
+
+Suppose $m>0$. Let $\delta_i=w-w(s_i)\in[0,w]$. Unit speed and Lemma~\ref{l:cone} imply
+\[
+ a\norm{D_i}\le\delta_i,\qquad a\ip{T_c}{D_i}\ge\frac{m-a}{4m}\delta_i.
+\]
+Multiplying \eqref{e:face} by $a^2$ gives
+\[
+ 2a^2\ip{P_c}{D_i}\le A\delta_i^2-2aw\delta_i
+ \le(m-a)w\delta_i\le4maw\ip{T_c}{D_i}.
+\]
+Average and put $U=P_c+w T_c$, $c_0=1+a/(2m)$. Then
+\[
+ \norm U^2\le\norm{P_c}^2-w^2,\qquad \ip UD\ge c_0\ip{P_c}D .
+\]
+Since $c_0^2\ge A/m$, the nonnegative square $\norm{U-(A/c_0)D}^2$ implies
+\[
+ \norm U^2+mA\norm D^2\ge(2A/c_0)\ip UD\ge2A\ip{P_c}D .
+\]
+This proves \eqref{e:res} is nonnegative, including boundary points and every possible supporting slope.
+\end{proof}
+
+\subsection{Taking the Moreau envelope}
+On the whole plane put
+\begin{equation}\label{e:moreau}
+ f(x)=\min_y\{e(y)+\norm{x-y}^2/2\},\qquad P_x=\mathop{\rm argmin}_y\{e(y)+\norm{x-y}^2/2\}.
+\end{equation}
+Compactness of the domain, lower semicontinuity and strong convexity with modulus $n>0$ give existence and uniqueness. Optimality is equivalent to $x-P_x\in\partial e(P_x)$. By monotonicity of $\partial\psi$,
+\[
+ \ip{x-x'}{P_x-P_{x'}}\ge n\norm{P_x-P_{x'}}^2.
+\]
+Thus the map $x\mapsto P_x$ is $1/n$-Lipschitz and $x\mapsto x-P_x$ is $1$-Lipschitz by expansion of the square and $2n\ge1$. Testing each minimizer at the other argument gives $\nabla f(x)=x-P_x$. This gradient has lower monotonicity bound $1-1/n=\ell$, which gives the required lower curvature by integration on segments. By \eqref{e:emin} the minimum is zero at $o$. Lemma~\ref{l:earliest} gives
+\[
+ 2f(x)=2e(P_x)+\norm{x-P_x}^2\le(1+1/a)\norm{x-P_x}^2=\norm{\nabla f(x)}^2/p.
+\]
+
+Finally Lemma~\ref{l:planes} gives $P_{x_j}=Z_j$ and $\nabla f(x_j)=g_j$. By \eqref{e:flip} the prescribed points follow the gradient iteration, and
+\begin{equation}\label{e:orbit}
+ 2f(x_j)=R^{2j}(1/a+M(z)^2),\qquad \norm{g_j}^2=R^{2j}M(z)^2 .
+\end{equation}
+Thus the exact ratio is $R^{2N}$ for every $N$. Multiplication of the universal one-step estimates proves the matching upper bound, since a trajectory reaching a minimizer stays there. This completes the proofs of Theorems~\ref{t:fixed} and~\ref{t:best}, subject to the endpoint proof in Appendix~\ref{a:strong}.

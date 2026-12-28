@@ -1,0 +1,34 @@
+\appendix
+\section{Verification of the interpolation results}
+\ArchiveNote
+
+The following declarations in the namespace \code{PL01.Family.Interp} provide formal proofs in Lean. The archives include the source entry points, clean builds, axiom audits and independent kernel replay. The proofs in the text and the formal developments can use different intermediate lemmas.
+\begin{center}\small
+\renewcommand{\arraystretch}{1.16}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Result & Declaration & Archive\\
+\midrule
+Closure criterion & \code{given_parameters} & R035\\
+All finite levels & \code{fixed_dimension}, \code{arbitrary_dimension} & R035\\
+Convex paths & \code{walks_iff}, \code{graded_iff} & R038\\
+Two-sided approximation & \code{Table.sandwich} & R038\\
+Growing dimension & \code{Arity.arbitrary_arity} & R040\\
+Unit endpoint & \code{unit_interpolation} & R040\\
+Two convex samples & \code{PairTest.closed_test} & R041\\
+The $\pi/8$ threshold & \code{PairTest.threshold} & R041\\
+Affine-wall finite test & \code{finite_interpolation} & R055\\
+\bottomrule
+\end{tabular}
+\end{center}
+The positive-curvature finite reduction, the anchored formula, the fixed planar obstruction, the negative-curvature path necessity in arbitrary dimension and the arithmetic classification are mathematical arguments. The checks of algebra and numerical examples supplement these proofs. In particular the positive-curvature proof uses an infinite-dimensional separation theorem and a measure argument, while the formal finite test for zero lower curvature uses the distinct proof of Section~\ref{ip:affine}.
+
+\head{Reproducing the examples}
+From the project directory, the following commands require only the Python standard library.
+\begin{quote}\small\ttfamily
+python -B src/pair\_test.py runs/R042/input.json --digits 25\\
+python -B src/anchor\_test.py runs/R076/input.json --digits 25\\
+python -B src/verify\_paths.py runs/R036/pep.json\\
+python -B src/verify\_arithmetic.py
+\end{quote}
+The first two return Boolean decisions and outward-rounded margins. A printed interval may contain zero after formatting even for a strict decision. The automated tests include rational points straddling the first boundary at a spacing of $10^{-165}$ and tangent perturbations of order $10^{-156}$ for the second. The semidefinite certificates contain 17 rational primal-dual pairs. Their generation uses numerical optimization, while their verification uses exact arithmetic. The full cross-checks also compare to independent quadratures and regenerate examples. See \code{check.py --all} and the separate kernel instructions in \code{formal/README.md}.

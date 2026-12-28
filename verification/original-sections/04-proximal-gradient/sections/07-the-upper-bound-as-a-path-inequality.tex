@@ -1,0 +1,87 @@
+\section{The upper bound as a path inequality}\label{sec:action}
+
+Return to the normalization of Section~\ref{sec:ends}. All the following data depend only on $p,\ell,\beta$. First take $0<z<z_c$. The join will follow by continuity. In this part put
+\[
+ y=\theta/z\in[-1,1],\quad s=S,\quad v=m V/z,\quad t=my s,\quad
+ \omega=1-q y^2,\quad \nu=1-\ell q y^2,\quad r=\omega/\nu.
+\]
+The two position modes are $s,t$ and their gradient modes are $d_s=o y v,\ d_t=v$. On the arc primes now denote derivatives in $y$, and the coefficients of \eqref{eq:motion} have been multiplied by $z$.
+\begin{equation}\label{eq:controls}
+ l=\frac{m s}{v\omega},\quad u=\frac{o v}{s\nu},\quad
+ \begin{array}{ll}
+ s'=l d_s+us,& d_s'=pl d_s+us,\\
+ t'=l d_t+ut,& d_t'=pl d_t+\ell ut .
+ \end{array}
+\end{equation}
+In particular $s'=qys/\omega+o v/\nu$, $v'=mp s/\omega+\ell q y v/\nu$. For the straight branch append the time interval of length $\log(1+pT_0)/p$, with $l=1,u=0$, continuing \eqref{eq:controls} to $s=t=1$. A subscript $e$ means the end of the arc, $y=1$, even if a segment follows. A subscript $-$ means $y=-1$.
+
+Let $K'=-(pl+u)K$ on the whole path. On the radial branch set $K_e=\Gamma=1/\rho$, on the straight branch set $K=1$ at the final point, giving $K_e=1+pT_0$. Set
+\[
+ w=Ku,\qquad k_0=\lim_- K s,\qquad
+ \lambda_0=
+ \begin{cases}0&\text{radial},\\ K_e T_0 A^2&\text{straight}.\end{cases}
+\]
+The product $K s v\sqrt{\omega\nu}$ is constant on the arc. Consequently $k_0$ agrees with \eqref{eq:radstop} on the radial branch and equals $K_e\rho A$ on the straight branch. We have
+\begin{align}
+ L_0&:=1/D=k_0+\lambda_0 a=mk_0+\lambda_0 b,\label{eq:L}\\
+ \mathcal K&=\frac{K s^2}{\Delta l}=\frac{K s v\omega}{m\Delta},&
+ \mathcal K'&=-wst/m,\quad
+ \mathcal K_-=\mathcal K_e=\frac{k_0d(1-q)}{m\Delta}.\label{eq:K}
+\end{align}
+The equalities in \eqref{eq:K} involving $\omega$ refer to the arc. In particular $\int_{-1}^1 wst\,\dd y=0$.
+
+\subsection{Comparing with a general objective}
+Use an absolutely continuous path $Z$ and a measurable $g$ satisfying
+\begin{equation}\label{eq:control}
+ Z'=l g+uZ,\qquad g\in\del F(Z).
+\end{equation}
+Solve this equation backwards from $Z_e=\rho x$ on the radial branch and from the final point $x$ on the straight branch. Existence, the chain rule, and endpoint integrability are justified in Appendix~\ref{app:flow}. Let $\int_{\cal P}$ denote integration over the whole path, and $\int$ without endpoints integration over the arc. Suppress the integration variable where unambiguous.
+
+The support inequality for $h$ at $Z$ implies
+\[
+ \ip g Z-F(Z)\ge \tfrac\ell2\norm Z^2+
+       \Delta(\ip{P_Z}{Z}-\phi(Z))-E .
+\]
+Use it with PL in the derivative of $2K F(Z)$ to obtain
+\begin{equation}\label{eq:actionstep}
+ (2K F(Z))'\ge Kl\norm g^2+
+ w\{\ell\norm Z^2+2\Delta(\ip{P_Z}{Z}-\phi(Z))-2E\}.
+\end{equation}
+At the initial point use
+$F(Z_-)\ge E+\ip{g_0}{Z_-}+\ell\norm{Z_-}^2/2+\Delta\phi(Z_-)$.
+At a radial endpoint use $h(\rho x)\le\rho h(x)$. Finally $\lambda_0\norm{g_0}^2\ge 2p\lambda_0 E$. Integration yields
+\begin{equation}\label{eq:mainA}
+ 2F(x)\ \ge\ 2\left(1+p\int_{\cal P} Kl+p\lambda_0\right) E+
+ \mathcal A(Z,x)
+\end{equation}
+with the following functional. The terminal term in brackets is present only on the radial branch.
+\begin{align}
+ \mathcal A={}&\int_{\cal P}\frac K l\norm{Z'-uZ}^2
+    +K_-\{\ell\norm{Z_-}^2+2\ip{g_0}{Z_-}+2\Delta\phi(Z_-)\}\notag\\
+ &+\int w\{\ell\norm Z^2+2\Delta(\ip{P_Z}{Z}-\phi(Z))\}
+   -\lambda_0\norm{g_0}^2\notag\\
+ &+\left[\ell(1-\rho)\norm x^2+2\Delta(\phi(x)-\Gamma\phi(Z_e))\right]_{\rm rad}.
+ \label{eq:functional}
+\end{align}
+In the singular case $K_-$ times a bracket means the limit of the product at the initial endpoint. The divergent constants in deriving \eqref{eq:mainA} must be combined first using the equation for $K$.
+
+\subsection{The two pure quadratic forms}
+For each $j\in\{1,\ell\}$ let $\mathcal H_j$ be \eqref{eq:functional} when the smooth curvature is identically $j$. Thus $\phi$ becomes $\norm{\cdot}^2/2$ or zero. If $r_j=s,t$ respectively, and $d_j=d_s,d_t$, we have
+\[
+ (K d_j)'=w(jr_j-d_j),\qquad
+ d_{j,-}=j r_{j,-}+(\beta-j).
+\]
+The vector path $r_j x$ is in the null space of the bilinear form of $\mathcal H_j$ with the indicated endpoint constraint, even when $x$ varies. To check this, test against $(Z,\xi)$ satisfying $Z_e=\rho\xi$ in the radial case or $Z_{\rm end}=\xi$ otherwise. Integrate by parts the term $\int_{\cal P}K\ip{d_j x}{Z'-uZ}$ and use the two identities above. The initial terms in $Z_-$ cancel. The coefficient of $\ip{x}{\xi}$ left is
+\[
+ \begin{cases}
+ d_{j,e}+(\beta-j)K_- r_{j,-}+j(1-\rho),&\text{radial},\\
+ d_{j,\rm end}+(\beta-j)\lim_-Kr_j-\lambda_0(\beta-j)^2,&\text{straight}.
+ \end{cases}
+\]
+These are zero by \eqref{eq:radstop}, \eqref{eq:ststop} and \eqref{eq:L}.
+
+The two-coordinate comparison path in Section~\ref{sec:contact} uses precisely these two null modes. It has equality in \eqref{eq:actionstep} and all endpoint estimates, as seen directly from the prescribed values and gradients. This can also be read as an algebraic calculation using only the curve, without assuming any particular support is active away from the vertices. Since $\mathcal A=0$ there, \eqref{eq:endscale} gives
+\begin{equation}\label{eq:constant}
+ 1+p\int_{\cal P}Kl+p\lambda_0=L_0^2 .
+\end{equation}
+It remains to show $\mathcal A\ge0$ for the general smooth part. This is the purpose of the next sections.

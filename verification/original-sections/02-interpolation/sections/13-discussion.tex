@@ -1,0 +1,12 @@
+\section{Discussion}\label{ip:discussion}
+The results distinguish three separate restrictions one might place on an interpolation test. A finite description may involve all samples jointly. A semialgebraic description imposes a further restriction on which functions may occur in that description. A test on subsets of bounded cardinality restricts how much data can interact at once. These restrictions have different consequences even in the convex case.
+
+For example, take $\ell=0$ and $0<p<1$. At any fixed finite sample count the paths admit a finite arc description. Yet $K=1$ in Theorem~\ref{ip:classification}, so already for two samples in dimension two there can be no exact semialgebraic description of the full feasible set. The example with boundary $\pi/8$ illustrates how angles enter. The classification theorem requires a varying family, since a fixed threshold alone could be included as a real coefficient. Independently, Section~\ref{ip:plane} shows why checking ever more accurate pairwise inequalities cannot replace joint feasibility as the sample count grows.
+
+\head{Use in performance estimation}
+For a fixed method, an outer optimum $U_k$ is a performance guarantee and an inner optimum $D_k$ is an achievable lower estimate. Thus a computation may stop as soon as $D_k>0$ and $U_k\le(1+\epsilon)D_k$ for the desired relative tolerance $\epsilon$. Doubling the mesh preserves both sides of the bracket by Theorem~\ref{ip:rate}. This criterion concerns verified bounds on the two programs. Floating-point solver output alone does not certify the bracket.
+
+\head{Limits of the characterization}
+
+The number of arcs in the general finite formula can be doubly exponential in the sample count as an upper bound. We have no matching lower bound on this representation size. The planar examples prove a limitation on separate small-subset tests. They do not preclude a more economical joint formulation. In the class with negative lower curvature the complete criterion remains the countable rule of Section~\ref{ip:rule}. The practical use of its finite levels can require stronger inequalities and careful attention to dimension.
+\clearpage

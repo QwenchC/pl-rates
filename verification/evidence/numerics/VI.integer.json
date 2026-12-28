@@ -1,0 +1,113 @@
+{
+  "source_sha256": "be7658a9cc472c362d2980e44ef6acc7a8bcd0516af9b80d339247699ad72c6d",
+  "type": "independent replay of the archived Python integer calculations only",
+  "files": {
+    "src/verify_numbers.py": "454a55a859b2f54938d0bff0a776012008efcaa9ce12b086af35bc5f78ecfcdb",
+    "src/verify_noise.py": "c50c9d63dcf144a2d92c16b7d9ac784c7de5052ba4755ca62c0b24a819eba930",
+    "src/verify_third.py": "4094c75c2eeef4e95363631d8f4304cbee3e3e46a46707e113a0d78c9f1517af",
+    "src/verify_rule.py": "ff3af7b7dbfd4b5d4172c2be032f2567980fb912f2ffb54b9c3b3364be97078e",
+    "src/verify_transition.py": "c7ff5584815af23029f37dbb24c4744ab033b6e696bd9fe6a1b7c9af12acd94b",
+    "runs/R067/curve.json": "35a82841b6ab5c9e7af60e990b4e1ba9964522459c01cf8593cae966cd907bcb",
+    "runs/R067/prices.json": "44b6448ec6ee0d0606902e9d1f8c72a07a627848628ed279d37be592b8afc97a",
+    "runs/R067/verified.json": "dd8df4d800d0d3950e9cb7347941b422f50c3d156c85351d9419e3fc499a80e9",
+    "runs/R094/curve.json": "ad60c5387e9e2e8d7d483bb3f016a64f94302dbbcbcc540601feacb19dfc7b35",
+    "runs/R094/prices.json": "fe517ea6053968f3417b04b7719c02b466a8b92b3801f8c27df2811fd9a004c8",
+    "runs/R094/verified.json": "398f575206b70760170df4d911d529023211fce2b857bd7d577f560a75b07e75"
+  },
+  "results": {
+    "R067": {
+      "terms": 20,
+      "leaves_and_depth": {
+        "R": [
+          3,
+          2
+        ],
+        "L": [
+          10,
+          9
+        ],
+        "s": [
+          10,
+          6
+        ],
+        "source": [
+          8,
+          5
+        ],
+        "obstacle": [
+          4,
+          3
+        ],
+        "pairs": [
+          157,
+          18
+        ]
+      },
+      "nodes": 800,
+      "prices": 3035,
+      "coefficient": [
+        "29.02763561506242030037",
+        "29.02763986590997842255"
+      ],
+      "threshold": [
+        "0.95511823049217606477",
+        "0.95511837036102558619"
+      ]
+    },
+    "R094": {
+      "threshold": [
+        "16.42866863899999999999",
+        "16.42867639408085974251"
+      ],
+      "elementary": [
+        "14.08621668266610708883",
+        "14.08621668266610708884"
+      ],
+      "slope": [
+        "29.31537292739102544116",
+        "29.31537292739102544117"
+      ],
+      "intercept": [
+        "35.32060074218967479704",
+        "35.32060074218967479705"
+      ],
+      "c_one": [
+        "64.63597366958070023821",
+        "64.63597366958070023822"
+      ],
+      "c_ten": [
+        "328.47433001609992920869",
+        "328.47433001609992920870"
+      ],
+      "terms": 25,
+      "leaves_and_depth": {
+        "R": [
+          2,
+          1
+        ],
+        "L": [
+          14,
+          6
+        ],
+        "s": [
+          5,
+          3
+        ],
+        "obstacle": [
+          9,
+          5
+        ],
+        "pairs": [
+          78,
+          18
+        ],
+        "cross": [
+          97,
+          24
+        ]
+      },
+      "nodes": 300,
+      "prices": 636
+    }
+  }
+}

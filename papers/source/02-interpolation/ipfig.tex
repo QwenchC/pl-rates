@@ -1,0 +1,35 @@
+\newcommand{\twoIPfig}{%
+\begin{tikzpicture}[font=\footnotesize,line cap=round,line join=round]
+\begin{scope}[x=4.63cm,y=4.63cm]
+\node[anchor=west,font=\sffamily\bfseries\small,ink] at (-.07,1.18) {Two gradients at right angles};
+\fill[mint] (0,0)--(.70710678,.70710678) arc[start angle=45,end angle=0,radius=1] --cycle;
+\draw[grid,dashed] (.70710678,0)--(.70710678,.70710678);
+\draw[slate,-{Stealth}] (0,0)--(1.12,0) node[right] {$t$};
+\draw[slate,-{Stealth}] (0,0)--(0,1.1);
+\draw[redclay,thick] (0,0)--(.98,.98) node[right] {$t$};
+\draw[jade,very thick] (0,1) arc[start angle=90,end angle=0,radius=1];
+\node[jade] at (.37,1.015) {$\sqrt{1-t^2}$};
+\node[ink] at (.58,.235) {$\pi/8$};
+\fill[ink] (.70710678,.70710678) circle(1.7pt);
+\node[below,slate] at (0,0) {$0$};
+\node[below,slate] at (.70710678,0) {$1/\sqrt2$};
+\node[below,slate] at (1,0) {$1$};
+\end{scope}
+\begin{scope}[xshift=7.1cm,x=3.38cm,y=3.38cm]
+\node[anchor=west,font=\sffamily\bfseries\small,ink] at (-.06,1.616) {A prescribed minimizer};
+\draw[grid] (0,0)--(1.5,0) (0,0)--(1.376,1.368);
+\foreach \r in {1,1.15,1.47,1.9403093}{
+  \draw[grid,thin] (\r,0) arc[start angle=0,end angle=51,radius=\r];}
+\draw[slate,->] (.54,0) arc[start angle=0,end angle=44.83,radius=.54];
+\node[slate] at (.355,.155) {$\phi$};
+\draw[redclay,dashed,thick] (1,0)--(1.376,1.368);
+\draw[jade,very thick] plot[domain=0:73.7397953,samples=85,variable=\t]
+  ({cos(\t)*cos(\t/2)+2*sin(\t)*sin(\t/2)},
+   {-cos(\t)*sin(\t/2)+2*sin(\t)*cos(\t/2)});
+\fill[ink] (1,0) circle(1.7pt) node[below] {$w$};
+\fill[ink] (1.376,1.368) circle(1.7pt) node[right] {$g$};
+\fill[ink] (0,0) circle(1.15pt) node[below] {$0$};
+\draw[redclay,thin] (1.19,.685)--(1.515,.58) node[anchor=west] {Chord};
+\draw[jade,thin] (1.05,.64)--(.7,.91) node[anchor=east] {Feasible arc};
+\end{scope}
+\end{tikzpicture}}

@@ -1,0 +1,57 @@
+\section{Verification and numerical evaluation}\label{app:code}
+\ArchiveNote
+
+\subsection{The interval calculation}
+The source distribution contains the full finite checks. The main run used g++ 13.3.0 with \pgid{-std=c++20 -O3}, and a second run used a doubled initial resolution and \pgid{-O2} with \pgid{-fsanitize=undefined} and \pgid{-fno-sanitize-recover}. OpenMP only distributes the initial boxes. No differential equation solver or external numerical library supplies enclosures.
+
+\begin{center}
+\small
+\begin{tabular}{llrrr}
+\toprule
+Range&Initial mesh&Tested nodes&Certified leaves&Unresolved\\\midrule
+$\ell\le3/4$&16&557,384&281,042&0\\
+            &32&174,970&89,837&0\\
+$\ell\ge3/4$&32&2,956&1,384&0\\
+            &64&1,234&560&0\\\bottomrule
+\end{tabular}
+\end{center}
+Pruned empty boxes are separate from certified leaves. The finer runs need fewer splits since their local enclosures are sharper. The largest upper numerator in \eqref{eq:cxtest} on the standard run was $1099496404581$ on the radial branch and $1099371289167$ on the straight branch, both with denominator $1099511627776$.
+
+\head{Arithmetic}
+The endpoints in \pgid{src/pg_intervals.hpp} are signed integers in units of $2^{-40}$, of magnitude at most $2^{61}$ in those units. The integer products and scaled division numerators use signed 128-bit arithmetic. All products and quotients are rounded down and up. The negative right shift uses C++20 floor semantics. A floating-point estimate seeds the integer square root, corrected until the two neighboring squares bracket the scaled argument. If an enclosure is unavailable, including for a zero divisor, the box must be split or the run fails.
+
+\head{Subdivision}
+The procedure \pgid{cover_low} in \pgid{src/pg_verify.cpp} starts with closed cells of width $1/16$ on $[0,1]\times[-1,3/4]\times[0,15/16]$ in $(p,\ell,q)$. It intersects with $\ell\le p$ by tightening the two endpoint ranges, and uses $\xi\le3$ when $\ell\ge0$. Each local $y$ mesh in \pgid{src/pg_low.hpp} uses the knots $\pm(1-(i/N)^2)$ for $0\le i\le N$. The integer $N$ is a power of two, doubled at depths 21, 29 and 34 from starting depth 13. All knot midpoints are exactly representable. The transfer, branch formulas and barriers are those in Lemma~\ref{lem:low}. The low-range split depth limit is 40.
+
+For the high range, \pgid{cover_high} uses $q\in[0,1/2]$ with $0\le\Delta\le1/4$, or $q\in[1/2,1]$ with $0\le\xi\le7/4$. Intersect with $\Delta\le1/4$. Split initially in the second variable into intervals of width $1/32$ and $1/8$, respectively. The integration in \pgid{src/pg_high.hpp} uses slabs of width $1/N$. Starting at depth 4, double $N$ at 10, 14, 18, 22 and 25. The split depth limit is 26. The endpoint $q=1$ in boxes is only used to cover limits, as is $p=1$ in the other range. The arithmetic bounds are required for the actual open parameter domain.
+
+All parameter bisections use touching closed intervals. The split-axis heuristic has no bearing on validity. A run verifies both branches on a box before accepting it, except where a necessary parameter inequality excludes the box. The code also checks the traversal counts of the two forests of binary trees. The 32 polynomial boxes and the bound \eqref{eq:xicut} are checked separately by \pgid{src/pg_signs.py} using Python integers and rational arithmetic.
+
+\head{Reproduction}
+From the project root the following commands check the high-curvature algebra, rebuild the interval programs in temporary directories, and verify the selected numerical values, respectively.
+\begin{quote}\small
+\pgid{python -B src/pg_signs.py}\\
+\pgid{python -B src/replay_pg.py --both}\\
+\pgid{python -B src/verify_pg.py}
+\end{quote}
+The C++ verification requires support for \pgid{__int128}. Add \pgid{--serial} to the second command to omit OpenMP. Archived transcripts in \pgid{runs/R026} record both grids. These two grids share the same formulas. Repeating a run is a reproducibility check, and cannot detect a common error in the derivation. The estimates of Section~\ref{sec:ends} for the outer ranges, together with the quadratic comparison and rational counterexample, also have Lean proofs in the companion tree. The interval code and the interior real-variable argument are outside that formal coverage.
+
+\subsection{Computing the factor}
+The numerical calculator \pgid{src/pg.py} uses \eqref{eq:transder} with independent variable $q$. It recenters the series as $q$ approaches 1. For example,
+\begin{quote}\small
+\pgid{python -B src/pg.py --p 2/3 --ell 0 --h 3/2 -N 10}
+\end{quote}
+Here \pgid{--h} is $\gamma L$. The program outputs the two outer thresholds, the join, one-step and $N$-step ratios and the optimal constant step. It uses ordinary decimal arithmetic.
+
+The separate checker works from the midpoint of \eqref{eq:linear}. Write the two columns of the transfer from 0 to $z$ as $(a,pzb)$ and $(zc,d)$, in local notation. All four entries $a,b,c,d$ are series in $q$. For a series $U$ let $U^\omega_i$ and $U^\nu_i$ denote the coefficients of $U/(1-q)$ and $U/(1-\ell q)$, taking negative indices as zero. With $a_0=d_0=1$,
+\begin{align*}
+ (2i+1)b_i&=a^\omega_i+\ell b^\nu_{i-1},&
+ (2i+1)c_i&=c^\omega_{i-1}+d^\nu_i,\\
+ 2(i+1)a_{i+1}&=a^\omega_i+p b^\nu_i,&
+ 2(i+1)d_{i+1}&=p c^\omega_i+\ell d^\nu_i .
+\end{align*}
+Inductively every coefficient has modulus at most 1. Hence the tail after $n$ coefficients is at most $q^n/(1-q)$. Reflection and the Wronskian give
+\[
+ A=n_z(ad+pqbc),\qquad G=2n_z ac,\qquad B=2n_z bd.
+\]
+The checker uses directed integers in units of $2^{-288}$ and verifies sign changes at rational endpoints for the join, optimum and selected steps. The file \pgid{runs/R027/verified.json} covers 47 distinct parameter pairs and 144 interior steps. The numbers given in \eqref{ex:pg} are among these enclosures.

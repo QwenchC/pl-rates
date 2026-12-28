@@ -1,0 +1,677 @@
+\section{The sharp randomized correction at two queries}\label{part:random}
+\subsection{The first nonzero randomized correction}\label{raunit:1}
+We specialize Section~\ref{part:fixed} to $N=2$ and exact readings. Let $f$ be convex and differentiable on $\R^d$ with $f(0)=1$, $\min f=0$, $\Lip(\nabla f)\le1$, and $\|\nabla f(x)\|^2\ge2pf(x)$ everywhere for $0<p<1$. A randomized algorithm can choose any first position, any second position depending on the first answer, and any output using its internal randomness and the two exact value and gradient answers. It knows the normalizations and $p$. Denote by $V(p)$ the supremum over finite $d$ of the infimum over measurable algorithms in dimension $d$ of the worst expected output value. The function is held fixed when taking expectation.
+
+Set
+\[
+ a=1/\sqrt2,\quad W=1+2a,\quad \kappa=1/(2W)=a-1/2,\quad
+ \delta^2=\frac p{1-p},\ \ \eta=\delta^{2/3},\ \ t=(4W/a)^{1/3}\eta .
+\]
+\begin{thm}\label{ra:main}
+As $p\downarrow0$,
+\begin{equation}\label{ra:mainrate}
+ \boxed{\displaystyle V(p)=1-2W^2p+\frac32aW^2(4W/a)^{2/3}p^{5/3}+O(p^2).}
+\end{equation}
+The upper bound holds in any real Hilbert space. The first construction uses two atoms and an interval. Theorem~\ref{ra:three} shows that three seed values are necessary and sufficient for the displayed coefficient.
+\end{thm}
+For comparison, the corresponding deterministic loss is $1-2W^2p+4W^2\sqrt{2a}\,p^{3/2}+O(p^2)$ by Theorem~\ref{dt:det}, consistent with \cite{two}. Thus randomization improves the loss by $4W^2\sqrt{2a}\,p^{3/2}+o(p^{3/2})$. The power $5/3$ measures the remaining cost under optimal randomization.
+
+\subsubsection{Sampling rule}
+Query at zero. If $\|\nabla f(0)\|\ge2W\delta$, return $-\nabla f(0)$. Otherwise put $q_*=W/2$ and compute the positive roots $u,v$ and coefficients
+\begin{equation}\label{ra:rule}
+ \begin{aligned}
+ \bar\alpha&=a(1-taq_*),\qquad \pi=1-a+at/2,\qquad \pi_0=1-a-at/2,\\
+ u^2+t\bar\alpha u&=a^2-Wt^2/8,\qquad v^2=1+tu-Wt^2/8,\\
+ h&=\frac{2uv+t[u(1-\bar\alpha)-a\bar\alpha]-Wt^2/4}{1-ta},\\
+ r&=2au-ta(h-\bar\alpha),\qquad b=1+2av .
+ \end{aligned}
+\end{equation}
+Select the label $j$ and the increment $d$ by the following distribution.
+\begin{center}
+\begin{tabular}{@{}cll@{}}
+\toprule
+Probability & $j$ & $d$\\
+\midrule
+$1-\pi$ & 0 & $h$\\
+$\pi_0+a^2t$ & 1 & $a(1-tq_*)$\\
+$a(1-a)t$ & 1 & $a(1-tq)$, \ $q$ uniform on $[-q_*,q_*]$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Set $\xi=tW(j-\pi)/(2a)$. Query at $x_1$ and return $x_2$, where
+\begin{equation}\label{ra:algo}
+ x_1=-(1+d)\nabla f(0),\qquad
+ x_2=-(1+h+r-\xi)\nabla f(0)-(b+\xi)\nabla f(x_1).
+\end{equation}
+For the finite version use equal probabilities on the midpoints of $\lceil1/t\rceil$ equal subintervals in the last row. For general initial data use coordinates relative to $x_0$, divide gradients by $L$ in all steps, and test the original gradient against $2W\delta\sqrt{L(f(x_0)-f_*)}$. A zero initial gap needs no query. The rule and guarantees in this subsection are for sufficiently small $p$.
+
+\head{Example}
+For $p=10^{-9}$ the probabilities are approximately $0.706262$, $0.293243$, and $0.000495$. The first two query distances in units of the initial gradient norm are $2.415409$ and $1.705067$. The interval runs from $1.705067$ to $1.709147$, with 419 midpoints in the finite rule. The interval mass vanishes in the limit but pays for a full integral of support inequalities.
+
+\subsection{A joint support test}\label{raunit:2}
+If the first-gradient test triggers, smoothness gives loss at most $1-2W^2\delta^2$. Otherwise introduce
+\[
+ G(s)=\frac{f(\delta s)-1}{\delta^2},\quad U_s=-\nabla G(s),\quad
+ y_s=s+U_s,\quad E_s=G(s)-U_s^2/2.
+\]
+Products of vectors denote inner products and $U_s^2=\|U_s\|^2$. Put $L_s(y)=E_s-U_s(y-y_s)$. Smooth convex interpolation gives for a move $X$ and change $P=U_{s+X}-U_s$
+\begin{equation}\label{ra:move}
+ \begin{aligned}
+ 0\le e&=E_{s+X}-L_s(y_{s+X})\le-P(X+P),\\
+ L_{s+X}(y)-L_s(y)&=e+P(y_{s+X}-y),\\
+ G(s+X)-G(s)+U_s X&=e+P^2/2 .
+ \end{aligned}
+\end{equation}
+Indeed $L_s(y_{s+X})\le E_{s+X}$ and conversely by the convex $1$-smooth inequalities. The minimum of $G$ is not used in these three identities.
+
+\head{Using global PL}
+For nonnegative weights of total mass $\Sigma$ on a finite family of sites, write $Z$ for the weighted sum of their $U$ vectors and $D_s$ for the weighted sum of the slacks $E_s-L_j(y_s)$. For $0<\delta x\le1$ and $H=1+\delta^2 E_s$,
+\begin{equation}\label{ra:test}
+ \Sigma H(2-\delta x)\le\sqrt{2H}\|Z\|+\delta D_s/x .
+\end{equation}
+By path interpolation \cite{ip}, at the site $s$ there is a path ending at $\delta y_s$ at parameter one, of speed at most $\sqrt{2H}/\delta$, and all supports
+$1+\delta^2 L_j(y/\delta)$ evaluated on it are below $H$ times the squared parameter. At $1-\delta x$ the displacement has norm at most $\sqrt{2H}x$. Substitute the supports and sum. This proves \eqref{ra:test}. Bounded continuous families of sites follow by limits of finite sums.
+
+\subsubsection{Reference sites}
+Set
+\begin{align*}
+ A=U_0,\quad V_0=aA,\quad &s_B=(1+h)A,\quad B=U_{s_B},\\
+ \alpha_q=a(1-tq),\quad &s_q=(1+\alpha_q)A,\quad U_{s_q}=B+P_q .
+\end{align*}
+Use the site labels $A,B,q$ as subscripts and $*$ for $q_*$. Put $P=P_*$, $P_B=0$. Let $\nu$ put mass $a$ at $q_*$ and mass $1-a$ uniformly on $[-q_*,q_*]$. For the moment take the continuous algorithm. Its measure on label $j=1$ is $\pi_0\delta_{q_*}+at\nu$ of total mass $\pi$. In particular $\int\alpha_q\,\dd\nu=\bar\alpha$. Index all possible branches by $i$, either $B$ or $q$. Write $C_i$ for $U$ at the output of branch $i$ in scaled coordinates, $\bar C=\E_i C_i$ under the algorithm, and $\widehat P=\int P_q\,\dd\nu(q)$.
+
+All positions and gradients are $O(\|A\|)$ and energies are $O(A^2)$ since the coefficients are bounded, $G(0)=0$ and $G$ is $1$-smooth. The constants are independent of dimension. Keep $\|A\|$ in the estimates, even though $A^2\le4W^2$ after the initial test.
+
+\head{Controlling gradients on the interval}
+Define nonnegative slacks
+\[
+ l=E_A-L_B(y_A),\qquad l'_i=E_B-L_{C_i}(y_B),\qquad
+ e_q=E_q-L_B(y_q),\quad e=e_* .
+\]
+Write $F_q=e_q+P_q^2/2=G(s_q)-G(s_B)+B(s_q-s_B)$. Since $F'_q=t V_0 P_q$, for $F_-=F_{-q_*}$ and $F=F_{q_*}$ we have
+\begin{equation}\label{ra:F}
+ \begin{aligned}
+ F&=F_-+t\int_{-q_*}^{q_*} V_0P_q\,\dd q,\\
+ \|P_q-P\|&\le2a q_*t\|A\|,\qquad P^2\le4F_-+O(t^2 A^2).
+ \end{aligned}
+\end{equation}
+In particular $tP^2$, $t^2\|A\|\,\|P\|$ and $t^3 A^2$ can each be absorbed in an error
+\[
+ \calB=O(tF_-+t^3 A^2).
+\]
+We allow this error to change between lines. For example $t(e_q-e)=\calB$ by \eqref{ra:F}.
+
+\subsection{Averaging the supports and outputs}\label{raunit:3}
+Set
+\begin{align*}
+ \theta&=1/2-t/4,\quad \Sigma=u+v+a,\qquad
+ Z=u A+vB+a\bar C+\theta P+at\,\widehat P,\\
+ k&=2W(2-at^2/2)\Sigma-2W^2.
+\end{align*}
+These weights give $u$ to $A$, $v-\theta-at$ to $B$, $a$ times the algorithm probabilities to $C_i$, and $\theta\delta_{q_*}+at\nu$ to the interval gradients $B+P_q$. All are nonnegative. Test at $s_q$ in \eqref{ra:test} with $\delta x=at^2/2$. Then $tx/\delta=2W$, and $\sqrt{2H}\|Z\|\le WH+\|Z\|^2/(2W)$ gives
+\begin{equation}\label{ra:walls}
+ \|Z\|^2+tD_q\ge k(1+\delta^2 E_q).
+\end{equation}
+Average over $\nu$. The right side is $k+O(t^3 A^2)$. The left slacks can be written exactly, with $\bar l'=\E_i l'_i$, as
+\begin{align*}
+ D_q={}&u[-l+(A-B)(B+\alpha_q A+P_q)]
+    +a[\bar l'+(B-\bar C)((h-\alpha_q)A-P_q)]+\Sigma e_q\\
+ &-\int [e_s+P_s(y_s-y_q)]\,\dd(\theta\delta_{q_*}+at\nu)(s).
+\end{align*}
+This uses \eqref{ra:move} between the interval supports. Their inner product term after multiplication by $t$ is part of $\calB$ by nonexpansiveness of $s\mapsto y_s$ and \eqref{ra:F}. Thus
+\begin{equation}\label{ra:D}
+ \begin{aligned}
+ t\int D_q\,\dd\nu={}&tu[-l+(A-B)(B+\bar\alpha A)]
+       +ta[\bar l'+(B-\bar C)(h-\bar\alpha)A]\\
+ &+t[u(A-B)-a(B-\bar C)]\widehat P+t(\Sigma-\theta-at)e+\calB .
+ \end{aligned}
+\end{equation}
+
+\head{Variance at the outputs}
+Put $\calJ=(1-\E f(x_2))/\delta^2$ and
+\[
+ X_i=(b+\xi_i)P_i+\xi_i(B-A),\qquad
+ \bar X=(b+\xi_1)(\pi_0 P+at\,\widehat P).
+\]
+Here $\xi_1=tW(1-\pi)/(2a)$ for all branches with label one. Since $\E_i\xi_i=0$, $\bar X=\E_i X_i$. Telescope the energies at $A,B,C_i$ to get
+\begin{equation}\label{ra:J}
+ \begin{aligned}
+ \calJ={}&A^2/2+B^2+hAB+l+\bar l'
+ +\E_i[C_i^2/2+C_i(rA+(b-1)B+X_i)]\\
+ \ge{}& A^2/2+B^2+hAB+l+\bar l'
+ +\bar C^2/2+\bar C(rA+(b-1)B+\bar X)-\hh\Var(X_i) .
+ \end{aligned}
+\end{equation}
+We dropped only $\Var(C_i+X_i)/2$ with $\Var(Z)=\E\|Z-\E Z\|^2$. For $g=W/4$, $N_0=(A-B)/(2a)$,
+\begin{equation}\label{ra:var}
+ \hh\Var(X_i)=g\|P-tN_0\|^2+\calB .
+\end{equation}
+Indeed, given label one, $P_i$ has mean $P+O(t^2\|A\|)$ and variance $O(t^3 A^2)$, since mass $O(t)$ is spread on the interval and the variation is controlled by \eqref{ra:F}. The two conditional means of $X_i$ differ by $(b+\xi_1)P-tW N_0+O(t^2\|A\|)$. Now $b=W+O(t)$ and $\pi(1-\pi)W^2/2=g+O(t)$.
+
+\subsection{Cancellation and discretization}\label{raunit:4}
+From the lower bound in \eqref{ra:J} subtract $\|Z\|^2+t\int D_q\,\dd\nu$, and also the nonnegative term
+\[
+ (1+tu)[E_A-L_{q_*}(y_A)]=(1+tu)[l-e-P(B+\alpha_*A+P)].
+\]
+The pure quadratic terms in $A,B,\bar C$ cancel by \eqref{ra:rule}. For example the diagonal cost from $g t^2 N_0^2$ on $A,B$ is $Wt^2/8$ each. The coefficients on $A^2,B^2,AB$ to cancel are respectively
+\begin{align*}
+ &a^2-u^2-tu\bar\alpha-Wt^2/8,\qquad 1-v^2+tu-Wt^2/8,\\
+ &h(1-ta)-2uv-t[u(1-\bar\alpha)-a\bar\alpha]+Wt^2/4 .
+\end{align*}
+The mixed coefficients with $\bar C$ give $r,b$ in \eqref{ra:rule}. The $\bar l'$ coefficient is $1-ta>0$. The $e$ coefficient is $1+O(t)$, and the $P^2$ coefficient is
+$1-1/4-g+O(t)=(1-a)/2+O(t)$. Since $e=F-P^2/2=O(F_-+t^2 A^2)$, their sum contributes at least $(1-a)F$ up to $\calB$.
+
+Expand the coefficients on $P$ and $\widehat P$ to first order in $t$, absorbing errors in $\calB$. Write $z=V_0+B+a\bar C$. The coefficient on $\widehat P$ to first order is
+\[
+ t[aW\bar C-2az-a(A-2B+\bar C)]=-tW V_0.
+\]
+On $P$ it is
+\[
+ (b+\xi_1)\pi_0\bar C-2\theta(uA+vB+a\bar C)
+ +(1+tu)(B+\alpha_* A)+2gtN_0
+ =taW V_0+O(t^2\|A\|).
+\]
+Here $u=a-ta/2+O(t^2)$, $v=1+ta/2+O(t^2)$, $b+\xi_1=W+t(1+W)/2+O(t^2)$. Combining with \eqref{ra:walls},
+\begin{equation}\label{ra:profit}
+ \begin{aligned}
+ \calJ-k&\ge (1-a)F+taW V_0P-tW V_0\widehat P+\calB\\
+ &=(1-a)F_-+\calB\ \ge -O(t^3 A^2).
+ \end{aligned}
+\end{equation}
+This uses the definition of $\nu$, the interval length $W$, and \eqref{ra:F}. Finally
+\[
+ u=a-at/2+at^2/4+O(t^3),\qquad
+ v=1+at/2-(1+3a)t^2/8+O(t^3),
+\]
+so $k=2W^2-\tfrac32aW^2t^2+O(t^3)$. Since $A^2\le4W^2$ and $\delta^2t^3=O(p^2)$, this proves the upper bound.
+
+\head{Midpoints}
+Replacing the uniform component of $\nu$ and the sampling rule by $m$ midpoints leaves $\bar\alpha$ unchanged. Only the last integral comparison in \eqref{ra:profit} needs an additional error. The function $q\mapsto V_0 P_q$ is Lipschitz with constant at most $t V_0^2$. The error is bounded by $(1-a)t^2 V_0^2 W^2/(4m)$, giving the same order for $m\ge1/t$.
+
+\head{A fixed lottery}
+Without the initial test \eqref{ra:profit} still gives $\calJ\ge k-Kt^3 A^2$ for a constant $K$ independent of the instance. With probability $2Kt^3$ use just the unit gradient step, gaining at least $A^2/2$ in scaled units, and otherwise sample as before. For small $t$ this gives $\calJ\ge k-O(t^3)$ with a fixed lottery. The explicit initial test avoids choosing $K$.
+
+\subsection{A four-dimensional family of responses}\label{raunit:5}
+The two-query minimax theorem \cite{games} in our setting gives
+\begin{equation}\label{ra:minimax}
+ V(p)=\sup_f\ \inf_{\lambda,u_0,u_1\in\R}
+ f\big(-u_0\nabla f(0)-u_1\nabla f(-\lambda\nabla f(0))\big)
+\end{equation}
+with the supremum over the normalized finite-dimensional class. Thus one function resisting every such table suffices. This equality includes the effect of arbitrary random first positions in the worst dimension. The four-dimensional construction below applies to the right hand side. We do not assert that dimension four suffices for unrestricted randomized algorithms.
+
+We give explicit sufficient inequalities, useful also for pointwise verification. Fix $d>0$ now denoting a shape parameter, and a bounded positive $c$. Put
+\begin{align*}
+ M&=2W,\quad \rho=(1+2c\eta^2)^{-1},\quad m=M\rho,\quad
+ R=d\eta,\quad \alpha=a/4,\quad \beta=1/4,\\
+ l_0&=\kappa d^2/[2(1+a)],\qquad V_0=a A,\quad z=V_0+B+aC,\\
+ A&=\sqrt{m/a}\,e_0,\quad B=\sqrt m\,e_1,\quad C=\sqrt{m/a}\,e_2 .
+\end{align*}
+Use an orthonormal basis $e_0,\ldots,e_3$. With the same scaled lift convention as in Section~\ref{raunit:2}, let
+\begin{equation}\label{ra:lower}
+ \begin{aligned}
+ n&=(A-B)/m+\sqrt\kappa\,e_3,\qquad
+ w=\beta C/C^2-\alpha B/m,\qquad T_r=B+r n+r^2w,\\
+ y_*&=A+(1+\kappa R)V_0+B,\qquad E_A=-A^2/2,\quad
+ E_*=E_A-B^2-l_0\eta^2,\\
+ \phi(y)&=\max\big\{E_A-A(y-A),\quad E_*-T_r(y-y_*):0\le r\le R\big\}.
+ \end{aligned}
+\end{equation}
+Then $nV_0=1$, $nB=-1$, $nw=\alpha/m$, $zT_r=zA=zB=zC=m$. At $A$ the first plane exceeds each other plane by
+\[
+ l_0\eta^2-\kappa Rr+(1+a)\kappa r^2/2\ge0 .
+\]
+At $y_*$ all the latter planes agree, and the first is below them by $\kappa Rm-l_0\eta^2>0$ for small $\eta$.
+
+\head{The entire query line}
+For every real $\lambda$ take $Y$ minimizing $\phi(Y)+\|Y-\lambda A\|^2/2$, and let $U=Y-\lambda A$. For $\lambda\le0$ the answer is $U=A$, and for $\lambda\ge 1+(1+\kappa R)a$ it is $U=B$, by the active planes at the corresponding positions. Collect the lifted points $(Y,\phi(Y))$ on the intervening compact interval, including its endpoints. Every $U$ there has the form
+\begin{equation}\label{ra:xi}
+ U=\xi A+(1-\xi)T_r,\qquad 0\le\xi\le1,\quad 0\le r\le R .
+\end{equation}
+Indeed $U$ is a convex combination of the directions of active planes. For any such combination $w(Y-y_*)$ is the same combination of $w(A-B)=\alpha>0$ and $w(T_r-B)=r\,nw+r^2w^2\ge0$. It is positive except when $U=B$. In the positive case $T_r(Y-y_*)$ is strictly convex in $r$, so at most one $T_r$ is active.
+
+\subsection{Output supports and their total slack}\label{raunit:6}
+Let $J_0=A^2/2+B^2+C^2/2+l_0\eta^2=2W^2\rho+l_0\eta^2$. To each $0\le s\le R$ associate
+\[
+ C_s=s^2 U' B/m+(1+s^2 V'/C^2)C-Ws\sqrt\kappa\,e_3
+\]
+with
+\begin{equation}\label{ra:orth}
+ C_s T_s=0,\qquad C_s^2-C^2=2C_s B .
+\end{equation}
+This notation $U',V'$ denotes two scalars. Require them to solve
+\begin{equation}\label{ra:fixed}
+ U'=\frac{\beta(1-s^2 V'/C^2)}{1-(s+\alpha s^2)/m},\qquad
+ V'=U'-W/4-\frac{s^2}2\big((U')^2/m+(V')^2/C^2\big).
+\end{equation}
+These equations imply \eqref{ra:orth}, including at zero. Define
+\[
+ \Delta=1-(R+\alpha R^2)/m,\qquad
+ U_+=\beta(1+2R^2/C^2)/\Delta,\qquad Q=U_+^2/m+4/C^2 .
+\]
+For small $\eta$ the following inequalities hold,
+\[
+ 0<\Delta<1,\quad U_+<W/4,\quad
+ -2<\beta-W/4-R^2Q/2,\quad (1+a)\beta/m>a R Q/2.
+\]
+The right side of \eqref{ra:fixed} maps $[\beta,U_+]\times[-2,0]$ to itself, so a fixed point exists. Keep all such solutions, a compact family. Since $U'\ge\beta+\beta s/m$ and $(1+a)\beta=aW/4$, the final inequality gives $U'+aV'\ge0$, or $z C_s\ge m$.
+
+The output supports will be
+\begin{equation}\label{ra:out}
+ L_s^{\rm out}(y)=-J_0+C_s^2/2-C_s y=E_*-C_s(y-B).
+\end{equation}
+At each collected lifted point let $D_A=\phi(Y)-E_A+A(Y-A)$ and $D_C=\min_s[\phi(Y)-L_s^{\rm out}(Y)]$ with all allowed solutions included. Put
+\[
+ f_c=1-U_+R^2(1+\alpha R)/m-W\kappa R,\qquad m_-=m-U_+ R^2 .
+\]
+For sufficiently small $\eta$, $f_c>0$ and $m_->\max(R,2m\alpha R)$. The $B$ plane of \eqref{ra:lower} and \eqref{ra:xi} imply
+\begin{equation}\label{ra:DC}
+ D_C\ge m_-\xi+f_c(1-\xi)r\ge0.
+\end{equation}
+Indeed $\phi(Y)-E_*\ge m\xi+(1-\xi)(r+\alpha r^2)$, while $C_s(Y-B)$ contributes $-s^2 U'\xi$ and on the other part at least
+$-(1-\xi)r[s^2 U'(1+\alpha r)/m+W\kappa s]$. Here the dropped $C$ component is nonnegative since $1-2R^2/C^2>0$ for small $\eta$.
+
+\begin{lem}\label{ra:slack}
+Uniformly on the entire collected line segment,
+\begin{equation}\label{ra:H}
+ D_A+D_C\ge H:=\rho R-l_0\eta^2-(1-f_c)R-2mR^2(nw+Rw^2)>0 .
+\end{equation}
+\end{lem}
+\begin{proof}
+We have $H=R-O(\eta^2)$ and $H\le f_c R$. If $\xi=1$ or $r=R$, \eqref{ra:DC} suffices. Otherwise $T_r$ is active and the right derivative of $T_r(Y-y_*)$ in $r$ is nonnegative. Thus
+\[
+ n(Y-y_*)\ge-2r w(Y-y_*),\qquad
+ w(Y-y_*)=\alpha\xi+(1-\xi)r(nw+rw^2).
+\]
+By the $B$ plane,
+\[
+ D_A\ge \rho R-l_0\eta^2+(A-B)(Y-y_*).
+\]
+In this last inner product, $A-B=m(n-\sqrt\kappa\,e_3)$ and the last coordinate costs $m\kappa(1-\xi)r=\rho(1-\xi)r$. Combining with \eqref{ra:DC}, the $\xi$ cost $2mr\alpha\xi$ is covered by $m_-\xi$, and the remaining linear cost is at most $(1-f_c)R$. This proves the claim.
+\end{proof}
+
+\subsection{Extending to a global PL function}\label{raunit:7}
+At each point take $H_A=\min(H,D_A)$ and $H_C=H-H_A\le D_C$. Write
+\begin{align*}
+ v&=z/m,\quad b_-=\frac{H(R/m+\beta R^2/C^2)}{\Delta},\qquad
+ B_0=H_A A/A^2+H_C C/C^2-b_- B/m,\\
+ D&=v B_0=(aH-b_-)/m>0,\qquad b=\sqrt{2D},\quad
+ Q_0=(aH^2+b_-^2)/m,\qquad \calE_{\min}=1+\delta^2 E_*.
+\end{align*}
+Here $v^2=1/2+c\eta^2$, $B_0^2\le Q_0$, $A B_0=H_A$, $T_r B_0\le0$, and $C_s B_0\le H_C$. This follows respectively from the definitions, the bound $1-(r+\alpha r^2)/m\ge\Delta$, and the signs of $U',V'$. The true height $\calE=1+\delta^2\phi(Y)$ is in $[\calE_{\min},1]$. The lower bound follows from the $B$ plane. For the upper bound the minimum of $\phi(Y)+\|Y-\lambda A\|^2/2$ decreases along the positive ray since its derivative is $-UA\le0$, and its initial value is zero.
+
+From $\delta Y$ prescribe height $\calE(1-\delta x)^2$ and position $P(x)$, $0\le x\le1/\delta$, with
+\begin{equation}\label{ra:path}
+ P(0)=\delta Y,\qquad P'(x)=2\calE(1-\delta x)v-\delta\frac{(b-x)_+}D B_0 .
+\end{equation}
+Suppose
+\begin{equation}\label{ra:speed}
+ \begin{aligned}
+ \calE_{\min}&>0,\qquad \delta b<1,\qquad
+  2\calE_{\min}(1-\delta b)>\delta b H/D,\\
+ c\eta^2+\delta^2\left(D+\frac{Q_0}{2\calE_{\min} D}\right)&\le\delta b .
+ \end{aligned}
+\end{equation}
+Then $AP'\ge0$. For each plane $L(y)=b_L-Uy$ above the true support is $1+\delta^2 b_L-\delta U P$. Since $Uv\ge1$ and $UB_0$ is at most its allocated slack ($H_A,0,H_C$ respectively), every support holds along \eqref{ra:path}. Indeed $(b-x)_+/D$ has integral one. Also $\|P'\|^2\le2\calE$. Check just $0,b$, since the squared norm is convex between these times and decreases afterwards. At zero the excess divided by $4\calE$ is at most
+\[
+ (\calE-1)/2+\calE c\eta^2-\delta b+\delta^2 Q_0/(2\calE D),
+\]
+and at $b$ it is at most $(\calE-1)/2+\calE(c\eta^2-\delta b+\delta^2 D)$. Both are nonpositive by \eqref{ra:speed}.
+
+\head{The realization}
+Take the convex hull of all lifted paths with the indicated heights. Add the nonnegative horizontal ray along $e_0$ at fixed height. The generating family is compact before adding the ray by continuity of the proximal point, the slack allocation and \eqref{ra:path}, and the sum is closed. The ray preserves all supports because all directions pair nonnegatively with $e_0$. Every position has first coordinate at least that of $\delta A$ by monotonicity of the proximal map on the input segment and $AP'\ge0$.
+
+Let $f(x)$ be the minimum of height plus $\|x-y\|^2/2$ over this lifted set. This is convex and $1$-smooth with minimum zero. At a minimizing pair $(y,h)$ the supporting slope $x-y=\nabla f(x)$ gives equality at all positive-weight points of a generating convex combination, with zero contribution from any used ray. Take one with height $\tilde h\ge h$. If $\tilde h>0$, compare with the path immediately forward. Its height derivative and speed bound give $\|\nabla f(x)\|\ge\delta\sqrt{2\tilde h}$. The same inequality is trivial at zero height. Since $f=h+\|\nabla f\|^2/2$, the full PL inequality follows.
+
+Every collected input $\delta\lambda A$ has lifted point $\delta Y$ and gradient $-\delta U$ by its active supporting planes. For $\lambda<0$ the fixed point $\delta A$ stays proximal by the first-coordinate lower bound. The actual gradient there is $-\delta(1-\lambda)A$, still parallel to $A$. To the right of the segment translate $\delta y_*$ horizontally and use the $B$ plane. Thus $f(0)=1$ and every gradient along the line lies in one of the required planes. Every coefficient table in \eqref{ra:minimax} outputs in a plane $\spn(A,T_r)$ for some $r$. On that plane $C_r$ is normal by \eqref{ra:orth}. Completing the square in the envelope using \eqref{ra:out} gives
+\begin{equation}\label{ra:low}
+ f(x)\ge1-\delta^2 J_0\qquad(x\in\spn(A,T_r)).
+\end{equation}
+
+\subsection{Optimizing the lower bound}\label{raunit:8}
+For every fixed $d>0$ choose
+\[
+ c=\sqrt{ad/W}-K_1\eta
+\]
+with a sufficiently large constant $K_1$. Indeed all estimates are uniform on a compact neighborhood of the limiting $c$. From \eqref{ra:H},
+\[
+ H=d\eta+O(\eta^2),\quad b_-=O(\eta^2),\quad D=ad\eta/(2W)+O(\eta^2),
+ \quad Q_0=O(\eta^2).
+\]
+Thus $\delta b=\eta^2\sqrt{ad/W}+O(\eta^3)$ and $\delta^2(D+Q_0/(2\calE_{\min}D))=O(\eta^4)$. The last condition in \eqref{ra:speed} holds by the choice of $K_1$ and all the earlier ones hold for small $\eta$. We obtain from \eqref{ra:low}
+\begin{equation}\label{ra:opt}
+ V(p)\ge1-2W^2p+
+ \left[4W^2\sqrt{ad/W}-\frac{\kappa d^2}{2(1+a)}\right]p^{5/3}-O(p^2).
+\end{equation}
+For $L_0=4W^2\sqrt{a/W}$ the bracket is maximized uniquely at
+\[
+ d_*=[W(1+a)L_0]^{2/3}=W^2(4W/a)^{1/3}.
+\]
+The maximum is $\tfrac34 L_0\sqrt{d_*}=\tfrac32aW^2(4W/a)^{2/3}$. This proves Theorem~\ref{ra:main}.
+
+\head{Directed evaluation}
+The following strict enclosures use 288-bit outward arithmetic with integer square and cube roots,
+\begin{align*}
+ 13.93161921125390301112 &<d_*<13.93161921125390301113,\\
+ 35.32060074218967479704 &<\tfrac34L_0\sqrt{d_*}<35.32060074218967479705 .
+\end{align*}
+For each parameter in the next table take $d=d_*$ and choose $c$ on the $10^{-30}$ grid. Only the sufficient checks in Sections~\ref{raunit:5}--\ref{raunit:7} on the chosen $c$ are used. There is no assumption that the search finds a maximal feasible $c$. The bounds cover every position on the query line.
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$p$ & Lower & Continuous upper & Finite upper & Midpoints\\
+\midrule
+$10^{-6}$  &31.0100791577&218.6066413642&219.2834002171&42\\
+$10^{-9}$  &34.9106674581&48.7202227753&48.7880600653&419\\
+$10^{-12}$ &35.2798132478&36.6194388524&36.6262323095&4184\\
+$10^{-15}$ &35.3165240465&35.4500800281&35.4507594387&41836\\
+$10^{-21}$ &35.3205599774&35.3218950909&35.3219018850&4183597\\
+$10^{-30}$ &35.3206007014&35.3206020366&35.3206020434&4183596348\\
+\bottomrule
+\end{tabular}
+\end{center}
+All three numerical columns are for $(V(p)-1+2W^2p)/p^{5/3}$. The upper columns also bound the same rescaled worst losses of the actual ideal-real sampling rules. No enumeration of the midpoints is needed.
+
+\subsection{Pointwise upper certificate}\label{raunit:9}
+We detail the extra inequalities used for the finite-parameter table. Normalize all vector lengths by $\|A\|$, positive by PL, and the error budget by $A^2$. Thus $x=\|P\|/\|A\|$ in this subsection. Denote $\alpha_{\max}=a(1+t q_*)$. Check
+\[
+ 0<\alpha_*<\alpha_{\max}<1<h,\qquad
+ 2<b+\xi_0<b+\xi_1<3,\qquad h+r-\xi_i>d_i
+\]
+for all possible increments, using the larger endpoint on the interval. The negative gradient at $s A$, $s>0$, lies in the ball with center $(1-s/2)A$ and radius $s\|A\|/2$ by cocoercivity. Thus normalized lengths of $B,B+P_q$ are bounded by $h,1$ respectively. Applying the same argument from the second site with step $b+\xi_i$, then changing the coefficient of $A$, gives the following bounds on the lengths of $B,\bar C,N_0$,
+\begin{align*}
+ B_c&=h,\qquad N_b=(1+h)/(2a),\\
+ C_c&=(1-\pi)[(b+\xi_0-1)h+r-\xi_0]
+           +\pi[b+\xi_1-1+h+r-\xi_1-\alpha_*] .
+\end{align*}
+Use the abbreviations
+\[
+ \begin{aligned}
+ D&=aWt,\quad m_0=\theta+at,\quad \omega=\Sigma-m_0,\quad \mu=1+tu,\\
+ w&=\pi(1-\pi),\quad b_f=b+\xi_1,\quad z=at(1-a)D,\quad \Delta=z/\pi.
+ \end{aligned}
+\]
+In particular $D$ bounds the normalized input diameter of the interval. Verify all weights and coefficients used as positive in \eqref{ra:walls}--\eqref{ra:profit}, including $v>m_0$ and $\mu-t\omega\ge1-a$.
+
+We bound errors by a polynomial $D_0+D_1 x+D_2 x^2$, summing the following nonnegative costs. For $q$ in the interval the energy satisfies $E_q\ge-(1+\alpha_{\max}+1/2)A^2$, by convexity from zero and the gradient bound. This contributes
+\[
+ k\delta^2(1+\alpha_{\max}+1/2).
+\]
+For any two interval sites the support slack divided by $A^2$ is at most $D^2/4$ by \eqref{ra:move}. Consequently $e_q/A^2\le e/A^2+D^2/4+Dx$ by nonexpansiveness of the lift. In \eqref{ra:D} keep $\omega e_q$ and the mutual interval slacks under $\theta\delta_{q_*}+at\nu$ before estimating. Since
+$\|\theta P+at\widehat P\|/\|A\|\le m_0 x+z$, the combined additional costs are
+\[
+ t[(\omega+m_0)D^2/4+\omega D x]+2m_0 z x+z^2 .
+\]
+
+For \eqref{ra:var} keep the exact principal term $w\|b_f P-tW N_0\|^2/2$. The normalized conditional mean of $P_i$ differs from $P$ in the same units by at most $\Delta$, and the normalized within-label variance times the label mass is at most $at(1-a)D^2$. Including the changes to the $N_0^2$ and $P^2$ terms costs
+\begin{align*}
+ & w b_f\Delta (b_f x+tW N_b+b_f\Delta/2)+ b_f^2 at(1-a)D^2/2\\
+ &\quad +(w W^2/2-g)_+t^2 N_b^2
+      +[(1-a)/2-\mu+m_0^2+w b_f^2/2]_+ x^2 .
+\end{align*}
+Finally put $\|(j,l,k')\|_*=|j|+B_c|l|+C_c|k'|$. The residual linear coefficients on $P,\widehat P$ after subtracting the leading terms in \eqref{ra:profit} have normalized bounds
+\begin{align*}
+ b_P={}&\big\|\big(-2\theta u+\mu\alpha_*+w b_f t W/(2a)-ta^2 W,\\
+ &\hspace{22mm}-2\theta v+\mu-w b_f t W/(2a),\ b_f\pi_0-2\theta a\big)\big\|_*,\\
+ b_H={}&\|(-t(2a+1)u+tW a,\ -2atv+t(u+a),\ at b_f-2a^2t-at)\|_* .
+\end{align*}
+Charge $(b_P+b_H)x+b_H(1-a)D$.
+
+\head{Completing the square}
+We have $x\le\sqrt{2F_-}/\|A\|+D$. Check $b_*=(1-a)/2-D_2>0$. Against the positive term $(1-a)F_-$ in \eqref{ra:profit}, the total normalized cost is at most
+\[
+ \calC=D_0+D_1 D+D_2 D^2+(D_1+2D_2 D)^2/(4b_*).
+\]
+The upper bound on the actual loss is $1-\delta^2(k-4W^2\calC)$. With $m$ midpoints add $(1-a)t^2a^2W^2/(4m)$ to $\calC$. These bounds also cover the branch returning immediately by the unit step.
+
+\subsection{How many seeds are needed?}\label{raunit:10}\label{ra:seeds}
+Let $V_{[j]}(p)$ restrict the random seed to at most $j$ possible values with arbitrary probabilities. After conditioning on the seed, all decisions may be adaptive. In particular the first query need not be at zero. We count the support size of the random seed. Generating a specified law from fair bits is a separate problem.
+
+\begin{thm}\label{ra:three}
+Let $K_2=(2W^2)^{1/3}$, $K_3=(4W/a)^{1/3}$. For $j=2,3$ we have
+\begin{equation}\label{ra:separate}
+ \begin{aligned}
+ V_{[j]}(p)&=1-2W^2p+C_j p^{5/3}+O(p^2),\\
+ C_2&=3W K_2^2=37.23498509077628135735\ldots,\\
+ C_3&=\tfrac32aW^2 K_3^2=35.32060074218967479704\ldots .
+ \end{aligned}
+\end{equation}
+Thus $C_2/C_3=(2/(1+a))^{1/3}>1$. Three seed values are necessary and sufficient to attain the unrestricted third coefficient. For $0<p\le 1/216000000001$ the explicit three-seed method below beats every two-seed strategy in worst expected loss by at least $0.17p^{5/3}$, and by at least $0.87p^{5/3}$ for $0<p\le10^{-12}$. For this comparison dimension nine suffices.
+\end{thm}
+The expansions use mathematical arguments and the same limiting coefficients as in the pointwise tests. The explicit finite ranges use a directed interval certificate. Neither algorithm requires a gradient norm test or observations of function values.
+
+\subsubsection{Two new policies}
+Use $t=K_j\eta$, $r_0=1-a$ and $M=2W$. The next table replaces the earlier parameters.
+\begin{center}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+ & Two seeds & Three seeds\\
+\midrule
+$\pi$ & $r_0(1+t)$ & $r_0+at/2$\\
+$\pi_0$ & $\pi$ & $r_0-at/2$\\
+$d$ & $a(1-t)$ & $a(1-tW/2)$\\
+$\bar d$ & $d$ & $a(1-taW/2)$\\
+$\Gamma$ & $3/8$ & $W/8$\\
+$\theta$ & $1/2+at/2$ & $1/2-t/4$\\
+$m_1$ & 0 & $a$\\
+$K_f$ & 12 & 32\\
+\bottomrule
+\end{tabular}
+\end{center}
+Take positive roots and set
+\begin{equation}\label{ra:coeff}
+ \begin{aligned}
+ u^2+t\bar d u&=a^2-\Gamma t^2,\qquad v^2=1+tu-\Gamma t^2,\\
+ h&=\frac{2uv+t[u(1-\bar d)-a\bar d]-2\Gamma t^2}{1-ta},\\
+ r&=2au-ta(h-\bar d),\qquad b=1+2av,\qquad F_c=K_f t^3 .
+ \end{aligned}
+\end{equation}
+With probabilities $1-\pi,\pi_0+a m_1t,r_0m_1t$ use respectively $(j',d_i)=(0,h),(1,d),(1,a)$. The last option has zero probability for two seeds. Set $\xi=tWa(j'-\pi)$ and use
+\begin{equation}\label{ra:branch}
+ x_1=-(1+d_i)\nabla f(0),\qquad
+ x_2=-\frac{(1+h+r-\xi+2F_c)\nabla f(0)+(b+\xi)\nabla f(x_1)}{1+2F_c}.
+\end{equation}
+This interpolates the original output with the unit step. Only the positions are interpolated, so no further branch is required. In particular the three-seed policy moves the small uniform mass of Section~\ref{raunit:1} to one midpoint and also changes how the final output is calculated.
+
+\subsection{Paying for the midpoint}\label{raunit:11}
+We give all changes to the upper proof. Use $A,B$ as in Section~\ref{raunit:2} and the new $h$. At $s_T=(1+d)A$ write $U_{s_T}=B+P$. At $s_R=(1+a)A$ write $U_{s_R}=B+R$. Test the supports only at $s_T$ for two seeds, and with weights $a,r_0$ at $s_T,s_R$ for three seeds. The test average of the changes is $V=P$ or $V=aP+r_0R$ respectively. The test distribution differs from the algorithm probabilities. In this subsection $V$ without argument denotes that vector.
+
+Use the raw output with $F_c=0$ and let $C$ be the algorithm average of its negative gradients in scaled coordinates. As before set $l=E_A-L_B(y_A)$ and $\bar l'=\E_i(E_B-L_{C_i}(y_B))$. Now set
+\begin{align*}
+ e&=E_T-L_B(y_T),\quad \Sigma=u+v+a,\quad m_t=m_1t,\quad m_0=\theta+m_t,\\
+ \mu&=1+tu,\quad\omega=\Sigma-m_0,\quad w=\pi(1-\pi),\\
+ Z&=uA+vB+aC+\theta P+m_tV,\qquad k=2W(2-2W\delta^2/t)\Sigma-2W^2 .
+\end{align*}
+The coefficient of the actual $B$ gradient is $v-m_0>0$. Apply \eqref{ra:test} with $\delta x=2W\delta^2/t$ and average the test sites to get
+$\|Z\|^2+tD\ge k(1+\delta^2\bar E)$ with $D$ the average weighted support slack and $\bar E$ the average test energy.
+
+Equation \eqref{ra:J} still holds with $C$ replacing $\bar C$ and $\bar X=b_f(\pi_0P+m_t V)$, $b_f=b+tWa(1-\pi)$. Subtract $\|Z\|^2+tD$ and $\mu[l-e-P(B+dA+P)]\ge0$ from the lower estimate. First substitute
+\[
+ D'=u[-l+(A-B)(B+\bar d A+V)]
+       +a[\bar l'+(B-C)((h-\bar d)A-V)]+\omega e
+\]
+for $D$, and $w\|b_f P-tWa(A-B)\|^2$ for the variance. Both substitutions are exact for two seeds. Section~\ref{ra:seederr} bounds the costs for three.
+
+The pure variance cost to leading order is $ga^2 t^2(A-B)^2$ with $g=W/4$. The pure quadratic terms from \eqref{ra:coeff} then leave $r_0a^2 t^2(A-B)^2/2$ for two seeds and zero for three, since $\Gamma=(g+r_0/2)a^2$ or $ga^2$. The coefficients of $l,\bar l',e$ are $0,1-ta,\mu-t\omega$. The leading coefficient of $P^2$ is $r_0/2$. The first-order mixed term is $-r_0ta(A-B)P$ for two seeds, and $taW(aA)P-tW(aA)V=-r_0tW(aA)R$ for three.
+
+\head{A common lower estimate}
+Normalize by $A^2$, and set $x=\|P\|/\|A\|$. With two seeds the retained terms give at least
+\[
+ \frac{r_0}{2}\frac{\|P-ta(A-B)\|^2}{A^2}\ge
+ \frac{r_0}2(x-R_0)_+^2,\qquad R_0=ta(1+h).
+\]
+With three seeds write $D_*=taW/2$, so $s_R-s_T=D_* A$. Apply the smooth convex inequality at $s_R$ from $s_B$, and then at $s_T$ from $s_R$. Adding them gives
+\[
+ e+\hh P^2\ge \hh R^2+\hh\|P-R\|^2+D_* A R
+ =P^2/4+\|R-P/2\|^2+D_* A R .
+\]
+Here $\mu-t\omega\ge2r_0$. Hence the principal terms obey
+\begin{equation}\label{ra:S}
+ S=(\mu-t\omega)e+r_0 P^2/2-2r_0 D_* A R
+ \ \ge\ 2r_0\|R-P/2\|^2 .
+\end{equation}
+Put $R_0=2D_*$. If $x>R_0$ and $\|R-P/2\|/\|A\|\ge(x-R_0)/2$, this gives $S/A^2\ge r_0(x-R_0)^2/2$. Otherwise for $x>R_0$, use $AR/A^2\le x/2+(x-R_0)/2$ in the expression for $S$, dropping the nonnegative $e$ term. This gives the same estimate. For $x\le R_0$ use \eqref{ra:S} alone. Thus both policies retain at least $r_0(x-R_0)_+^2/2$ after normalization. This replaces the integral in \eqref{ra:profit}.
+
+\subsection{Explicit residuals for the two policies}\label{raunit:12}\label{ra:seederr}
+Use Section~\ref{raunit:9} with $d_{\max}=d$ or $a$ and
+\[
+ C_c=(1-\pi)[(b+\xi_0-1)h+r-\xi_0]+\pi[b_f-1+h+r-\xi_1-d].
+\]
+This bounds the normalized length of $C$. Set $N_0=a(1+h)$, $s=tWa$ and
+$\|(j,l,k')\|_*=|j|+h|l|+C_c|k'|$. Collect the normalized errors into $D_0+D_1 x+D_2 x^2$. Begin with
+\begin{align*}
+ D_0&=k\delta^2(1+d_{\max}+1/2)+(wW^2/2-g)_+t^2N_0^2,\qquad D_1=0,\\
+ D_2&=[r_0/2-\mu+m_0^2+w b_f^2/2]_+ .
+\end{align*}
+These bound the energy cost, the variance correction in $(A-B)^2$, and the residual on $P^2$ after replacing $\|\theta P+m_t V\|^2$ by $m_0^2 P^2$. For two seeds add to $D_1$
+\[
+ \big\|(-2\theta u+\mu d+w b_f s-tu+r_0ta,\
+       -2\theta v+\mu-w b_f s+t(u+a)-r_0ta,\
+         b_f\pi-2\theta a-ta)\big\|_* .
+\]
+This is the remaining linear coefficient of $P$ after the square in Section~\ref{raunit:11}.
+
+For three seeds instead follow the error estimates of Section~\ref{raunit:9} with the smaller diameter $D_*=taW/2$. Set $z=m_t r_0 D_*$, $\Delta=z/\pi$ and add to the polynomial
+\begin{align*}
+ &t[(\omega+m_0)D_*^2/4+\omega D_*x]+2m_0 z x+z^2\\
+ &+w b_f\Delta(b_f x+tW N_0+b_f\Delta/2)+b_f^2m_t r_0D_*^2/2\\
+ &+(b_P+b_V)x+b_V r_0 D_*,
+\end{align*}
+where
+\begin{align*}
+ b_P&=\|(-2\theta u+\mu d+w b_f s-ta^2 W,\,-2\theta v+\mu-w b_f s,\,b_f\pi_0-2\theta a)\|_*,\\
+ b_V&=\|(-t(2a+1)u+tWa,\,-2atv+t(u+a),\,atb_f-2a^2t-at)\|_*.
+\end{align*}
+The first line pays for $D-D'$ and the square of $\theta P+m_t V$. Use mutual support slack at most $D_*^2/4$ in normalized units, nonexpansiveness of the lift and $\|V-P\|/\|A\|\le r_0 D_*$. The second line is the correction to the variance between the two labels plus the within-label variance. The last uses the remaining coefficients on $P,V$. All these vector identities can be checked one coordinate at a time.
+
+Completing the square for $x>R_0$ and using monotonicity of the error polynomial below $R_0$, it suffices to take
+\begin{equation}\label{ra:feenew}
+ F_c\ge F_*:=D_0+D_1 R_0+D_2 R_0^2+
+             \frac{(D_1+2D_2 R_0)^2}{4(r_0/2-D_2)},\quad D_2<r_0/2.
+\end{equation}
+Indeed $\calJ\ge k-F_* A^2$ for the raw method. A unit step gives scaled decrease at least $A^2/2$. Thus \eqref{ra:branch} and convexity give
+\begin{equation}\label{ra:newub}
+ \E f(x_2)\le 1-\delta^2 k/(1+2F_c).
+\end{equation}
+
+Write $u=a-at/2+t^2u_2$, $v=1+at/2+t^2v_2$. The limiting $u_2+v_2$ is $-1/4$ for two seeds and $-aW/8$ for three. Thus
+\[
+ (2W^2-k)/\eta^2=-4W(u_2+v_2)K_j^2+4W^2\Sigma/K_j\longrightarrow C_j.
+\]
+From the displayed coefficients $D_0=O(t^3)$, $D_1=O(t^2)$, $D_2=O(t)$. In particular the choice $F_c=F_*$ proves the analytic upper expansions. Section~\ref{ra:band} verifies the simple constants $K_f$ on full intervals.
+
+\subsection{An adversary for two possible seeds}\label{raunit:13}
+First consider policies in the span of the available gradients. Both start at zero. Once we return the same data there, there are at most two possible second sites $\delta\lambda A$. We construct one function on three coordinates, resisting both of the corresponding policies with arbitrary outputs in their respective spans.
+
+Take
+\[
+ d_2=4aWK_2,\quad c=\sqrt{ad_2/W}-8\eta,\quad
+ m=\frac M{1+2c\eta^2},\quad R=d_2\eta,\quad L_0=\frac{R^2}{4m},\quad H=R-L_0 .
+\]
+In this lower bound $R$ is a positive scalar. Set $A^2=m/a$ and reply at zero with $(1,-\delta A)$. Our common lower bound will be
+\begin{equation}\label{ra:newlb}
+ f(x_{\rm out})\ge1-\delta^2 J_0,\qquad J_0=mW+L_0 .
+\end{equation}
+An early output can be padded with an unused query at zero.
+
+We use the same realization as in Section~\ref{raunit:7}. A lifted point $(Y,E)$ means position $\delta Y$ and height $\calE=1+\delta^2 E$. A plane $L$ corresponds to $1+\delta^2 L(y/\delta)$. Use heights $\calE(1-\delta x)^2$ on paths from the lifted points and speed at most $\sqrt{2\calE}$ for $0\le x\le1/\delta$. Take the convex hull of paths with these heights, and use the Moreau envelope of its lower surface. The proof by an active support at a highest participating point establishes global PL, also when a positive horizontal ray is added. In both constructions $A Y\ge A^2$ and the first coordinate along each path is nondecreasing. Thus for $\lambda<0$ the proximal point freezes at $\delta A$ and the actual gradient is $-\delta(1-\lambda)A$. We require only its direction.
+
+\subsubsection{Both positions at most $1+3a/2$}
+Use $s=1/4$, $AB=s$, $B^2=M-7as/4$, $C\perp A,B$, $C^2=M/a$. Take $E_A=-A^2/2$ and planes
+\[
+ L_A(Y)=E_A-A(Y-A),\quad L_B(Y)=E_A-B(Y-A),\quad
+ L_C(Y)=E_A-B^2-3as/2-CY .
+\]
+For $0\le\lambda\le1+3a/2$, set
+\[
+ z=\frac{B^2-s}{A^2-s},\quad \xi=\left(1-\frac{\lambda}{1+z}\right)_+,\quad
+ Y=\lambda A+\xi A+(1-\xi)B,\quad E=L_B(Y).
+\]
+Here $0<z<3a/2$. For $\xi>0$, $L_A=L_B$ there, otherwise $L_A\le L_B$. Moreover $A(Y-A)\ge0$ and $B(Y-A)$ increases with $\lambda$ to at most $B^2+3as/2$. Thus $L_C$ is valid as well. The corresponding negative gradient in scaled coordinates is $\xi A+(1-\xi)B$. Collect these data at the origin and at the nonnegative query sites, without adding a ray.
+
+Use the unique vector $v$ with $vA=vB=vC=1$. Then
+\[
+ v^2=\frac{A^2+B^2-2s}{A^2 B^2-s^2}+\frac1{C^2}<\hh .
+\]
+The velocity $P'=2\calE(1-\delta x)v$ preserves every support and meets the speed bound since $0<\calE\le1$. Also $A^2/2+B^2+3as/2+C^2/2<J_0$. These strict comparisons already hold at $\eta=0$. Completing the square with $L_C$ gives \eqref{ra:newlb} throughout $\spn(A,B)$.
+
+\subsubsection{At least one position above $1+3a/2$}
+Only one additional position can be needed. Take $A,B,C$ orthogonal, $B^2=m$, $C^2=m/a$. Use
+\begin{align*}
+ L_A(Y)&=E_A-A(Y-A),\qquad E_*=E_A-m-L_0,\\
+ L_B(Y)&=E_*-B(Y-B),\qquad L_C(Y)=E_*-CY .
+\end{align*}
+Collect the origin lift $(A,E_A)$ and the right endpoint $(Y_B,E_*)$ with
+\[
+ \lambda_B=1+a(1+R/m)<1+3a/2,\qquad Y_B=\lambda_B A+B .
+\]
+Add the horizontal positive ray along $A$ to the final convex hull. Then $\lambda\ge\lambda_B$ gives the direction $B$. If the other site also lies there or has $\lambda\le0$, no more supports are needed. For $0<\lambda\le aL_0/m$ take $Y=(1+\lambda)A$ and height $L_A(Y)$. The other two slacks are $L_0-\lambda m/a$ and $m+L_0-\lambda m/a$.
+
+For $aL_0/m<\lambda<\lambda_B$, set $n=(A-B)/m$, $\Delta=(\lambda-1)/a-1$. Choose the unique $0<h<m$ satisfying
+\begin{equation}\label{ra:h}
+ m\Delta=\begin{cases}
+ R-(1+W)h & 0<h\le H,\\
+ L_0-Wh & H\le h<m .
+ \end{cases}
+\end{equation}
+The pieces meet and are strictly decreasing. Take
+\[
+ T=B+h n,\quad Y=\lambda A+T,\quad E=E_*+h=L_B(Y),\qquad
+ L_T(Y')=E-T(Y'-Y).
+\]
+Then $T=(h/m)A+(1-h/m)B$ and $A(Y-A)\ge0$. On the second piece this follows from $\lambda+h/m=1+aL_0/m+a(1-h/m)$ and on the first the minimum is at $h=H$. At the new point $L_C$ has slack $h$, and $L_A$ has slack $m\Delta+Wh-L_0=(H-h)_+$. At the origin lift the new plane has slack
+\[
+ L_0-h(\Delta+Wh/m)=
+ \begin{cases}
+ (h-R/2)^2/m&h\le H,\\
+ L_0(1-h/m)&h\ge H.
+ \end{cases}
+\]
+At the right endpoint its slack is $h\min(h,H)/m$. Hence all supports are consistent, and $T$ gives the required response in $\spn(A,B)$.
+
+\head{Speeds and supports}
+Allocate $H_A+H_C=H$, with $H_A=H$ at the right endpoint, $H_A=(H-h)_+$ at the additional $T$ site and $H_A=0$ elsewhere. Both amounts fit the corresponding slacks. Define
+\begin{align*}
+ v&=(aA+B+aC)/m,\quad b_-=\frac{H^2}{m-H},\quad
+ B_0=H_A A/A^2+H_C C/C^2-b_-B/m,\\
+ D&=vB_0=(aH-b_-)/m>0,\quad b=\sqrt{2D},\qquad Q_0=(aH^2+b_-^2)/m .
+\end{align*}
+For $U=A,B,C$, $Uv=1$ and $UB_0$ is at most the corresponding slack. Also $Tv=1$. If $h\le H$, then $T B_0\le(h/m)H-(1-h/m)b_-\le0$. If $h\ge H$, $H_A$ can be positive only at the right endpoint, where $TB_0\le(h/m)H$ is covered by the endpoint slack.
+
+Use \eqref{ra:path} and \eqref{ra:speed} with these quantities and $\calE_{\min}=1+\delta^2 E_*$. As in Section~\ref{raunit:7}, $v^2=1/2+c\eta^2$, $B_0^2\le Q_0$. This proves the speed bound and first-coordinate monotonicity. The added ray preserves every support. The output plane $L_C$ gives \eqref{ra:newlb} on all of $\spn(A,B)$.
+
+\subsection{Arbitrary policies and optimization}\label{raunit:14}
+In dimension nine reserve the two first positions in the complementary space and place $A$ perpendicular to them. Use half the squared norm on the complement. The first projections are zero, with the same main response $1,-\delta A$ in either construction. Add the complementary value and gradient. Both possible second positions are now known. Project them onto $A$, obtaining the two values of $\lambda$, and reserve both residuals in the complement. Select the applicable construction and place the component of $B$ perpendicular to $A$ in a fresh direction. Answer both queries. Reserve both output residuals off $\spn(A,B)$ and choose $C$ perpendicular to all placed directions. Three main directions and at most six reservations suffice. The entire function is independent of the realized seed and both outputs satisfy \eqref{ra:newlb}. With the first query fixed, dimension seven suffices. In the span model three suffice.
+
+For three seeds the four-dimensional construction in Sections~\ref{raunit:5}--\ref{raunit:7} needs at most nine complementary directions. After placing $A$ and reserving second-query residuals, place $B,e_3$ to give every second response. Reserve the output residuals before placing $C$. This gives dimensions thirteen, ten and four in the corresponding models. The unrestricted randomized value uses \eqref{ra:minimax}.
+
+For two seeds, $J_0=mW+R^2/(4m)$ in \eqref{ra:newlb} gives the coefficient
+\[
+ 4W^2\sqrt{ad_2/W}-d_2^2/(4M)=C_2 .
+\]
+The chosen $d_2$ maximizes the expression. The reduction of $c$ by $8\eta$ costs only $O(p^2)$. The three-seed lower coefficient is $C_3$ by Theorem~\ref{ra:main}, giving both expansions of Theorem~\ref{ra:three}.
+
+\subsection{Continuous and decimal certificates}\label{raunit:15}\label{ra:band}
+All constants for the explicit ranges are verified by integer interval arithmetic with unit $2^{-288}$. Use $0\le\eta\le1/6000$ or $0\le\eta\le1/9999$, including the limiting endpoint via continuous divided differences.
+
+\head{Upper bound}
+The script \code{src/seed_band.py} computes $D_0/t^3,D_1/t^2,D_2/t$ directly after removing their lower powers. For $\bar d=a(1-tq)$ use
+\[
+ u_2=\frac{a^2(q+1/4-tq/2)-\Gamma}{u+a-at/2+t\bar d},\qquad
+ v_2=\frac{-a/2-\Gamma-a^2/4+tu_2}{v+1+at/2}.
+\]
+The remaining coefficients require polynomial operations only after the original formulas for $h,r$ and positive denominators. The symbolic test checks both full quadratic expressions, including the normalized mixed coefficients. Verify the sign conditions of Sections~\ref{raunit:11}--\ref{raunit:12} and \eqref{ra:feenew}. On the larger interval $F_*/t^3<11.954,31.269$ respectively, proving the choices of $K_f$.
+
+\head{Lower bound}
+For two seeds use the conditions in Section~\ref{raunit:13}. For three use Sections~\ref{raunit:5}--\ref{raunit:7} with $d_3=W^2 K_3$ and $c=\sqrt{ad_3/W}-40\eta$. Write $H=\eta(d_j-\eta Y)$, $b_-=\eta^2 b'$, $D=\eta D'$, $Q_0=\eta^2 Q'$ and $T=D'+Q'/(2\calE_{\min}D')$. If $c=c_0-u\eta$, the last speed condition after cancelling $\eta^2$, squaring and taking the continuous difference divided by $\eta$ is certified by
+\[
+ 2c_0^2 c\eta - 2(aY+b')/m+2c_0u-u^2\eta-\eta T(2c+\eta^2 T)>0 .
+\]
+The remaining conditions are strict or automatic at zero by their formulas. With $(V_{[j]}-1+2W^2\delta^2)/\eta^5$ as normalized value, the larger interval gives lower bound $37.2038928079$ for two seeds and upper bound $37.0253234889$ for three. The smaller interval gives a difference exceeding $0.87$. Since $\eta^5\ge p^{5/3}$, this proves the remaining claims of Theorem~\ref{ra:three}.
+
+\head{Decimal policies}
+The separate pointwise test \code{src/verify_seeds.py} uses \eqref{ra:feenew} with equality and no endpoint cancellation. It rounds three coefficients $(s,b,c)$ per table, for the second query and the two output terms, and the probabilities, using the exact remaining mass in the last entry. Denote rounded quantities by primes. All coefficients are between zero and four. The square root of the function value is at most five at the second query and 25 at the output. By the Lipschitz property of $\sqrt{2f}$ and the gradient, a sufficient charge for a row of probability $p_i$ is
+\[
+ 625|p_i-p'_i|+50p'_i(|b-b'|+5|c-c'|+c'|s-s'|).
+\]
+The pointwise bounds use these charges. For example, at $p=10^{-12}$, using $(V_{[j]}-1+2W^2p)/p^{5/3}$, the two intervals are $[37.22056510878,37.55744978273]$ and $[35.27981324787,36.31108138476]$. The 16 examples are stored with 70 decimal places for each coefficient and weight.

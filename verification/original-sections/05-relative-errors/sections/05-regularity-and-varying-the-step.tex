@@ -1,0 +1,55 @@
+\section{Regularity and varying the step}\label{sec:fixed}
+For this section let $0<p<1$ and $\ell<p$ with $e<1$. We specify the inputs from the exact-gradient theory \cite[Sections 7, 8 and 14]{Core}. At a positive value, equality in a nonzero exact step fixes the quotient of squared gradient norm to twice the gap at both ends. It is the PL parameter on the low branch, the smoothness constant on the high and negative branches, and the quantity in \eqref{eq:energyno} on an open critical arc. In the strict gap the gradient cannot be Fr\'echet differentiable at the start of an exact step attaining the bound. Finally, two consecutive exact critical equalities at the same step force every other gradient to be a fixed multiple of its predecessor. The proof there also recovers upper quadratics at every point of the intervening arc.
+
+\subsection{Equality for a general reading}
+Equality in \eqref{eq:cancel} forces equality in the transformed exact step. Since the maximizer in the inverse envelope is unique, the actual step must satisfy \eqref{eq:read}. Thus along a sharp trajectory the energy quotient at either end of a nonzero step is
+\begin{equation}\label{eq:quot}
+ \eta(h)=
+ \begin{cases}
+ p&0<h\le h_0,\\
+ (1+z^2)/(1/p+z^2)& h=h_e(z),\quad z>0,\\
+ 1& h<0\ \text{or}\ h\ge h_1 .
+ \end{cases}
+\end{equation}
+Indeed $1/\eta=b/\eta'+\lambda$ transfers the exact-gradient conclusion, using also the small-step lag in the proof of Theorem~\ref{thm:main}. For negative steps equality in \eqref{eq:basic} forces the starting energy quotient to be one and the terminal point to touch the same upper quadratic. Differentiating at contact gives the ending quotient.
+
+\begin{prop}
+In the strict gap the one-step bound is unattainable at points of Fr\'echet differentiability of $g$. For every fixed horizon, the supremum among real analytic planar objectives with a unique minimizer is the same as in Theorem~\ref{thm:main}.
+\end{prop}
+\begin{proof}
+If $g$ has a derivative at $x$, the inverse map from $u$ in \eqref{eq:g} has derivative $(I-\lambda Dg(x))^{-1}$, by its Lipschitz property and the first-order expansion. Hence the transformed gradient is differentiable at the start of a sharp strict-gap step, contradicting the exact-gradient result.
+
+For approximation in the strict interval, truncate the planar curve after the required number of steps and attach its final straight tail. The restored coordinates of Section~\ref{sec:arc} have exactly the same geometry as in \cite[Section 7]{Core}. They give a global quadratic lower bound $F\ge p\norm{\cdot-o}^2/2$ at the unique minimizer $o$ and local strong convexity of modulus $p$ near $o$. First increase the PL constant slightly to $p_+>p$ at fixed $\ell$. The formulas are continuous by the bracketing argument of Section~\ref{sec:arc}. Smooth this truncated objective by a centered planar Gaussian of covariance $\delta^2 I$. The value error is at most $\delta^2$ and the gradient error at most $\sqrt2\delta$. The result is real analytic by the Gaussian kernel and quadratic growth. The two curvature bounds persist. In a smaller ball about $o$ strong convexity has modulus at least $p$ for small $\delta$, by averaging the local modulus $p_+$ with the lower curvature on a Gaussian tail of vanishing mass. All minimizers lie in this ball. Outside it, $F$ is bounded below by a positive constant, so the PL slack and the two uniform error bounds give the target PL inequality after subtracting the new minimum. At each step use the prescribed direction of the old error vector and give it length $e$ times the current gradient norm. The finite trajectory converges by continuity. Let $\delta\downarrow0$ and then $p_+\downarrow p$. Elsewhere the extremal quadratics suffice.
+\end{proof}
+
+\head{One infinite trajectory}
+For $0<h<2/(1+e)$ let $q=r(h,e)<1$. The trajectory has finite length and converges to a minimizer $o$, with
+$\norm{x_i-o}\le h(1+e)\sqrt{2F(x_i)}/(1-q)$.
+If $T=Dg(o)$ exists then $T$ is self-adjoint and
+$2F(o+v)=\ip{Tv}v+o(\norm v^2)$.
+From \eqref{eq:basic} its spectrum is in $\{0\}\cup[p,1]$. Truncating the error vector at norm $e\norm{T(x_i-o)}$ changes it by $o(\norm{x_i-o})$. Apply the quadratic bound to the resulting linearized step, discarding kernel components by orthogonal projection. Expanding the values and using the distance estimate gives
+\[
+ F(x_{i+1})\le B(h,e)^2 F(x_i)+o(F(x_i))
+\]
+unless an iterate reaches zero, in which case all later gaps vanish.
+
+\subsection{When stepwise multiplication is exact}
+\begin{prop}
+Take a predetermined finite list of real steps with common error bound $e$. Delete the zero steps. The product of the individual worst-case ratios is the worst-case ratio of the list precisely when at least one of the following holds.
+\begin{enumerate}[label=(\roman*)]
+\item The steps all lie in $(0,h_0]$.
+\item Each step is negative or at least $h_1$.
+\item All the steps are equal.
+\end{enumerate}
+\end{prop}
+\begin{proof}
+Normalize the initial value to one. For a fixed finite list the iterates relative to the starting point, gradients, readings and gaps are uniformly bounded by \eqref{eq:basic}. As in the compactness argument of \cite{Core}, a maximizing sequence admits a Hilbert ultraproduct limit. Explicitly, bounded vectors modulo sequences of vanishing ultralimit norm have inner product the ultralimit of the inner products, and the completion carries the continuous extensions of the limiting objective and gradient. The two-sided quadratic bound passes to the limit, proving differentiability. PL, nonnegativity and the reading constraints pass to the limit as well. The minimum is zero by iterating a unit step with exact readings. Thus product equality would force simultaneous stepwise equality. The common quotient at each shared iterate and strict increase in the middle line of \eqref{eq:quot} prove necessity.
+
+For sufficiency, the last two cases use the unit quadratic and Theorem~\ref{thm:main}, respectively. In the first case, append one low segment for each step, as in the low-step construction of \cite{Core}. For $h\le1$ use the exact straight segment of step $h(1-e)$. For $1<h\le h_0$ the restored short arc has $v\le v_0(0)$ and terminal straight length $(\rho-P_c-he)/(1+a)$ in starting weight units. Its terminal weight is $r$. The allowable range of tangent cosines is unchanged, so the same choice of directions works. Specifically let $\lambda_0=0$ for $m\le0$ and $\lambda_0=\max(0,(m-a)/(4m))$ otherwise. For consecutive tangent cosines $c_i\in[\lambda_0,1]$, take orthonormal $b,e_0,\ldots,e_N$ and define
+\[
+ U_N=e_N,\quad t_i=(c_i-\lambda_0)/(1-\lambda_0),\quad
+ U_i=t_iU_{i+1}+\sqrt{1-t_i^2}e_i,\qquad
+ T_i=\sqrt{\lambda_0}b+\sqrt{1-\lambda_0}U_i .
+\]
+The $T_i$ have consecutive inner products $c_i$, all mutual inner products at least $\lambda_0$, and $\ip{T_i-c_iT_{i+1}}{T_j}\ge0$ for every $j$. On the short arcs the lifted slope is constant and its jump at the turn is a nonnegative multiple of $T_i-c_iT_{i+1}$. The straight extensions retain increasing slope in the current tangent direction. These are exactly the sector and support conditions of the cited construction. The final segment continues to height zero. The joint identity \eqref{eq:joints} supplies the readings at each new step and \eqref{eq:read} verifies their admissibility.
+\end{proof}

@@ -1,0 +1,139 @@
+\section{Continuous adversaries for the second query}\label{tq:other}
+In this section a subscript $*$ labels the reference root. Keep $R,C,q$ fixed. The task is to verify
+\begin{equation}\label{tq:needs}
+ M\ge0,\qquad F:=R^2/2-q-F_2\ge0,\qquad
+ r^2/2-q-J_2\ge0,\qquad d+x-S-J_0/a\ge0 .
+\end{equation}
+Unless otherwise specified we make the last inequality an equality. We first explain how a tangency can be certified without a numerical tolerance.
+
+\begin{lem}\label{tq:tangent}
+Let $\sigma_{ij}$ denote the minimum slack on path $i$ against plane $j$. For nearby arcs which may temporarily have negative slacks, with $h',x'$ denoting the current step and inner product, one has
+\begin{equation}\label{tq:cost}
+ (h'-h)(u_1x'-v_0)+u_1\sigma_{01}+u_2\sigma_{02}
+                 +v_0\sigma_{10}+v_2\sigma_{12}\le0.
+\end{equation}
+If the weighted sum is differentiable along a two-sided deformation through the reference root, its first derivative vanishes there.
+\end{lem}
+\begin{proof}
+Use \eqref{tq:master} with the fixed reference weights, keeping $f_0,f_2$ unchanged. The right-hand side is bounded by the negative of the weighted minimum slacks. Equality holds at the reference data and $u_1x_*=v_0$.
+\end{proof}
+
+\subsection{Type 3}
+Hold $S=B_*+d_*x_*$ and $r$ fixed, set $c_0=d_*+2x_*$ and on $0\le x\le c_0-S$ take
+\begin{equation}\label{tq:lowfamily}
+ d=c_0-2x,\qquad B=S-dx,\qquad y^2=S-c_0x+x^2 .
+\end{equation}
+The certificate checks
+\[
+ 0<x_*<c_0-S<S<1,\quad c_0<2,\quad S>c_0^2/4,\quad
+ R^2<S/(1+S).
+\]
+Thus $k^2$ decreases and $W>R$. In particular $M=0$. For fixed $R$ the integral $F_2=\int_V^R(\theta-zC_W(\theta))\,\dd\theta$ decreases with $W$ until it vanishes. If $V$ reaches or exceeds $R$, the entire first path may use the common direction at $V$. Hence it suffices to check $F_2\le aS$ at $x=0$. Here $W^2=S/(1+S)$, and we use the stable identity
+\[
+ \frac{1/z-\kappa}{e}=
+ \frac{X(2S-c_0+(1-S)x_*)/(S y_*^2)+D_0(\tau_*+t_*)+2eS/(R^2r^2)}
+ {1/z+\kappa}.
+\]
+The same angle formula used in \eqref{tq:low} now gives $F_2/a$. Both $S-F_2/a$ and $2S-c_0$ vanish at $e=0$. We check positive derivatives in the first parameter slab and positive values thereafter.
+
+When $V\ge r$ use a straight second path in the common direction. All projections of its direction are $V$, including when $\tau<0$, and the endpoint slacks suffice. When $V<r$ the certificate verifies $x<B$ and uses $B\ge S-c_0^2/8$ to check
+\[
+ t=\sqrt{1/r^2-1/C-1/B}>0.
+\]
+Thus $\tau>t$ and the pair segment ends at $r$. The remaining inequality is
+\[
+ G(x)=oI(w,\tau,t)\le e^2(c_0-S-x).
+\]
+Equality holds at the root. Lemma~\ref{tq:tangent} gives $G'(x_*)=-e^2$ because only $\sigma_{10}$ can contribute a first derivative, and $v_0>0$.
+
+\head{Second divided difference}
+Put $\eta=\tau^2-t^2=1+k^2-1/r^2+1/C$, $K=\eta(x_*)=eH_0$, $H_0=D_0(\tau_*+t_*)$, $Z'=w/(1+w^2\tau t)$. Write $G=\eta^2 f$ where
+\[
+ f=\frac{o\,[w(Z')^3(\tau-t)\phi_0(((\tau-t)Z')^2)+Z'wt r^2]}{2(\tau+t)^2}.
+\]
+For $v=x-x_*$ set $f_{[1]}=(f-f_*)/v$, $f_{[2]}=(f_{[1]}-f_*')/v$, with the usual limits. Set $A=\eta_*'$. Using the first derivative just proved gives
+\begin{align*}
+ A/K&=-(1/H_0^2+f_*')/(2f_*),\\
+ G_{[2]}/K&=Kf_{[2]}+2A f_{[1]}+
+ f\big[(\eta/K+1)\eta_{[2]}+(A/K)\eta_{[1]}\big].
+\end{align*}
+The ratio $\eta/K$ is at most two by monotonicity and a check at $x=0$. On each subinterval we verify negativity of the second divided difference or check the inequality for $G$ directly.
+
+At $x=c_0-S$ we already have $V>r$. Continue to $x=S$ with $d=S-x$, $B=S-dx$, $y^2=S(1-x)$. Now $k^2=(1-x)/S$ continues to decrease. The slack checks persist and $M=0$. This ends at $x=B=S$, as required in Lemma~\ref{tq:prelude}.
+
+\subsection{Regular variables}
+We give all witness formulas. The parameter $\rho$ varies in $[0,1]$ and $D_s=x_*-x$. In the direction towards $x=0$ use $D_s=\rho x_*$. Type 0 also needs a short transition on the opposite side, with $D_s=-\rho/10$ or $-2\rho/25$ in case 7 below. For these two deformations set
+\begin{align}
+ u_0&=b_*\beta_*,\qquad v_0=b_*l_*,\notag\\
+ B&=\frac{2qv}{\arctan v-\arctan u+u/(1+u^2)},\qquad
+ \beta=u/b,\quad l=v/b,\quad t=\sqrt{l^2-1/C}.\label{tq:uv}
+\end{align}
+Here $u,v$ are local scalar variables. Equation \eqref{tq:uv} gives $r^2=B/(1+u^2)$ and $r^2/2-J_2=q$ identically.
+
+\head{Cases 1 through 3}
+These are only used towards $x=0$. Take $m=5x_*/8$, let $c'$ be $0.006,0.030,0.110$ respectively, and set
+\begin{align*}
+ U&=\sqrt{(S_*+(J_2)_*/a-c')/(2q)-1},&
+ u&=u_0+\rho[m+\rho(U-u_0-m)],\\
+ v&=u+(v_0-u_0)(1-\rho),&
+ s&=\lambda D_s[1+3(1-\rho)/5].
+\end{align*}
+\head{Cases 4 through 7}
+Take $D'=D_s$ on the way to $x=0$ and $D'=D_s(1-\rho)$ on the transition. In case 7 replace both by zero. Use
+\[
+ u=u_0+0.9D',\quad v=v_0+0.4D',\quad s=s_*+\lambda D_s+c'D_s^2.
+\]
+Here $c'=0$ for types 1 and 2, and $c'=3/2,5$ in cases 6 and 7 of type 0.
+
+Select the case using the midpoint of the current interval in $e$. The six breakpoints are $0.155$, $0.19$, $0.24$, $0.31$, $0.37$ and $0.60$. The first five values of $\lambda$ are
+\[
+ 0,\quad 1.37-10(e-0.155),\quad
+ \max(1.28,1.56-8.3(e-0.19)),\quad 1.59,\quad 1.655.
+\]
+Here the midpoint proposes a dyadic value or a rational enclosure. All inequalities are checked on the full slab. In cases 6 and 7 solve $F'(0)=0$ along the path to $x=0$ for $\lambda$. The certificate checks a positive denominator. This derivative condition also holds on the transition since the first derivatives of $u,v$ with respect to $D_s$ agree at the root.
+
+\head{Truncation}
+The interval checks ensure $0\le x<B$, $0<t<\tau$ and $0<\beta\le l$. In cases 1 through 3, $v\ge u$ follows directly. Replace any negative $s$ by zero. In this situation $k\ge\alpha$ is verified. This replacement can only improve $M$ and $F$, since
+\[
+ \frac{\partial P(1,L,\alpha)}{\partial L}=\frac{m_0(1,L,\alpha)}{L^2},\qquad
+ \partial_s F=\frac{zk^2}{L_0^3}m_0(1,L_0,\alpha).
+\]
+Both identities hold for the analytic expressions before truncation. Whenever $L_0<\alpha$ use the truncated path and check its actual $F$ directly. On boxes intersecting the change, check both possibilities. Replacing the true deficit by the extended $P$ gives a lower bound for $M$. Near the type 2 boundary, $P(1,U,\alpha)$ with $U=\alpha+L_0-k_*$ is another upper estimate for the deficit divided by $1-x$. Indeed $U\ge L_0$, and the estimate has a double zero at the reference point. Use zero itself for a definitely truncated segment.
+
+\head{Continuation towards $x=B$}
+At the end of the short transition the original $B_*,\beta_*,t_*$ are recovered, and the uncorrected $s$ is nonpositive. From there, or from the beginning in types 1 and 2, take $D_s=-(B_*-x_*)\rho$ with $B,\beta$ fixed and $s=0$. For type 0 use only the part beyond the end of the transition. As $x$ increases, $k$ decreases and the admissible $q$ from path 0 is nondecreasing. For $R\le W$ this follows from the integral argument used for type 3. For $R\ge W$ the upper limit is $zW\arctan(W/z)/2$.
+
+On path 1 set $t=\min(t_*,\tau)$. If this would give $l<\beta$ then $V>r$ and we use the straight path. When the minimum cuts off $t_*$, $J_2$ cannot increase, and $J_0\le(1-x/B)(J_2)_*$. Therefore the following conservative test suffices on the affected boxes,
+\[
+ S(1-x)+x^2-B-(1-x/B)(J_2)_*x/a-F_0/a\ge0 .
+\]
+If $V>R$, path 0 may also use the straight path with zero deficits. We have now reached the hypotheses of Lemma~\ref{tq:prelude}.
+
+\head{Tangency checks}
+If the direct interval tests do not resolve \eqref{tq:needs}, use the second divided difference after eliminating the first derivative. In directions governed by \eqref{tq:uv} the two slacks of path 1 vanish identically. On path 0, either $u_2=0$ or $F'(0)=0$, so Lemma~\ref{tq:tangent} gives $M'(0)=0$. This argument only requires a local two-sided extension with signed slacks. At $k=\alpha$, $P$ has a double zero. At the shared type 1 and type 0 endpoint, one may replace negative $s$ by zero without changing the first derivative of $M$, and $u_2=0$. At the shared type 3 and type 2 endpoint, the path toward $x=0$ keeps the second single-plane segment of zero length, while the opposite direction keeps $t,\beta$ fixed. The same argument therefore applies there. In type 1 with case 6, the initial $F$ may be positive and its initial derivative is still zero. The part beyond the type 0 transition uses direct tests for $M$.
+
+\subsection{The compact variables near one}
+Keep $b,z,R,r,t$ fixed and vary $X_c=x/\ve^2$ over $[0,\mathfrak b^2]$. Put $v=X_c-\ve X$ and
+\[
+ s=\ve^2(V_0+\lambda v+3v^2).
+\]
+Choose $\lambda$ to make the derivative of $(P_0-P_1)_2/\ve^3$ vanish at zero, with $P_i$ again the unscaled orthonormal integrals. The weight estimate \eqref{tq:cost} gives the required tangency of $M$.
+
+For a stable expression write $P_{10}=(P_1)_0$. The identity
+\begin{align}
+ M&=x^2-B-\frac{r^2}{2a}+
+       \frac{1-x}{a}\left(\frac{R^2}2-P(1,L_0,\alpha)\right)
+       +\frac xa(V^2/2+P_{10}),\label{tq:merit}\\
+ R^2/2-P(1,L_0,\alpha)&=
+ \big[c-\arctan(1/L_0)/2-\alpha^3\psi_-(\alpha)\big]/L_0\notag
+\end{align}
+allows a subtraction independent of $X_c,s,t$. Remove $-B-r^2/(2a)$ and subtract
+\[
+ \frac{\ve^2\mathfrak b}{1-\ve}
+ \big[c-\arctan(\ve\mathfrak b)/2-\alpha^3\psi_-(\alpha)\big].
+\]
+Divide by $\ve^4$ and rationalize the differences of square roots and arctangents. This gives \code{HighArc.merit}.
+
+As long as $\tau\ge t$, the second derivatives in $v$ of the scaled expression and of $(P_0-P_1)_2/\ve^3$ are strictly positive by interval arithmetic. This part is an interval containing the root since $\tau$ decreases with $x$. Both inequalities now follow from tangency. When $\tau<t$ replace $t$ by $\tau$ and compare the scaled expression with its reference value directly, enclosing the new parameter in $[0,t_*]$. We have $\beta<1/z$, so $l>\beta$ and $J_2$ cannot increase. To check the first path one may still use the former $t$ in the second-coordinate balance. Indeed the signed integral identity $V^2/2+z(P_1)_2=r^2/2-J_2$ holds even when $A_1$ is reversed, and the right side is the original $q$.
+
+Finally, at $x=B$ set $s=0$. This can only increase $M$. Both paths now use the same pair direction and $r\le\min(b,R)$, so the admissible $q$ from path 0 is at least the admissible $q$ from path 1. Lemma~\ref{tq:prelude} completes the coverage. Together with the interval verifications in Appendix~\ref{tq:verify}, this proves Theorem~\ref{tq:main}.

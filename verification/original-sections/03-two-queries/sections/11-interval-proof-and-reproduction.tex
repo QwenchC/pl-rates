@@ -1,0 +1,60 @@
+\appendix
+\section{Interval proof and reproduction}\label{tq:verify}
+\ArchiveNote
+
+\subsection{The interval argument}
+The uniform claims in this paper are computer-assisted. The implementation is supplied as C++20 source. It uses endpoints on the integer lattice $2^{-47}\mathbb Z$, with signed 128-bit intermediate products, outward division and explicit range checks. For square roots a floating initial guess is corrected by integer comparisons of squares. For arctangents use monotonicity, repeated half-angle reduction to magnitude at most $1/8$, and an alternating series with the next term bounded by one lattice unit before rescaling. For $\phi_m$ the $n$-th term is
+\[
+ (-y)^n\binom{n+m}{m}/(2n+2m+3).
+\]
+With $0\le y\le1/3$, $0\le m\le2$ the terms decrease in magnitude. We use 24 terms and enclose the remainder by the first omitted term. Derivatives use $\phi_m'=-(m+1)\phi_{m+1}$.
+
+\head{Existence in a moving box}
+For a system $F(Y,t)=0$ on a parameter interval centered at $t_0$, round proposed coefficients $Y_0,Y_1$ and an approximate inverse $C$ to the working lattice. Enclose $F$ at the center $Y_0+(t-t_0)Y_1$ by a Taylor estimate with interval second derivative. For coordinate radii $r_i>0$ check
+\[
+ |(CF)_i|+\sum_j |(I-CF_Y)_{ij}|\,r_j<r_i .
+\]
+Here the Jacobian enclosure uses the full tube. This gives a contraction of the box into itself in the weighted maximum norm, with unique root and nonsingular Jacobian at every parameter. In the same manner, $\norm{I-CF_Y}_\infty<1$ on a convex set proves injectivity there. Adjacent and overlapping boxes are joined using this test. For a proposed implicit derivative $v$ and $\eta=\norm{I-CF_Y}_\infty<1$ we use
+\[
+ \norm{Y'-v}_\infty\le\frac{\norm{C(F_t+F_Yv)}_\infty}{1-\eta}.
+\]
+For the second derivative replace $F_t$ by $F''[(Y',1),(Y',1)]$. The first switch window is further restricted to $[0.11089567861,0.11089567865]$ for the second derivative calculation, with both endpoint signs checked again.
+
+\head{Joint variation and divided differences}
+The two variables in the adversary test are the condition parameter and the deformation parameter. The implementation retains a constant and two linear terms in normalized variables in $[-1,1]$, plus an interval remainder. Products of deviations go into the remainder. For a quotient, expand
+\[
+ U/V-U_0/V_0=\big(\Delta U-(U_0/V_0)\Delta V\big)/V
+\]
+once more in the denominator. The square root formula follows from $2\sqrt{U_0}\,\Delta\sqrt U=\Delta U-(\Delta\sqrt U)^2$. The arctangent uses its interval second derivative.
+
+Divided differences through zero are evaluated algebraically. For example $y=\sqrt x$ gives $y_{[2]}=(x_{[2]}-y_0'y_{[1]})/(y+y_0)$. For the arctangent check $1+xx_0>0$ and set $g=x_{[1]}/(1+xx_0)$. Use $\arctan x-\arctan x_0=\arctan(vg)$ and $\phi_0((vg)^2)$ or its elementary integral bounds. A failed box is bisected. Reaching the depth limit without a strict certificate causes the proof to fail.
+
+\subsection{Checks and scope}
+The files in the source directory have prefix \code{query_}. The arithmetic shared with the earlier partial result is in \code{saddle_iv.hpp} and \code{saddle_local.hpp}. The archived record in \code{runs/R077} includes two different initial meshes.
+\begin{center}\small
+\begin{tabular}{@{}lrrl@{}}
+\toprule
+Objects verified&First mesh&Second mesh&Main source files\\\midrule
+Parameter slabs&14,984&29,945&\code{tubes}, \code{switch}, \code{proof}\\
+Adversary intervals&254,372&496,613&\code{low}, \code{drift}, \code{high}\\
+Same-equation joins&14,980&29,941&\code{bridge}\\
+Derivative boxes&37,222&41,084&\code{shape}\\
+Relative gain boxes&15,281&30,167&\code{gain}\\
+Independent point matches&28&28&\code{join}\\
+\bottomrule
+\end{tabular}
+\end{center}
+The second run enables undefined-behavior checks and library assertions. The program \code{query_audit.cpp} compares rescaled residuals and derivatives against unscaled arc expressions and tests the divided differences. These regression checks supplement the interval proof.
+
+\head{Independent roots}
+A Python implementation uses 288-bit dyadic arithmetic in the gradient basis. It replaces the value identity in \eqref{tq:shapeeq} by $2L'_{00}+2dv_0=Q$. These equations are equivalent given the other equations. Indeed in \eqref{tq:before} the remaining coefficients multiply $\|G_0\|^2$ and $E_0$, both strictly positive at the reference data. After either is matched, equality forces the other. Each independent contraction box is rounded outwards to the 47-bit lattice. The Jacobian injectivity test on the convex hull with the corresponding tube identifies the same root. The 28 tests include the three contact changes, the coefficient crossing and the gain maximum, each found by adding the associated equality and the scalar benchmark equation. Decimals in the text are shortened from these intervals.
+
+\head{Rounding a method}
+Suppose the absolute coefficient errors are $d_h,d_b,d_\delta$ and the implemented second coefficient is $b'$. The output perturbation normalized by $\sqrt{2(f_0-f_*)/L}$ is at most $(1+|b'|)d_h+(1+h)d_b+d_\delta$. Since $\sqrt{2(f-f_*)/L}$ is 1-Lipschitz, adding this quantity to $\sqrt Q$ and squaring gives a valid bound. The following commands run from the project root.
+\begin{quote}\small\ttfamily
+python -B src/global\_query.py --p 1/12 --places 8\\
+python -B src/query\_landmarks.py\\
+python -B src/replay\_global.py --both\\
+python -B src/query\_series.py
+\end{quote}
+The first two commands need only the Python standard library. The third invokes a compiler with signed 128-bit integers. Adding \code{--p 1/12} to it checks a further point on the certified branch. The fourth uses SymPy. Fixed-precision point evaluation may decline a parameter extremely close to an endpoint or switch. The interval proof covers the whole range. The exact two-query theorem is an analytic and computer-assisted result. The Lean verification of the interpolation criterion in \cite{inter} does not cover the full oracle proof.

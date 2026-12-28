@@ -1,0 +1,71 @@
+\section{A closed test for two convex samples}\label{ip:pair}
+Let $\ell=0$. The following calculation solves the path problem with two affine supports. We use the convention $0/0=0$ in direction ratios.
+\begin{thm}\label{ip:closed}
+For each ordering $(i,j)$ of the two indices put $g=g_i$, $w=g_j$. First require
+\[
+ 0\le 2a E_i\le\norm g^2,\qquad b=\sqrt{2aE_i}.
+\]
+If $b=0$, require just $B_j(Y_i)\le0$ in addition. Otherwise set
+\begin{align*}
+ G&=\norm g,\quad W=\norm w,\quad H=\ip gw/G,\quad J=\sqrt{W^2-H^2},\\
+ d&=\min_{0\le k\le1}\norm{(1-k)w+kg},\quad
+ l=\min(b,d),\quad u=\max(l,\min(b,GH/W)),\\
+ A(z)&=\tfrac12\big(Hz^2+J(\arcsin z+z\sqrt{1-z^2})\big).
+\end{align*}
+The remaining test for this ordering is
+\begin{equation}\label{ip:pairtest}
+ \boxed{a B_j(Y_i)\le l^2/2+(u-l)W+G\{A(b/G)-A(u/G)\}.}
+\end{equation}
+The data are interpolable exactly when both orderings pass. At most four inverse sines are needed.
+\end{thm}
+The minimization for $d$ uses $k=\ip w{w-g}/\norm{w-g}^2$ clipped to $[0,1]$ when $w\ne g$.
+
+\begin{proof}
+Change time in Theorem~\ref{ip:walks} and use $D(t)=a(Y_i-X_i(t/a))$. Then $D$ is 1-Lipschitz on $[0,b]$, vanishes at $b$ and must satisfy
+\begin{equation}\label{ip:two}
+ \ip g{D(t)}\ge(b^2-t^2)/2,\qquad
+ \ip w{D(t)}\ge a B_j(Y_i)-t^2/2 .
+\end{equation}
+The first constraint forces $b\le G$ by taking $t\uparrow b$. The case $b=0$ is immediate.
+
+For $b>0$ put $e=g/G$ and $n=(w-He)/J$ if $J>0$, zero otherwise. Write
+\[
+ z(t)=\max(H/W,t/G),\qquad
+ U(t)=z(t)e+\sqrt{1-z(t)^2}\,n,\qquad
+ V(t)=\ip w{U(t)} .
+\]
+For the cap $\norm v\le1,\ \ip gv\ge t$, $U(t)$ is feasible and realizes the largest $\ip wv$. In fact for $t<b$ there is $\rho(t)\ge0$ with
+\[
+ \norm{w+\rho(t)g}=V(t)+\rho(t)t .
+\]
+Take zero on the flat part and $(Jz/\sqrt{1-z^2}-H)/G$ elsewhere. At a singular endpoint use continuity of $V$. The value $V$ is nonincreasing and the chosen multiplier is nondecreasing.
+
+We claim $D_*(t)=\int_t^b U(s)\,\dd s$ maximizes $\ip w{D(t)}$ at every time even among paths required only to satisfy the integrated first constraint in \eqref{ip:two}. For $t<b$ set
+\[
+ P(t)=\int_t^b V(s)\,\dd s-\ip w{D(t)}
+ -\rho(t)\left(\ip g{D(t)}-(b^2-t^2)/2\right),\qquad P(b)=0 .
+\]
+For $s<t$ replacing $\rho(t)$ by $\rho(s)$ can only increase $P(t)$, including when $t=b$. The cap equality and speed bound give
+\[
+ P(t)-P(s)\le(t-s)(V(s)-V(t))-\rho(s)(t-s)^2/2 .
+\]
+Subdivide $[s,b]$. The sum is at most the mesh times $V(s)-V(b)$, so $P(s)\ge0$. This avoids integrability issues at a diverging multiplier.
+
+It remains to minimize $t^2/2+\int_t^b V$ on $[0,b]$. Its derivative is $t-V(t)$. We have $V(t)\ge t$ exactly when a unit-ball vector has both inner products at least $t$, which is equivalent to $d\ge t$. For sufficiency take the direction of the point on the segment nearest zero. If $d=0$ use zero at $t=0$. Necessity follows by taking convex combinations. Thus the minimum occurs at $l$. On $[l,u]$ the integrand is $W$, and on $[u,b]$ it is $A'(t/G)$. This proves \eqref{ip:pairtest}.
+\end{proof}
+
+\head{A sharp threshold}
+Take $p=1/2$ and
+\begin{equation}\label{ip:pi}
+ ((1,0),1,(1,0)),\qquad ((-1/2,1-z),1/2,(0,1)).
+\end{equation}
+The second energy is zero and the reverse support is tight. In the other direction $a=b=G=W=J=1$, $H=0$, $l=u=1/\sqrt2$. Consequently the exact test is $z\le\pi/8$. Both $3/8$ and $2/5$ pass smooth convex interpolation and pointwise PL, but only the first is feasible. Even when the second center is explicitly included as a minimizer, the second choice passes the smooth convex and pointwise tests and lies within the initial radius bound.
+
+\begin{figure}[ht]
+\centering\twoIPfig
+\caption{Left, the area under the smaller of $t$ and $\sqrt{1-t^2}$ is the budget in \eqref{ip:pi}. Right, in the positive-curvature example of Section~\ref{ip:anchor} the transformed position traverses an arc on expanding circles. The dashed chord traversed in the same time at constant speed violates the intermediate bounds.}
+\label{ip:fig}
+\end{figure}
+
+\head{Exact comparison}
+For algebraic input the budget is algebraic unless $J>0$ and $u<b$. In the latter case the nonzero difference of the two angles has algebraic sine and cosine, hence is transcendental by Hermite--Lindemann. The coefficient multiplying it is algebraic and nonzero. Thus interval refinement terminates for strict comparisons, and only the algebraic cases need an equality test.

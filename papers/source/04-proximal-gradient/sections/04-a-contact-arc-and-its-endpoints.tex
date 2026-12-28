@@ -1,0 +1,58 @@
+\section{A contact arc and its endpoints}\label{sec:contact}
+
+Throughout the middle-range proof $\ell<p<1$. The data in Section~\ref{sec:scalar} supply the initial conditions for \eqref{eq:linear}
+\[
+ S_-=\alpha,\qquad V_-=zd/m,\qquad d=b-\ell m\alpha,\qquad a=\alpha+o d,\qquad o=q/m .
+\]
+Put $\rho=S_+$ and $v_+=mV_+/z$. On the radial branch,
+\begin{equation}\label{eq:radstop}
+ \rho=d(Ah_0+qG),\qquad
+ k_0=A+pB h_0=\frac{v_+}{d}=\frac1D,\qquad
+ 1-\rho=\alpha k_0 .
+\end{equation}
+On the straight branch,
+\begin{equation}\label{eq:ststop}
+ \rho=aG=\frac{1-o}{1-q},\qquad v_+=bA,\qquad
+ T_0=\frac{1-m\rho}{v_+},\qquad 1-\rho=o v_+ T_0 .
+\end{equation}
+These relations are the stopping equations in \eqref{eq:rad} and \eqref{eq:straight}. In particular $0<\rho\le1$. The equality $\rho=1$ holds only at the join, where both descriptions agree. Throughout $0<D<1$ since $A>1$.
+The variables $\sqrt{\omega_\theta}S,\sqrt{\nu_\theta}V$ are increasing, so
+$0<S\le\rho\sqrt{\omega/\omega_\theta}\le\rho$ away from the initial endpoint, and $V>0$.
+
+\subsection{Position, gradient and value}
+Write $\matM=\operatorname{diag}(1,\ell)$. With the step destination at the origin, take $x=(1,Y)$ and prescribe positions and total gradients
+\begin{equation}\label{eq:contact}
+ Z=(S,\theta S/k),\qquad
+ g=(\theta V,V/k),\qquad
+ Q=S-\theta V,\qquad P=V-\ell\theta S .
+\end{equation}
+The symbols $P,Q$ in this construction are scalars. Section~\ref{sec:action} returns to the smooth gradient splitting. We have
+\[
+ Q'=\frac{H\theta S}{\omega_\theta},\quad P'=\frac{J S}{\omega_\theta},
+ \qquad g-\matM Z=(-Q,P/k),\qquad
+ g_0=(-a,bY)=(-Q_-,P_-/k).
+\]
+The parameter $E$ specified by
+\begin{equation}\label{eq:Einv}
+ 2p E=\norm g^2-2p\ip g Z+p\ip{\matM Z}{Z}
+     = Q^2+P^2/k^2-H\nu_\theta S^2
+\end{equation}
+is constant. It is positive since at zero angle the last expression is $pS(0)^2+V(0)^2/k^2$. One way to verify the identity is to differentiate using
+\begin{equation}\label{eq:motion}
+ Z'=l g+u Z,\quad g'=pl g+u\matM Z,\quad
+ l=S/(V\omega_\theta),\qquad u=V/(S\nu_\theta).
+\end{equation}
+Indeed $\ip{g}{(pI-\matM)Z}=0$. Here and below $l$ denotes a path coefficient, distinct from the lower curvature $\ell$.
+
+On the straight branch append $Z_++t g_+$, $g=(1+pt)g_+$ for $0\le t\le T_0$. These data end at $x$ by \eqref{eq:ststop}. In the time variable $\log(1+pt)/p$ the equations in \eqref{eq:motion} hold with $l=1,u=0$. Along this extra segment use the value $\norm g^2/(2p)$, which differentiates to $\ip{g}{Z'}$ as on the arc. The formula containing $E$ in \eqref{eq:Einv} only concerns the arc.
+
+On the radial branch $Z_+=\rho x$. Continue to $x$ by the fixed affine support of the regularizer at $Z_+$, adding the smooth quadratic exactly. This part has gradient $g_++\matM(Z-Z_+)$ and need not be tight in \eqref{eq:pl}. Both branches yield
+\begin{equation}\label{eq:endscale}
+ g_x=D^{-1}(a,bY),\qquad F_x=D^{-2}E ,
+\end{equation}
+where $F_x$ denotes the prescribed value at $x$. Indeed the straight branch has $D^{-1}=(1+pT_0)A$ and the left endpoint is the origin with $\norm{g_0}^2=2pE$. On the radial branch $1-\rho=\alpha/D$, $v_+=d/D$. The gradient formula follows componentwise. Expanding along the last ray gives
+$\norm{g_x}^2-2pF_x=H\nu_z(1-\rho)^2$, while
+$\norm{g_0}^2-2pE=H\nu_z\alpha^2$.
+
+\head{Supporting planes}
+At a contact point the indicated value and gradient prescribe an affine support of the regularizer obtained by subtracting the smooth quadratic. At each point of the arc that affine function takes value $E$ at the origin, by \eqref{eq:Einv}. At the two ends the ratios of the amplitudes are exactly those needed to continue the contact curve after a horizontal reflection. We use this property to construct a single global example.

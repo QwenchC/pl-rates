@@ -1,0 +1,669 @@
+{
+  "PG.Transfer.Domain.sharp_all": {
+    "local_names_reached": 3845,
+    "statement": "∀ {ℓ p : ℝ},\n  PL01.Family.PG.Transfer.Domain p ℓ →\n    ∃ F z, F.Join z ∧ ∀ β > 0, ∀ (N : ℕ), IsGreatest (PL01.Family.PG.Outer.ratios p ℓ β N) (F.amp z β ^ (2 * N))",
+    "paths": {
+      "PG.Transfer.Seed.Bank.Cert.Calc.okSL": [
+        "PL01.Family.PG.Transfer.Domain.sharp_all",
+        "PL01.Family.PG.Transfer.Frame.Join.sharp_all",
+        "PL01.Family.PG.Transfer.Frame.Spot.high_signs",
+        "PL01.Family.PG.Transfer.Seed.Bank.line_budget",
+        "PL01.Family.PG.Transfer.Seed.Bank.Cert.chooseLine",
+        "PL01.Family.PG.Transfer.Seed.Bank.Cert.coverS",
+        "PL01.Family.PG.Transfer.Seed.Bank.Cert.testSL",
+        "PL01.Family.PG.Transfer.Seed.Bank.Cert.Calc.okSL"
+      ],
+      "PG.Transfer.Seed.Bank.Cert.Calc.okSH": [
+        "PL01.Family.PG.Transfer.Domain.sharp_all",
+        "PL01.Family.PG.Transfer.Frame.Join.sharp_all",
+        "PL01.Family.PG.Transfer.Frame.Spot.high_signs",
+        "PL01.Family.PG.Transfer.Seed.Bank.line_budget",
+        "PL01.Family.PG.Transfer.Seed.Bank.Cert.chooseLine",
+        "PL01.Family.PG.Transfer.Seed.Bank.Cert.coverS",
+        "PL01.Family.PG.Transfer.Seed.Bank.Cert.testSH",
+        "PL01.Family.PG.Transfer.Seed.Bank.Cert.Calc.okSH"
+      ],
+      "PG.Transfer.Seed.Bank.Cert.Calc.okAL": [
+        "PL01.Family.PG.Transfer.Domain.sharp_all",
+        "PL01.Family.PG.Transfer.Frame.Join.sharp_all",
+        "PL01.Family.PG.Transfer.Frame.Spot.high_signs",
+        "PL01.Family.PG.Transfer.Seed.Bank.round_budget",
+        "PL01.Family.PG.Transfer.Seed.Bank.Cert.chooseRound",
+        "PL01.Family.PG.Transfer.Seed.Bank.Cert.coverA",
+        "PL01.Family.PG.Transfer.Seed.Bank.Cert.testAL",
+        "PL01.Family.PG.Transfer.Seed.Bank.Cert.Calc.okAL"
+      ],
+      "PG.Transfer.Seed.Bank.Cert.Calc.okAH": [
+        "PL01.Family.PG.Transfer.Domain.sharp_all",
+        "PL01.Family.PG.Transfer.Frame.Join.sharp_all",
+        "PL01.Family.PG.Transfer.Frame.Spot.high_signs",
+        "PL01.Family.PG.Transfer.Seed.Bank.round_budget",
+        "PL01.Family.PG.Transfer.Seed.Bank.Cert.chooseRound",
+        "PL01.Family.PG.Transfer.Seed.Bank.Cert.coverA",
+        "PL01.Family.PG.Transfer.Seed.Bank.Cert.testAH",
+        "PL01.Family.PG.Transfer.Seed.Bank.Cert.Calc.okAH"
+      ],
+      "PG.Transfer.Seed.Bank.Cert.Calc.okBL": [
+        "PL01.Family.PG.Transfer.Domain.sharp_all",
+        "PL01.Family.PG.Transfer.Frame.Join.sharp_all",
+        "PL01.Family.PG.Transfer.Frame.Spot.high_signs",
+        "PL01.Family.PG.Transfer.Seed.Bank.round_budget",
+        "PL01.Family.PG.Transfer.Seed.Bank.Cert.chooseRound",
+        "PL01.Family.PG.Transfer.Seed.Bank.Cert.flex",
+        "PL01.Family.PG.Transfer.Seed.Bank.Cert.coverB",
+        "PL01.Family.PG.Transfer.Seed.Bank.Cert.testBL",
+        "PL01.Family.PG.Transfer.Seed.Bank.Cert.Calc.okBL"
+      ],
+      "PG.Transfer.Seed.Bank.Cert.Calc.okBH": [
+        "PL01.Family.PG.Transfer.Domain.sharp_all",
+        "PL01.Family.PG.Transfer.Frame.Join.sharp_all",
+        "PL01.Family.PG.Transfer.Frame.Spot.high_signs",
+        "PL01.Family.PG.Transfer.Seed.Bank.round_budget",
+        "PL01.Family.PG.Transfer.Seed.Bank.Cert.chooseRound",
+        "PL01.Family.PG.Transfer.Seed.Bank.Cert.flex",
+        "PL01.Family.PG.Transfer.Seed.Bank.Cert.coverB",
+        "PL01.Family.PG.Transfer.Seed.Bank.Cert.testBH",
+        "PL01.Family.PG.Transfer.Seed.Bank.Cert.Calc.okBH"
+      ],
+      "PG.Transfer.Seed.Bank.Cert.Calc.okCL": [
+        "PL01.Family.PG.Transfer.Domain.sharp_all",
+        "PL01.Family.PG.Transfer.Frame.Join.sharp_all",
+        "PL01.Family.PG.Transfer.Frame.Spot.high_signs",
+        "PL01.Family.PG.Transfer.Seed.Bank.round_budget",
+        "PL01.Family.PG.Transfer.Seed.Bank.Cert.chooseRound",
+        "PL01.Family.PG.Transfer.Seed.Bank.Cert.flat",
+        "PL01.Family.PG.Transfer.Seed.Bank.Cert.coverC",
+        "PL01.Family.PG.Transfer.Seed.Bank.Cert.testCL",
+        "PL01.Family.PG.Transfer.Seed.Bank.Cert.Calc.okCL"
+      ],
+      "PG.Transfer.Seed.Bank.Cert.Calc.okCH": [
+        "PL01.Family.PG.Transfer.Domain.sharp_all",
+        "PL01.Family.PG.Transfer.Frame.Join.sharp_all",
+        "PL01.Family.PG.Transfer.Frame.Spot.high_signs",
+        "PL01.Family.PG.Transfer.Seed.Bank.round_budget",
+        "PL01.Family.PG.Transfer.Seed.Bank.Cert.chooseRound",
+        "PL01.Family.PG.Transfer.Seed.Bank.Cert.flat",
+        "PL01.Family.PG.Transfer.Seed.Bank.Cert.coverC",
+        "PL01.Family.PG.Transfer.Seed.Bank.Cert.testCH",
+        "PL01.Family.PG.Transfer.Seed.Bank.Cert.Calc.okCH"
+      ],
+      "PG.Transfer.Seed.Bank.Cert.Calc.okDL": [
+        "PL01.Family.PG.Transfer.Domain.sharp_all",
+        "PL01.Family.PG.Transfer.Frame.Join.sharp_all",
+        "PL01.Family.PG.Transfer.Frame.Spot.high_signs",
+        "PL01.Family.PG.Transfer.Seed.Bank.line_budget",
+        "PL01.Family.PG.Transfer.Seed.Bank.Cert.chooseLine",
+        "PL01.Family.PG.Transfer.Seed.Bank.Cert.free",
+        "PL01.Family.PG.Transfer.Seed.Bank.Cert.coverD",
+        "PL01.Family.PG.Transfer.Seed.Bank.Cert.testDL",
+        "PL01.Family.PG.Transfer.Seed.Bank.Cert.Calc.okDL"
+      ],
+      "PG.Transfer.Seed.Bank.Cert.Calc.okDH": [
+        "PL01.Family.PG.Transfer.Domain.sharp_all",
+        "PL01.Family.PG.Transfer.Frame.Join.sharp_all",
+        "PL01.Family.PG.Transfer.Frame.Spot.high_signs",
+        "PL01.Family.PG.Transfer.Seed.Bank.line_budget",
+        "PL01.Family.PG.Transfer.Seed.Bank.Cert.chooseLine",
+        "PL01.Family.PG.Transfer.Seed.Bank.Cert.free",
+        "PL01.Family.PG.Transfer.Seed.Bank.Cert.coverD",
+        "PL01.Family.PG.Transfer.Seed.Bank.Cert.testDH",
+        "PL01.Family.PG.Transfer.Seed.Bank.Cert.Calc.okDH"
+      ],
+      "PG.Transfer.Seed.Bank.Cert.Calc.okGL": [
+        "PL01.Family.PG.Transfer.Domain.sharp_all",
+        "PL01.Family.PG.Transfer.Frame.Join.sharp_all",
+        "PL01.Family.PG.Transfer.Frame.Spot.high_signs",
+        "PL01.Family.PG.Transfer.Seed.Bank.line_budget",
+        "PL01.Family.PG.Transfer.Seed.Bank.Cert.chooseLine",
+        "PL01.Family.PG.Transfer.Seed.Bank.Cert.free",
+        "PL01.Family.PG.Transfer.Seed.Bank.Cert.coverG",
+        "PL01.Family.PG.Transfer.Seed.Bank.Cert.testGL",
+        "PL01.Family.PG.Transfer.Seed.Bank.Cert.Calc.okGL"
+      ],
+      "PG.Transfer.Seed.Bank.Cert.Calc.okGH": [
+        "PL01.Family.PG.Transfer.Domain.sharp_all",
+        "PL01.Family.PG.Transfer.Frame.Join.sharp_all",
+        "PL01.Family.PG.Transfer.Frame.Spot.high_signs",
+        "PL01.Family.PG.Transfer.Seed.Bank.line_budget",
+        "PL01.Family.PG.Transfer.Seed.Bank.Cert.chooseLine",
+        "PL01.Family.PG.Transfer.Seed.Bank.Cert.free",
+        "PL01.Family.PG.Transfer.Seed.Bank.Cert.coverG",
+        "PL01.Family.PG.Transfer.Seed.Bank.Cert.testGH",
+        "PL01.Family.PG.Transfer.Seed.Bank.Cert.Calc.okGH"
+      ],
+      "PG.Transfer.Seed.Bank.Cert.Calc.okHL": [
+        "PL01.Family.PG.Transfer.Domain.sharp_all",
+        "PL01.Family.PG.Transfer.Frame.Join.sharp_all",
+        "PL01.Family.PG.Transfer.Frame.Spot.high_signs",
+        "PL01.Family.PG.Transfer.Seed.Bank.round_budget",
+        "PL01.Family.PG.Transfer.Seed.Bank.Cert.chooseRound",
+        "PL01.Family.PG.Transfer.Seed.Bank.Cert.flat",
+        "PL01.Family.PG.Transfer.Seed.Bank.Cert.coverH",
+        "PL01.Family.PG.Transfer.Seed.Bank.Cert.testHL",
+        "PL01.Family.PG.Transfer.Seed.Bank.Cert.Calc.okHL"
+      ],
+      "PG.Transfer.Seed.Bank.Cert.Calc.okHH": [
+        "PL01.Family.PG.Transfer.Domain.sharp_all",
+        "PL01.Family.PG.Transfer.Frame.Join.sharp_all",
+        "PL01.Family.PG.Transfer.Frame.Spot.high_signs",
+        "PL01.Family.PG.Transfer.Seed.Bank.round_budget",
+        "PL01.Family.PG.Transfer.Seed.Bank.Cert.chooseRound",
+        "PL01.Family.PG.Transfer.Seed.Bank.Cert.flat",
+        "PL01.Family.PG.Transfer.Seed.Bank.Cert.coverH",
+        "PL01.Family.PG.Transfer.Seed.Bank.Cert.testHH",
+        "PL01.Family.PG.Transfer.Seed.Bank.Cert.Calc.okHH"
+      ],
+      "PG.Transfer.Seed.Bank.line_budget": [
+        "PL01.Family.PG.Transfer.Domain.sharp_all",
+        "PL01.Family.PG.Transfer.Frame.Join.sharp_all",
+        "PL01.Family.PG.Transfer.Frame.Spot.high_signs",
+        "PL01.Family.PG.Transfer.Seed.Bank.line_budget"
+      ],
+      "PG.Transfer.Seed.Bank.round_budget": [
+        "PL01.Family.PG.Transfer.Domain.sharp_all",
+        "PL01.Family.PG.Transfer.Frame.Join.sharp_all",
+        "PL01.Family.PG.Transfer.Frame.Spot.high_signs",
+        "PL01.Family.PG.Transfer.Seed.Bank.round_budget"
+      ],
+      "PG.Transfer.Seed.Bank.integrate": [
+        "PL01.Family.PG.Transfer.Domain.sharp_all",
+        "PL01.Family.PG.Transfer.Frame.Join.sharp_all",
+        "PL01.Family.PG.Transfer.Frame.Spot.high_signs",
+        "PL01.Family.PG.Transfer.Seed.Bank.line_budget",
+        "PL01.Family.PG.Transfer.Seed.Bank.integrate"
+      ],
+      "PG.Transfer.Seed.Mirror.Weave.radial_weight": [
+        "PL01.Family.PG.Transfer.Domain.sharp_all",
+        "PL01.Family.PG.Transfer.Frame.Join.sharp_all",
+        "PL01.Family.PG.Transfer.Frame.Join.sharp_except_high",
+        "PL01.Family.PG.Transfer.Frame.Join.sharp_low",
+        "PL01.Family.PG.Transfer.Frame.Join.upper_low",
+        "PL01.Family.PG.Transfer.Frame.Join.radial_low",
+        "PL01.Family.PG.Transfer.Seed.Mirror.Weave.radial_weight"
+      ],
+      "PG.Transfer.Seed.Mirror.Weave.straight_weight": [
+        "PL01.Family.PG.Transfer.Domain.sharp_all",
+        "PL01.Family.PG.Transfer.Frame.Join.sharp_all",
+        "PL01.Family.PG.Transfer.Frame.Join.sharp_except_high",
+        "PL01.Family.PG.Transfer.Frame.Join.sharp_low",
+        "PL01.Family.PG.Transfer.Frame.Join.upper_low",
+        "PL01.Family.PG.Transfer.Frame.Join.line_low",
+        "PL01.Family.PG.Transfer.Seed.Mirror.Weave.straight_weight"
+      ],
+      "PG.Transfer.Frame.Join.sharp_except_high": [
+        "PL01.Family.PG.Transfer.Domain.sharp_all",
+        "PL01.Family.PG.Transfer.Frame.Join.sharp_all",
+        "PL01.Family.PG.Transfer.Frame.Join.sharp_except_high"
+      ]
+    },
+    "excluded": []
+  },
+  "RealSigns.Rates.flat_only": {
+    "local_names_reached": 353,
+    "statement": "∀ {p : ℝ} (H : PL01.Family.Interior p 0),\n  IsAlgebraic ℚ p → PL01.Family.RealSigns.Rates.HermiteLindemann → PL01.Family.RealSigns.Rates.Claim H",
+    "paths": {
+      "RealSigns.Rates.angle_obstruction": [
+        "PL01.Family.RealSigns.Rates.flat_only",
+        "PL01.Family.RealSigns.Rates.angle_obstruction"
+      ],
+      "RealSigns.Rates.HermiteLindemann": [
+        "PL01.Family.RealSigns.Rates.flat_only",
+        "PL01.Family.RealSigns.Rates.HermiteLindemann"
+      ]
+    },
+    "excluded": [
+      "RealSigns.Rates.GelfondSchneider"
+    ]
+  },
+  "RealSigns.Rates.mixed_only": {
+    "local_names_reached": 354,
+    "statement": "∀ {p l : ℝ} (H : PL01.Family.Interior p l),\n  IsAlgebraic ℚ p →\n    IsAlgebraic ℚ l →\n      ¬PL01.Family.RealSigns.Rates.Accept (PL01.Family.param H).K →\n        l ≠ 0 → PL01.Family.RealSigns.Rates.GelfondSchneider → PL01.Family.RealSigns.Rates.Claim H",
+    "paths": {
+      "RealSigns.Rates.angle_obstruction": [
+        "PL01.Family.RealSigns.Rates.mixed_only",
+        "PL01.Family.RealSigns.Rates.angle_obstruction"
+      ],
+      "RealSigns.Rates.GelfondSchneider": [
+        "PL01.Family.RealSigns.Rates.mixed_only",
+        "PL01.Family.RealSigns.Rates.GelfondSchneider"
+      ]
+    },
+    "excluded": [
+      "RealSigns.Rates.HermiteLindemann"
+    ]
+  },
+  "RealSigns.Rates.angle_obstruction": {
+    "local_names_reached": 348,
+    "statement": "∀ {p l : ℝ} (H : PL01.Family.Interior p l),\n  IsAlgebraic ℚ p →\n    IsAlgebraic ℚ l →\n      ¬PL01.Family.RealSigns.Rates.Accept (PL01.Family.param H).K →\n        ¬PL01.Family.RealSigns.Rates.Claim H →\n          ∃ t ∈ Set.Ioo 0 (Real.pi / 2),\n            PL01.Family.RealSigns.Rates.AngleNumber t ∧\n              (l = 0 ∧ IsAlgebraic ℚ t ∨\n                l ≠ 0 ∧\n                  Irrational (PL01.Family.param H).K ∧\n                    PL01.Family.RealSigns.Rates.AngleNumber ((PL01.Family.param H).K * t))",
+    "paths": {
+      "RealSigns.Rates.angular_reduction": [
+        "PL01.Family.RealSigns.Rates.angle_obstruction",
+        "PL01.Family.RealSigns.Rates.angular_reduction"
+      ]
+    },
+    "excluded": [
+      "RealSigns.Rates.GelfondSchneider",
+      "RealSigns.Rates.HermiteLindemann"
+    ]
+  },
+  "TwoQuery.Dual.Coin.from_geometry": {
+    "local_names_reached": 651,
+    "statement": "∀ {b Q d β δ V x B c r s w z p : ℝ} {P T : PL01.Family.TwoQuery.Dual.Law (p / (1 - p))},\n  PL01.Family.TwoQuery.Dual.Certificate P T Q d β δ →\n    0 < p →\n      p < 1 →\n        0 < d →\n          0 ≤ x / B →\n            V ∈ Set.Ico 0 1 →\n              0 < b →\n                (∀ t ∈ Set.Ioc V 1, b ≤ T.ω t) →\n                  (∀ᵐ (t : ℝ) ∂(T.law 1).μ, t ∈ Set.Icc V 1) →\n                    0 < PL01.Family.TwoQuery.Dual.Coin.atom T 0 V →\n                      0 < PL01.Family.TwoQuery.Dual.Gauge.ψ T V 2 →\n                        r * z ≠ s * w →\n                          PL01.Family.TwoQuery.Dual.Coin.trace T V\n                              (r • PL01.Family.TwoQuery.Dual.Coin.direct B c +\n                                s •\n                                  (PL01.Family.TwoQuery.Dual.Coin.unit0 -\n                                    (x / B) • PL01.Family.TwoQuery.Dual.Coin.unit1)) →\n                            PL01.Family.TwoQuery.Dual.Coin.trace T V\n                                (w • PL01.Family.TwoQuery.Dual.Coin.direct B c +\n                                  z •\n                                    (PL01.Family.TwoQuery.Dual.Coin.unit0 -\n                                      (x / B) • PL01.Family.TwoQuery.Dual.Coin.unit1)) →\n                              (∃ k,\n                                    k ≠ 0 ∧\n                                      PL01.Family.TwoQuery.Dual.Coin.trace T V\n                                        (k • PL01.Family.TwoQuery.Dual.Coin.unit1)) ∨\n                                  0 < PL01.Family.TwoQuery.Dual.Coin.atom P 1 1 →\n                                ∃ d₁ δ₁ d₂ δ₂ ε,\n                                  0 < ε ∧\n                                    ∀ (V : Type u) [inst : NormedAddCommGroup V] [inst_1 : InnerProductSpace ℝ V]\n                                      [inst_2 : CompleteSpace V] (F : PL01.Smooth V),\n                                      PL01.Family.Lift.convexPL p F →\n                                        0 < F.f 0 →\n                                          (F.f\n                                                  (PL01.Family.Oracle.query F\n                                                    (PL01.Family.TwoQuery.Dual.policy d₁ β δ₁) 2) +\n                                                F.f\n                                                  (PL01.Family.Oracle.query F\n                                                    (PL01.Family.TwoQuery.Dual.policy d₂ β δ₂) 2)) /\n                                              2 ≤\n                                            (Q - ε) * F.f 0",
+    "paths": {
+      "TwoQuery.Dual.Coin.probe": [
+        "PL01.Family.TwoQuery.Dual.Coin.from_geometry",
+        "PL01.Family.TwoQuery.Dual.Coin.improvement",
+        "PL01.Family.TwoQuery.Dual.Coin.ratio",
+        "PL01.Family.TwoQuery.Dual.Coin.normalized",
+        "PL01.Family.TwoQuery.Dual.Coin.probe"
+      ],
+      "TwoQuery.Dual.Certificate.master": [
+        "PL01.Family.TwoQuery.Dual.Coin.from_geometry",
+        "PL01.Family.TwoQuery.Dual.Coin.improvement",
+        "PL01.Family.TwoQuery.Dual.Coin.ratio",
+        "PL01.Family.TwoQuery.Dual.Coin.normalized",
+        "PL01.Family.TwoQuery.Dual.Coin.score",
+        "PL01.Family.TwoQuery.Dual.Certificate.master"
+      ],
+      "TwoQuery.Dual.Certificate.corrected": [
+        "PL01.Family.TwoQuery.Dual.Coin.from_geometry",
+        "PL01.Family.TwoQuery.Dual.Coin.improvement",
+        "PL01.Family.TwoQuery.Dual.Coin.ratio",
+        "PL01.Family.TwoQuery.Dual.Coin.normalized",
+        "PL01.Family.TwoQuery.Dual.Coin.score",
+        "PL01.Family.TwoQuery.Dual.Certificate.master",
+        "PL01.Family.TwoQuery.Dual.Certificate.corrected"
+      ]
+    },
+    "excluded": []
+  },
+  "TwoQuery.Dual.Certificate.unique_repair": {
+    "local_names_reached": 125,
+    "statement": "∀ {a : ℝ} {P T : PL01.Family.TwoQuery.Dual.Law a} {Q d β δ ζ : ℝ},\n  PL01.Family.TwoQuery.Dual.Certificate P T Q d β δ →\n    0 < ζ →\n      ∀ (w c : ℝ),\n        (∀ (Δ : ℝ),\n            Δ = ζ ∨ Δ = -ζ →\n              ∀ (g : PL01.Family.TwoQuery.Dual.Data ℝ) (X Y : ℝ → ℝ),\n                PL01.Family.TwoQuery.Dual.Probes g d β δ Δ (Δ * w + Δ * c) →\n                  PL01.Family.TwoQuery.Dual.Travel a (g 0) X →\n                    PL01.Family.TwoQuery.Dual.Travel a (g 1) Y →\n                      (g 2).val - Q * (g 0).val + PL01.Family.TwoQuery.Dual.changeTerm P T g Δ (Δ * w) ≤\n                        -PL01.Family.TwoQuery.Dual.charge P g 0 X - PL01.Family.TwoQuery.Dual.charge T g 1 Y) ↔\n          c = PL01.Family.TwoQuery.Dual.Gauge.U P 2",
+    "paths": {
+      "TwoQuery.Dual.flat_travel": [
+        "PL01.Family.TwoQuery.Dual.Certificate.unique_repair",
+        "PL01.Family.TwoQuery.Dual.flat_travel"
+      ],
+      "TwoQuery.Dual.Certificate.signed_iff": [
+        "PL01.Family.TwoQuery.Dual.Certificate.unique_repair",
+        "PL01.Family.TwoQuery.Dual.Certificate.signed_iff"
+      ],
+      "TwoQuery.Dual.Certificate.master": [
+        "PL01.Family.TwoQuery.Dual.Certificate.unique_repair",
+        "PL01.Family.TwoQuery.Dual.Certificate.master"
+      ]
+    },
+    "excluded": []
+  },
+  "TwoQuery.Profile.leading_gain": {
+    "local_names_reached": 153,
+    "statement": "∀ {Q : ℝ → ℝ},\n  PL01.Family.TwoQuery.Profile.EndSeries Q →\n    (fun t =>\n        PL01.Family.TwoQuery.Profile.gain Q (1 - t) -\n          Real.pi ^ 2 / 64 * t ^ 4) =O[PL01.Family.TwoQuery.Profile.right]\n      fun t => t ^ 6",
+    "paths": {
+      "TwoQuery.Profile.EndSeries": [
+        "PL01.Family.TwoQuery.Profile.leading_gain",
+        "PL01.Family.TwoQuery.Profile.EndSeries"
+      ],
+      "TwoQuery.Profile.power_series": [
+        "PL01.Family.TwoQuery.Profile.leading_gain",
+        "PL01.Family.TwoQuery.Profile.gain_series",
+        "PL01.Family.TwoQuery.Profile.power_series"
+      ]
+    },
+    "excluded": []
+  },
+  "TwoQuery.Profile.gain_limit": {
+    "local_names_reached": 1369,
+    "statement": "Filter.Tendsto (fun p => PL01.Family.TwoQuery.Profile.gain PL01.Family.TwoQuery.Profile.det p / p)\n  (nhdsWithin 0 (Set.Ioi 0)) (nhds (PL01.Family.Coin.Noise.K - 8))",
+    "paths": {
+      "Coin.Fixed.Core.Steps.deterministic": [
+        "PL01.Family.TwoQuery.Profile.gain_limit",
+        "PL01.Family.TwoQuery.Profile.first_order",
+        "PL01.Family.Coin.Noise.deterministic_limit",
+        "PL01.Family.Coin.Fixed.Core.Steps.deterministic"
+      ]
+    },
+    "excluded": [
+      "TwoQuery.Profile.EndSeries"
+    ]
+  },
+  "Coin.Noise.threshold_improved": {
+    "local_names_reached": 869,
+    "statement": "164276 / 10000 ≤ PL01.Family.Coin.Noise.threshold ∧ PL01.Family.Coin.Noise.threshold < 1643057 / 100000",
+    "paths": {
+      "Coin.Noise.Curve.StageObsI.clear0": [
+        "PL01.Family.Coin.Noise.threshold_improved",
+        "PL01.Family.Coin.Noise.Curve.StageObsI.result",
+        "PL01.Family.Coin.Noise.Curve.StageObsI.step0",
+        "PL01.Family.Coin.Noise.Curve.StageObsI.clear0"
+      ],
+      "Coin.Noise.Curve.StageObsI.clear1": [
+        "PL01.Family.Coin.Noise.threshold_improved",
+        "PL01.Family.Coin.Noise.Curve.StageObsI.result",
+        "PL01.Family.Coin.Noise.Curve.StageObsI.step1",
+        "PL01.Family.Coin.Noise.Curve.StageObsI.clear1"
+      ],
+      "Coin.Noise.Curve.StageObsI.clear2": [
+        "PL01.Family.Coin.Noise.threshold_improved",
+        "PL01.Family.Coin.Noise.Curve.StageObsI.result",
+        "PL01.Family.Coin.Noise.Curve.StageObsI.step2",
+        "PL01.Family.Coin.Noise.Curve.StageObsI.clear2"
+      ],
+      "Coin.Noise.Curve.StageObsI.clear3": [
+        "PL01.Family.Coin.Noise.threshold_improved",
+        "PL01.Family.Coin.Noise.Curve.StageObsI.result",
+        "PL01.Family.Coin.Noise.Curve.StageObsI.step3",
+        "PL01.Family.Coin.Noise.Curve.StageObsI.clear3"
+      ],
+      "Coin.Noise.Curve.StageObsI.clear4": [
+        "PL01.Family.Coin.Noise.threshold_improved",
+        "PL01.Family.Coin.Noise.Curve.StageObsI.result",
+        "PL01.Family.Coin.Noise.Curve.StageObsI.step4",
+        "PL01.Family.Coin.Noise.Curve.StageObsI.clear4"
+      ],
+      "Coin.Noise.Curve.StageObsI.clear5": [
+        "PL01.Family.Coin.Noise.threshold_improved",
+        "PL01.Family.Coin.Noise.Curve.StageObsI.result",
+        "PL01.Family.Coin.Noise.Curve.StageObsI.step5",
+        "PL01.Family.Coin.Noise.Curve.StageObsI.clear5"
+      ],
+      "Coin.Noise.Curve.StageObsI.clear6": [
+        "PL01.Family.Coin.Noise.threshold_improved",
+        "PL01.Family.Coin.Noise.Curve.StageObsI.result",
+        "PL01.Family.Coin.Noise.Curve.StageObsI.step6",
+        "PL01.Family.Coin.Noise.Curve.StageObsI.clear6"
+      ],
+      "Coin.Noise.Curve.StageWallI.clear0": [
+        "PL01.Family.Coin.Noise.threshold_improved",
+        "PL01.Family.Coin.Noise.Curve.StageWallI.result",
+        "PL01.Family.Coin.Noise.Curve.StageWallI.step0",
+        "PL01.Family.Coin.Noise.Curve.StageWallI.clear0"
+      ],
+      "Coin.Noise.Curve.StageWallI.clear1": [
+        "PL01.Family.Coin.Noise.threshold_improved",
+        "PL01.Family.Coin.Noise.Curve.StageWallI.result",
+        "PL01.Family.Coin.Noise.Curve.StageWallI.step1",
+        "PL01.Family.Coin.Noise.Curve.StageWallI.clear1"
+      ],
+      "Coin.Noise.Curve.StageWallI.clear2": [
+        "PL01.Family.Coin.Noise.threshold_improved",
+        "PL01.Family.Coin.Noise.Curve.StageWallI.result",
+        "PL01.Family.Coin.Noise.Curve.StageWallI.step2",
+        "PL01.Family.Coin.Noise.Curve.StageWallI.clear2"
+      ],
+      "Coin.Noise.Curve.StageWallI.clear3": [
+        "PL01.Family.Coin.Noise.threshold_improved",
+        "PL01.Family.Coin.Noise.Curve.StageWallI.result",
+        "PL01.Family.Coin.Noise.Curve.StageWallI.step3",
+        "PL01.Family.Coin.Noise.Curve.StageWallI.clear3"
+      ],
+      "Coin.Noise.Curve.StageWallI.clear4": [
+        "PL01.Family.Coin.Noise.threshold_improved",
+        "PL01.Family.Coin.Noise.Curve.StageWallI.result",
+        "PL01.Family.Coin.Noise.Curve.StageWallI.step4",
+        "PL01.Family.Coin.Noise.Curve.StageWallI.clear4"
+      ],
+      "Coin.Noise.Curve.StageWallI.clear5": [
+        "PL01.Family.Coin.Noise.threshold_improved",
+        "PL01.Family.Coin.Noise.Curve.StageWallI.result",
+        "PL01.Family.Coin.Noise.Curve.StageWallI.step5",
+        "PL01.Family.Coin.Noise.Curve.StageWallI.clear5"
+      ],
+      "Coin.Noise.Curve.StageWallI.clear6": [
+        "PL01.Family.Coin.Noise.threshold_improved",
+        "PL01.Family.Coin.Noise.Curve.StageWallI.result",
+        "PL01.Family.Coin.Noise.Curve.StageWallI.step6",
+        "PL01.Family.Coin.Noise.Curve.StageWallI.clear6"
+      ],
+      "Coin.Noise.Curve.StagePreI.clear0": [
+        "PL01.Family.Coin.Noise.threshold_improved",
+        "PL01.Family.Coin.Noise.Curve.StagePreI.result",
+        "PL01.Family.Coin.Noise.Curve.StagePreI.step0",
+        "PL01.Family.Coin.Noise.Curve.StagePreI.clear0"
+      ],
+      "Coin.Noise.Curve.StagePostI.clear0": [
+        "PL01.Family.Coin.Noise.threshold_improved",
+        "PL01.Family.Coin.Noise.Curve.StagePostI.result",
+        "PL01.Family.Coin.Noise.Curve.StagePostI.step0",
+        "PL01.Family.Coin.Noise.Curve.StagePostI.clear0"
+      ],
+      "Coin.Noise.Curve.StagePostI.clear1": [
+        "PL01.Family.Coin.Noise.threshold_improved",
+        "PL01.Family.Coin.Noise.Curve.StagePostI.result",
+        "PL01.Family.Coin.Noise.Curve.StagePostI.step1",
+        "PL01.Family.Coin.Noise.Curve.StagePostI.clear1"
+      ],
+      "Coin.Noise.Curve.StagePostI.clear2": [
+        "PL01.Family.Coin.Noise.threshold_improved",
+        "PL01.Family.Coin.Noise.Curve.StagePostI.result",
+        "PL01.Family.Coin.Noise.Curve.StagePostI.step2",
+        "PL01.Family.Coin.Noise.Curve.StagePostI.clear2"
+      ],
+      "Coin.Noise.Curve.StagePostI.clear3": [
+        "PL01.Family.Coin.Noise.threshold_improved",
+        "PL01.Family.Coin.Noise.Curve.StagePostI.result",
+        "PL01.Family.Coin.Noise.Curve.StagePostI.step3",
+        "PL01.Family.Coin.Noise.Curve.StagePostI.clear3"
+      ],
+      "Coin.Noise.Curve.StagePostI.clear4": [
+        "PL01.Family.Coin.Noise.threshold_improved",
+        "PL01.Family.Coin.Noise.Curve.StagePostI.result",
+        "PL01.Family.Coin.Noise.Curve.StagePostI.step4",
+        "PL01.Family.Coin.Noise.Curve.StagePostI.clear4"
+      ],
+      "Coin.Noise.Curve.StagePostI.clear5": [
+        "PL01.Family.Coin.Noise.threshold_improved",
+        "PL01.Family.Coin.Noise.Curve.StagePostI.result",
+        "PL01.Family.Coin.Noise.Curve.StagePostI.step5",
+        "PL01.Family.Coin.Noise.Curve.StagePostI.clear5"
+      ],
+      "Coin.Noise.Curve.StagePostI.clear6": [
+        "PL01.Family.Coin.Noise.threshold_improved",
+        "PL01.Family.Coin.Noise.Curve.StagePostI.result",
+        "PL01.Family.Coin.Noise.Curve.StagePostI.step6",
+        "PL01.Family.Coin.Noise.Curve.StagePostI.clear6"
+      ],
+      "Coin.Noise.Best.forced_radius": [
+        "PL01.Family.Coin.Noise.threshold_improved",
+        "PL01.Family.Coin.Noise.narrow",
+        "PL01.Family.Coin.Noise.Best.one_price",
+        "PL01.Family.Coin.Noise.Best.forced_radius"
+      ],
+      "Coin.Noise.Best.one_price": [
+        "PL01.Family.Coin.Noise.threshold_improved",
+        "PL01.Family.Coin.Noise.narrow",
+        "PL01.Family.Coin.Noise.Best.one_price"
+      ],
+      "Coin.Noise.attained": [
+        "PL01.Family.Coin.Noise.threshold_improved",
+        "PL01.Family.Coin.Noise.narrow",
+        "PL01.Family.Coin.Noise.optimal_plan",
+        "PL01.Family.Coin.Noise.attained"
+      ],
+      "Coin.Noise.Curve.initial_of_curve": [
+        "PL01.Family.Coin.Noise.threshold_improved",
+        "PL01.Family.Coin.Noise.Curve.initial_of_curve"
+      ]
+    },
+    "excluded": [
+      "Coin.Noise.JointAlong"
+    ]
+  },
+  "Coin.Noise.slope_improved": {
+    "local_names_reached": 534,
+    "statement": "290253 / 10000 < PL01.Family.Coin.Noise.slope ∧ PL01.Family.Coin.Noise.slope ≤ 2906 / 100",
+    "paths": {
+      "Coin.Noise.Curve.StageObsR.clear0": [
+        "PL01.Family.Coin.Noise.slope_improved",
+        "PL01.Family.Coin.Noise.Curve.StageObsR.result",
+        "PL01.Family.Coin.Noise.Curve.StageObsR.step0",
+        "PL01.Family.Coin.Noise.Curve.StageObsR.clear0"
+      ],
+      "Coin.Noise.Curve.StageObsR.clear1": [
+        "PL01.Family.Coin.Noise.slope_improved",
+        "PL01.Family.Coin.Noise.Curve.StageObsR.result",
+        "PL01.Family.Coin.Noise.Curve.StageObsR.step1",
+        "PL01.Family.Coin.Noise.Curve.StageObsR.clear1"
+      ],
+      "Coin.Noise.Curve.StageObsR.clear2": [
+        "PL01.Family.Coin.Noise.slope_improved",
+        "PL01.Family.Coin.Noise.Curve.StageObsR.result",
+        "PL01.Family.Coin.Noise.Curve.StageObsR.step2",
+        "PL01.Family.Coin.Noise.Curve.StageObsR.clear2"
+      ],
+      "Coin.Noise.Curve.StageObsR.clear3": [
+        "PL01.Family.Coin.Noise.slope_improved",
+        "PL01.Family.Coin.Noise.Curve.StageObsR.result",
+        "PL01.Family.Coin.Noise.Curve.StageObsR.step3",
+        "PL01.Family.Coin.Noise.Curve.StageObsR.clear3"
+      ],
+      "Coin.Noise.Curve.StageObsR.clear4": [
+        "PL01.Family.Coin.Noise.slope_improved",
+        "PL01.Family.Coin.Noise.Curve.StageObsR.result",
+        "PL01.Family.Coin.Noise.Curve.StageObsR.step4",
+        "PL01.Family.Coin.Noise.Curve.StageObsR.clear4"
+      ],
+      "Coin.Noise.Curve.StageObsR.clear5": [
+        "PL01.Family.Coin.Noise.slope_improved",
+        "PL01.Family.Coin.Noise.Curve.StageObsR.result",
+        "PL01.Family.Coin.Noise.Curve.StageObsR.step5",
+        "PL01.Family.Coin.Noise.Curve.StageObsR.clear5"
+      ],
+      "Coin.Noise.Curve.StageObsR.clear6": [
+        "PL01.Family.Coin.Noise.slope_improved",
+        "PL01.Family.Coin.Noise.Curve.StageObsR.result",
+        "PL01.Family.Coin.Noise.Curve.StageObsR.step6",
+        "PL01.Family.Coin.Noise.Curve.StageObsR.clear6"
+      ],
+      "Coin.Noise.Curve.StageObsR.clear7": [
+        "PL01.Family.Coin.Noise.slope_improved",
+        "PL01.Family.Coin.Noise.Curve.StageObsR.result",
+        "PL01.Family.Coin.Noise.Curve.StageObsR.step7",
+        "PL01.Family.Coin.Noise.Curve.StageObsR.clear7"
+      ],
+      "Coin.Noise.Curve.StageWallR.clear0": [
+        "PL01.Family.Coin.Noise.slope_improved",
+        "PL01.Family.Coin.Noise.Curve.StageWallR.result",
+        "PL01.Family.Coin.Noise.Curve.StageWallR.step0",
+        "PL01.Family.Coin.Noise.Curve.StageWallR.clear0"
+      ],
+      "Coin.Noise.Curve.StageWallR.clear1": [
+        "PL01.Family.Coin.Noise.slope_improved",
+        "PL01.Family.Coin.Noise.Curve.StageWallR.result",
+        "PL01.Family.Coin.Noise.Curve.StageWallR.step1",
+        "PL01.Family.Coin.Noise.Curve.StageWallR.clear1"
+      ],
+      "Coin.Noise.Curve.StageWallR.clear2": [
+        "PL01.Family.Coin.Noise.slope_improved",
+        "PL01.Family.Coin.Noise.Curve.StageWallR.result",
+        "PL01.Family.Coin.Noise.Curve.StageWallR.step2",
+        "PL01.Family.Coin.Noise.Curve.StageWallR.clear2"
+      ],
+      "Coin.Noise.Curve.StageWallR.clear3": [
+        "PL01.Family.Coin.Noise.slope_improved",
+        "PL01.Family.Coin.Noise.Curve.StageWallR.result",
+        "PL01.Family.Coin.Noise.Curve.StageWallR.step3",
+        "PL01.Family.Coin.Noise.Curve.StageWallR.clear3"
+      ],
+      "Coin.Noise.Curve.StageWallR.clear4": [
+        "PL01.Family.Coin.Noise.slope_improved",
+        "PL01.Family.Coin.Noise.Curve.StageWallR.result",
+        "PL01.Family.Coin.Noise.Curve.StageWallR.step4",
+        "PL01.Family.Coin.Noise.Curve.StageWallR.clear4"
+      ],
+      "Coin.Noise.Curve.StageWallR.clear5": [
+        "PL01.Family.Coin.Noise.slope_improved",
+        "PL01.Family.Coin.Noise.Curve.StageWallR.result",
+        "PL01.Family.Coin.Noise.Curve.StageWallR.step5",
+        "PL01.Family.Coin.Noise.Curve.StageWallR.clear5"
+      ],
+      "Coin.Noise.Curve.StageWallR.clear6": [
+        "PL01.Family.Coin.Noise.slope_improved",
+        "PL01.Family.Coin.Noise.Curve.StageWallR.result",
+        "PL01.Family.Coin.Noise.Curve.StageWallR.step6",
+        "PL01.Family.Coin.Noise.Curve.StageWallR.clear6"
+      ]
+    },
+    "excluded": [
+      "Coin.Noise.JointAlong"
+    ]
+  },
+  "Coin.Noise.compare": {
+    "local_names_reached": 1502,
+    "statement": "∀ {b : ℝ} {ε V : ℝ → ℝ},\n  (∀ᶠ (p : ℝ) in nhdsWithin 0 (Set.Ioi 0), 0 ≤ ε p) →\n    Filter.Tendsto (fun p => ε p / √p) (nhdsWithin 0 (Set.Ioi 0)) (nhds b) →\n      PL01.Family.Coin.Noise.JointAlong V ε →\n        Filter.Tendsto (fun p => (PL01.Family.Coin.Fixed.Core.Steps.detValue p 2 - V p) / p ^ (3 / 2))\n          (nhdsWithin 0 (Set.Ioi 0)) (nhds (2 * PL01.Family.Coin.Noise.m - b * PL01.Family.Coin.Noise.slope))",
+    "paths": {
+      "Coin.Noise.JointAlong": [
+        "PL01.Family.Coin.Noise.compare",
+        "PL01.Family.Coin.Noise.JointAlong"
+      ],
+      "Coin.Noise.asymptotic_slope": [
+        "PL01.Family.Coin.Noise.compare",
+        "PL01.Family.Coin.Noise.noisy_limit",
+        "PL01.Family.Coin.Noise.model_limit",
+        "PL01.Family.Coin.Noise.scale_limit",
+        "PL01.Family.Coin.Noise.asymptotic_slope"
+      ],
+      "Coin.Fixed.Core.Steps.deterministic": [
+        "PL01.Family.Coin.Noise.compare",
+        "PL01.Family.Coin.Noise.deterministic_limit",
+        "PL01.Family.Coin.Fixed.Core.Steps.deterministic"
+      ]
+    },
+    "excluded": []
+  },
+  "Coin.Noise.model": {
+    "local_names_reached": 306,
+    "statement": "StrictMonoOn PL01.Family.Coin.Noise.H (Set.Ici 0) ∧\n  ConcaveOn ℝ (Set.Ici 0) PL01.Family.Coin.Noise.H ∧\n    ContinuousOn PL01.Family.Coin.Noise.H (Set.Ici 0) ∧\n      (∀ c ≥ 0,\n          PL01.Family.Coin.Noise.C + c * PL01.Family.Coin.Noise.slope ≤ PL01.Family.Coin.Noise.H c ∧\n            PL01.Family.Coin.Noise.H c ≤ PL01.Family.Coin.Noise.C + c * PL01.Family.Coin.Noise.B ∧\n              (PL01.Family.Coin.Noise.H c = PL01.Family.Coin.Noise.C + c * PL01.Family.Coin.Noise.B ↔\n                c ≤ PL01.Family.Coin.Noise.threshold)) ∧\n        Filter.Tendsto (fun c => PL01.Family.Coin.Noise.H c / c) Filter.atTop (nhds PL01.Family.Coin.Noise.slope)",
+    "paths": {
+      "Coin.Noise.conic": [
+        "PL01.Family.Coin.Noise.model",
+        "PL01.Family.Coin.Noise.concave",
+        "PL01.Family.Coin.Noise.conic"
+      ],
+      "Coin.Noise.extend_long": [
+        "PL01.Family.Coin.Noise.model",
+        "PL01.Family.Coin.Noise.lower",
+        "PL01.Family.Coin.Noise.extend_value",
+        "PL01.Family.Coin.Noise.extend_long"
+      ],
+      "Coin.Noise.asymptotic_slope": [
+        "PL01.Family.Coin.Noise.model",
+        "PL01.Family.Coin.Noise.asymptotic_slope"
+      ]
+    },
+    "excluded": [
+      "Coin.Noise.JointAlong"
+    ]
+  },
+  "Coin.Noise.finite_limit": {
+    "local_names_reached": 230,
+    "statement": "∀ {c : ℝ},\n  0 ≤ c → Filter.Tendsto (PL01.Family.Coin.Noise.upperValue c) Filter.atTop (nhds (PL01.Family.Coin.Noise.H c))",
+    "paths": {
+      "Coin.Noise.simultaneous": [
+        "PL01.Family.Coin.Noise.finite_limit",
+        "PL01.Family.Coin.Noise.simultaneous"
+      ],
+      "Coin.Noise.extract": [
+        "PL01.Family.Coin.Noise.finite_limit",
+        "PL01.Family.Coin.Noise.simultaneous",
+        "PL01.Family.Coin.Noise.extract"
+      ]
+    },
+    "excluded": []
+  },
+  "Coin.Noise.original_max": {
+    "local_names_reached": 262,
+    "statement": "∀ {c : ℝ}, 0 ≤ c → IsGreatest (PL01.Family.Coin.Noise.rawValues c) (PL01.Family.Coin.Noise.H c)",
+    "paths": {
+      "Coin.Noise.attained": [
+        "PL01.Family.Coin.Noise.original_max",
+        "PL01.Family.Coin.Noise.attained"
+      ],
+      "Coin.Noise.decode": [
+        "PL01.Family.Coin.Noise.original_max",
+        "PL01.Family.Coin.Noise.decode"
+      ]
+    },
+    "excluded": []
+  }
+}

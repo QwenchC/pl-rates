@@ -1,0 +1,79 @@
+{
+  "original_sha256sums": "96998d8538b6268e40cf9bb87cf8098223098eebd68317a0d0a10b3e77a49be7",
+  "source_files": 121,
+  "tex_files": 121,
+  "patches": [
+    {
+      "paper": 2,
+      "patch": "II-rows.patch",
+      "sha256": "2fa18ff19949e2e64f1f7c7f27abd56776a02994ff00c6f510ea3b874bff94c3",
+      "files": [
+        "02-interpolation/sections/11-two-sided-performance-estimation.tex"
+      ]
+    },
+    {
+      "paper": 3,
+      "patch": "III-perturbation.patch",
+      "sha256": "d2e13634c2e6a6117dbfd072f899fda7a9f2e660cfd3774b2fd6bdf538aa5d39",
+      "files": [
+        "03-two-queries/sections/04-the-upper-certificate.tex",
+        "03-two-queries/sections/08-two-runs-on-the-same-function.tex"
+      ]
+    },
+    {
+      "paper": 3,
+      "patch": "III-moment.patch",
+      "sha256": "62d5605c9699912e219de3529d2ebd028dad5eb31265dfefc6bb3e7e48d2fe6d",
+      "files": [
+        "03-two-queries/sections/06-existence-and-continuation-of-the-four-patterns.tex"
+      ]
+    },
+    {
+      "paper": 4,
+      "patch": "IV-rounding.patch",
+      "sha256": "984e8694c1efc685071123cf598529b7bd72b335b682122a86791a7297c0efea",
+      "files": [
+        "04-proximal-gradient/sections/01-introduction.tex"
+      ]
+    }
+  ],
+  "changed": {
+    "02-interpolation/sections/11-two-sided-performance-estimation.tex": {
+      "original": "fe628174bd30c28203870a42f455f6e9591a845893a839fd528439da73f3770d",
+      "corrected": "4eda600a22be2ed19bd967f4f59ce19536035eeeb24ca9c7a181cc3862394c7a"
+    },
+    "03-two-queries/sections/04-the-upper-certificate.tex": {
+      "original": "eb72a3fe088749a64b319c14a6aae15a5518b173f483f81af86cc31846c64163",
+      "corrected": "168b12e15d54c944f9672b7ae4c037ce93b016df02740978110ba290b098a1f7"
+    },
+    "03-two-queries/sections/06-existence-and-continuation-of-the-four-patterns.tex": {
+      "original": "d846a34b63f75143ff71a66893f7f4951d4b45835f111d6203f851d5fed0a68e",
+      "corrected": "e9f7d15f52961797c83f7f0f173d3e5362526915bf23231fb3c8d11521975ecc"
+    },
+    "03-two-queries/sections/08-two-runs-on-the-same-function.tex": {
+      "original": "fdf9f765a4b416cc53df6f67bfa5c134eedd39b030ef9379468789a1ef16339e",
+      "corrected": "d8ebe39fc96bc1cb4914f3ee07351bfa3c655b899a34a676cf4d375299351e8d"
+    },
+    "04-proximal-gradient/sections/01-introduction.tex": {
+      "original": "4e2296e6b01244d186b44327f204232b7e34b57117c3198e82c18314277ad565",
+      "corrected": "559fd0e4391575322d43ead655dd9816ea68e44c06ff5d2a67a64cac14f9fde4"
+    }
+  },
+  "numbered": {
+    "thm": 37,
+    "lem": 23,
+    "prop": 11,
+    "cor": 3
+  },
+  "labels": {
+    "01-gradient-descent": 125,
+    "02-interpolation": 62,
+    "03-two-queries": 51,
+    "04-proximal-gradient": 92,
+    "05-relative-errors": 55,
+    "06-fixed-budgets": 172
+  },
+  "reverse_byte_identical": true,
+  "forward_byte_identical": true,
+  "original_unchanged": true
+}

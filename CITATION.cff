@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "Please cite the individual manuscript for its mathematical results and this collection for the Lean verification."
+title: "Sharp rates under the global Polyak–Łojasiewicz inequality"
+authors:
+  - family-names: Sun
+    given-names: Qinqi
+keywords:
+  - optimization
+  - gradient descent
+  - performance estimation
+  - Lean 4
+  - formal verification

@@ -1,0 +1,503 @@
+'PL01.Family.Oracle.Ill.Batch.all_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Finite.all_orders' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Finite.separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Finite.two_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Trails.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Trails.separation_fine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Trails.two_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Seeds.Accepted.hilbert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Trails.two_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Trails.decimals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Trails.ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Trails.Arc.Frame.Contact.slack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Trails.Arc.dimension_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Trails.Arc.lower_dim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Trails.Arc.four_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Trails.Arc.informed_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Trails.Arc.Shield.universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Trails.Arc.Shield.full_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Trails.Arc.Shield.full_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Trails.Arc.Shield.main_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Trails.Arc.Shield.tri_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Trails.Arc.Shield.bi_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Trails.Arc.Shield.finite_gaps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Fixed.Trial.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Fixed.probe_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Fixed.ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Fixed.number' depends on axioms: [propext, Quot.sound]
+'PL01.Family.Coin.Fixed.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Fixed.Scene.propagate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Fixed.Scene.collapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Fixed.Scene.resolution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Fixed.some_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Fixed.score_convex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Fixed.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Fixed.probabilities' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Fixed.many' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Fixed.execution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Fixed.resistance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Fixed.many_tables' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Oracle.Ill.Roof.Chamber.convex_pl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Oracle.Ill.Roof.Next.height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Oracle.Ill.Roof.Next.predict_batch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Oracle.Ill.Roof.Hard.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Oracle.Ill.Roof.universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Oracle.Ill.Roof.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Oracle.Ill.Roof.two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Oracle.Ill.Roof.lots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Oracle.Ill.Roof.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Oracle.Ill.Roof.main_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Fixed.Core.tables' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Fixed.Core.Steps.Scale.free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Fixed.Core.Steps.Scale.zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Fixed.Core.Steps.Scale.span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Fixed.Core.Steps.sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Fixed.Core.Steps.deterministic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Noise.exact_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Noise.Valid.geocost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Noise.conic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Noise.model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Noise.extend_long' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Noise.constants' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Noise.through_initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Noise.threshold_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Noise.slope_lo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Noise.slope_hi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Noise.tail_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Noise.deterministic_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Noise.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Noise.original_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Noise.finite_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Noise.upper_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Noise.Best.forced_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Noise.Best.one_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Noise.threshold_improved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Noise.slope_improved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Noise.comparison_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Noise.Growth.output_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Noise.Growth.Minor.test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Noise.Growth.tel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Noise.Growth.Perturbed.gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Noise.Growth.Shared.close_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Noise.Growth.Shared.control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Noise.Growth.Scenario.shared' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Noise.Growth.Scenario.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Noise.Growth.shared_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Noise.Mean.expose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Noise.Mean.Prepared.telescope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Noise.Mean.Prepared.finite_slab' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Noise.Mean.Prepared.beyond' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Noise.Mean.Prepared.average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Noise.Mean.distributions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Noise.Mean.Raw.prepare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Noise.Mean.Adjusted.prepare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Noise.Mean.fixed_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Noise.Mean.average_at_maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Fixed.Core.Saddle.triangular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Fixed.Core.Saddle.Selection.strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Fixed.Core.Saddle.sector_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Fixed.Core.Saddle.Center.inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Fixed.Core.Saddle.Route.length_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Fixed.Core.Saddle.Route.cold_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Fixed.Core.Saddle.Solver.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Fixed.Core.Saddle.length_solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Fixed.Core.Saddle.Route.feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Fixed.Core.Saddle.Segment.progress' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Fixed.Core.Saddle.Route.weak_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Fixed.Core.Saddle.Route.exact_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Fixed.Core.Saddle.Priced.row_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Fixed.Core.Saddle.Priced.arbitrary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Fixed.Core.Star.analytic_system' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Fixed.Core.Star.analytic_solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Fixed.Core.Star.Point.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Fixed.Core.Star.Point.off' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Fixed.Core.Star.Point.station' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Fixed.Core.Star.Point.height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Fixed.Core.Star.Point.all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Fixed.Core.Star.Point.pay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Fixed.Core.Star.Germ.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Fixed.Core.Star.Germ.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Fixed.Core.Star.Point.early' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Fixed.Core.Star.Point.later' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Fixed.Core.Star.Point.increment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Fixed.Core.Star.Point.cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Fixed.Core.Star.couple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Fixed.Core.Star.differential_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Fixed.Core.Star.Couple.defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Fixed.Core.Star.Point.central' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Fixed.Core.Star.stay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Fixed.Core.Star.nearby' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Fixed.Core.Star.odd_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Fixed.Core.Star.EvenPair.reflection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Fixed.Core.Star.EvenPair.fine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Fixed.Core.Star.EvenPair.exchange_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Fixed.Core.Star.EvenPair.mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Fixed.Core.Star.Couple.earlier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Fixed.Core.Star.EvenPair.difference_lim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Fixed.Core.Star.Approach.surplus_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Fixed.Core.Star.uniform_offset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Fixed.Core.Star.neighbor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Fixed.Core.Star.all_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Fixed.Core.Star.parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Fixed.Core.Star.Play.attach' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Fixed.Core.Star.Play.Prefix.finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Fixed.Core.Star.Play.Outer.done' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Fixed.Core.Star.Play.Prefix.escape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Fixed.Core.Star.Play.hard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Fixed.Core.Star.Play.free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Fixed.Core.Star.Play.zero_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Fixed.Core.Star.Play.in_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Fixed.Core.Star.Play.fixed_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Fixed.Core.Star.Play.value_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Fixed.Core.Star.AtPoint.normalized_derivative' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PL01.Family.Coin.Fixed.Core.Star.Couple.equations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Fixed.Core.Star.Couple.optimal_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Fixed.Core.Star.deterministic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Fixed.Core.Star.Fair.end_arc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Fixed.Core.Star.Fair.gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Fixed.Core.Star.Fair.price_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Fixed.Core.Star.Fair.Play.sample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Fixed.Core.Star.Fair.Play.displacement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Fixed.Core.Star.Fair.Play.obstacle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Fixed.Core.Star.Fair.Duo.before' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Fixed.Core.Star.Fair.Duo.after' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Fixed.Core.Star.Fair.Duo.split_dot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Fixed.Core.Star.Fair.Duo.two_sides' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Fixed.Core.Star.Fair.Duo.change_bill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Fixed.Core.Star.Fair.Duo.receipts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Fixed.Core.Star.Fair.profit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Fixed.Core.Star.Fair.win_scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Fixed.Core.Star.Fair.mixture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Fixed.Core.Star.Fair.fair_bit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Noise.Stamp.Rule.chord_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Noise.Stamp.C067.good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Noise.Stamp.C094.good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Noise.Stamp.C067.lower_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Noise.Stamp.C094.lower_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Noise.Price.Book.pay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Noise.Price.Game067.charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Noise.Price.Game094.charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Noise.Price.upper_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Noise.Price.upper_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Noise.Price.tight_initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Noise.Price.tight_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Noise.Price.values' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Noise.Price.tight_critical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Noise.OracleGame.exact_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Noise.OracleGame.resists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Noise.OracleGame.resistance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Noise.OracleGame.represented' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Noise.OracleGame.window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Noise.OracleGame.Micro.Batch.drop_tilt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Noise.OracleGame.Micro.Batch.full_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Noise.OracleGame.Micro.Batch.Beam.feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Noise.OracleGame.Micro.Batch.bounded_noise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Noise.OracleGame.Micro.Batch.large_noise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Noise.OracleGame.Micro.uniform_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Noise.OracleGame.noisy_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Noise.OracleGame.Hidden.Guard.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Noise.OracleGame.Ladder.Chain.connect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Noise.OracleGame.Ladder.Origin.linked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Noise.OracleGame.Ladder.small_deck' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Noise.OracleGame.Ladder.Deck.Ordinary.success' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PL01.Family.Coin.Noise.OracleGame.Ladder.Deck.AtBend.bracket' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PL01.Family.Coin.Noise.OracleGame.Ladder.Deck.AtBend.success' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PL01.Family.Coin.Noise.OracleGame.Ladder.Deck.Sample.uniform' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PL01.Family.Coin.Noise.OracleGame.Ladder.Deck.angular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Noise.OracleGame.Ladder.Deck.run' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Noise.OracleGame.Ladder.Deck.Aim.readings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Noise.OracleGame.Ladder.Deck.Speed.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Noise.OracleGame.Ladder.Deck.Aim.direct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Noise.OracleGame.Ladder.Deck.Aim.local_instance' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PL01.Family.Coin.Noise.OracleGame.Ladder.Deck.Aim.guaranteed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PL01.Family.Coin.Noise.OracleGame.Ladder.Deck.Aim.very_noisy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PL01.Family.Coin.Noise.OracleGame.Ladder.Deck.Aim.payoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Noise.OracleGame.Ladder.Deck.finite_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Noise.OracleGame.Ladder.Deck.distant_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Noise.OracleGame.correction_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Noise.OracleGame.negligible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Noise.OracleGame.large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Noise.OracleGame.noisy_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Noise.OracleGame.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Noise.OracleGame.along' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Noise.OracleGame.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Noise.OracleGame.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Noise.Compute.Stationary.exists_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Noise.Compute.Book.Witness.works' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Noise.Compute.Book.Sound.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Noise.Compute.dense' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Noise.Compute.Test.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Noise.Compute.Probe.below_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Noise.Compute.Outer.above_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Noise.Compute.termination' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Noise.Compute.enclosure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Noise.Compute.effective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Noise.Compute.all_precisions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.SevenPlace.digits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.SevenPlace.included' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.SevenPlace.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.SevenPlace.deterministic_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.SevenPlace.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Seeds.Interval.Valid.game' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Seeds.Interval.Valid.finite_game' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Seeds.Interval.Valid.midpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Seeds.Interval.Valid.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Seeds.Interval.Valid.risks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Seeds.Interval.Sample.retention' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Seeds.Interval.convergence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Seeds.Interval.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Seeds.Interval.Table.upper_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Seeds.Interval.Table.star' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Seeds.Interval.Table.distances' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Seeds.Interval.Table.parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Seeds.Interval.Table.increment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Seeds.Interval.Table.Certified.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Seeds.Interval.Table.rescale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Trails.Arc.Shield.Check.lower_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Trails.Arc.Shield.Check.Input.value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Trails.Arc.Shield.Check.Checked.game' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Trails.Arc.Shield.Check.Checked.eventual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Trails.Arc.Shield.Check.Pass.permit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Trails.Arc.Shield.Haven.universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Trails.Arc.Shield.Haven.integrated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Trails.Arc.Shield.Haven.match_condition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Trails.Arc.Shield.Haven.first_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Trails.Arc.Shield.Haven.Site.legal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Fixed.Core.Saddle.Directed.Printed.lowerC2E4' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PL01.Family.Coin.Fixed.Core.Saddle.Directed.Printed.lowerC3E4' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PL01.Family.Coin.Fixed.Core.Saddle.Directed.Printed.lowerC4E4' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PL01.Family.Coin.Fixed.Core.Saddle.Directed.Printed.lowerC5E4' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PL01.Family.Coin.Fixed.Core.Saddle.Directed.Printed.lowerC6E4' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PL01.Family.Coin.Fixed.Core.Saddle.Directed.Printed.lowerC8E4' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PL01.Family.Coin.Fixed.Core.Saddle.Directed.Printed.lowerC10E4' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PL01.Family.Coin.Fixed.Core.Saddle.Directed.Printed.lowerC12E4' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PL01.Family.Coin.Fixed.Core.Saddle.Directed.Printed.lowerC16E4' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PL01.Family.Coin.Fixed.Core.Saddle.Directed.Printed.lowerC20E4' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PL01.Family.Coin.Fixed.Core.Saddle.Directed.Printed.lowerC2E6' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PL01.Family.Coin.Fixed.Core.Saddle.Directed.Printed.lowerC3E6' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PL01.Family.Coin.Fixed.Core.Saddle.Directed.Printed.lowerC5E6' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PL01.Family.Coin.Fixed.Core.Saddle.Directed.Printed.lowerC8E6' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PL01.Family.Coin.Fixed.Core.Saddle.Directed.Printed.lowerC2E8' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PL01.Family.Coin.Fixed.Core.Saddle.Directed.Available.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Fixed.Core.Saddle.Directed.Available.function' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PL01.Family.Coin.Fixed.Core.Saddle.Directed.Available.row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Fixed.Core.Saddle.Directed.Major.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Fixed.Core.Saddle.Directed.Run.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Fixed.Core.Saddle.Directed.Loop.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Fixed.Core.Saddle.Directed.Guess.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Fixed.Core.Saddle.Directed.Turn.Angle.bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PL01.Family.Coin.Fixed.Core.Saddle.Directed.Printed.exactC2E4' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PL01.Family.Coin.Fixed.Core.Saddle.Directed.Printed.exactC3E4' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PL01.Family.Coin.Fixed.Core.Saddle.Directed.Printed.exactC4E4' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PL01.Family.Coin.Fixed.Core.Saddle.Directed.Printed.exactC5E4' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PL01.Family.Coin.Fixed.Core.Saddle.Directed.Printed.exactC6E4' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PL01.Family.Coin.Fixed.Core.Saddle.Directed.Printed.exactC8E4' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PL01.Family.Coin.Fixed.Core.Saddle.Directed.Printed.exactC10E4' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PL01.Family.Coin.Fixed.Core.Saddle.Directed.Printed.exactC12E4' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PL01.Family.Coin.Fixed.Core.Saddle.Directed.Printed.exactC16E4' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PL01.Family.Coin.Fixed.Core.Saddle.Directed.Printed.exactC20E4' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PL01.Family.Coin.Fixed.Core.Saddle.Directed.Printed.exactC2E6' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PL01.Family.Coin.Fixed.Core.Saddle.Directed.Printed.exactC3E6' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PL01.Family.Coin.Fixed.Core.Saddle.Directed.Printed.exactC5E6' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PL01.Family.Coin.Fixed.Core.Saddle.Directed.Printed.exactC8E6' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PL01.Family.Coin.Fixed.Core.Saddle.Directed.Printed.exactC2E8' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PL01.Family.Coin.Fixed.Core.Saddle.Directed.Printed.fixed_table' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PL01.Family.Coin.Fixed.Core.Saddle.Directed.Accounts.Dual.identity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PL01.Family.Coin.Fixed.Core.Saddle.Directed.Accounts.Dual.single' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PL01.Family.Coin.Fixed.Core.Saddle.Directed.Accounts.Dual.assess' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PL01.Family.Coin.Fixed.Core.Saddle.Directed.Accounts.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Fixed.Core.Saddle.Directed.Accounts.enclose_actual' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PL01.Family.Coin.Fixed.Core.Saddle.Directed.Printed.fairC2E4' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PL01.Family.Coin.Fixed.Core.Saddle.Directed.Printed.fairC3E4' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PL01.Family.Coin.Fixed.Core.Saddle.Directed.Printed.fairC4E4' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PL01.Family.Coin.Fixed.Core.Saddle.Directed.Printed.fairC5E4' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PL01.Family.Coin.Fixed.Core.Saddle.Directed.Printed.fairC6E4' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PL01.Family.Coin.Fixed.Core.Saddle.Directed.Printed.fairC8E4' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PL01.Family.Coin.Fixed.Core.Saddle.Directed.Printed.fairC10E4' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PL01.Family.Coin.Fixed.Core.Saddle.Directed.Printed.fairC12E4' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PL01.Family.Coin.Fixed.Core.Saddle.Directed.Printed.fairC16E4' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PL01.Family.Coin.Fixed.Core.Saddle.Directed.Printed.fairC20E4' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PL01.Family.Coin.Fixed.Core.Saddle.Directed.Printed.fairC2E6' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PL01.Family.Coin.Fixed.Core.Saddle.Directed.Printed.fairC3E6' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PL01.Family.Coin.Fixed.Core.Saddle.Directed.Printed.fairC5E6' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PL01.Family.Coin.Fixed.Core.Saddle.Directed.Printed.fairC8E6' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PL01.Family.Coin.Fixed.Core.Saddle.Directed.Printed.fairC2E8' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PL01.Family.Coin.Fixed.Core.Saddle.Directed.Printed.fair_table' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PL01.Family.Coin.Fixed.Core.Saddle.Directed.Accounts.Twin.Pair.bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PL01.Family.Coin.Fixed.Core.Saddle.Directed.Accounts.Twin.Pair.extract' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PL01.Family.Coin.Fixed.Core.Saddle.Directed.Accounts.Twin.Stage.estimate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PL01.Family.Coin.Fixed.Core.Saddle.Directed.Accounts.Twin.Duel.budget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PL01.Family.Coin.Fixed.Core.Saddle.Directed.Accounts.Twin.Duel.cancel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PL01.Family.Coin.Fixed.Core.Saddle.Directed.Accounts.Twin.Duel.gain' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PL01.Family.Coin.Fixed.Core.Saddle.Directed.Accounts.Twin.fair' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PL01.Family.Coin.Fixed.Core.Saddle.Directed.Accounts.Twin.transport' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PL01.Family.Coin.Fixed.Core.Saddle.Directed.Accounts.Twin.Authorized.total' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PL01.Family.Coin.Fixed.Core.Saddle.Directed.Accounts.Twin.Verify.Part.start' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PL01.Family.Coin.Fixed.Core.Saddle.Directed.Accounts.Twin.Verify.certify' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PL01.Family.Coin.Seeds.Interval.Uniform.span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Seeds.Interval.Uniform.convert_costs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Seeds.Interval.Uniform.size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Seeds.Interval.Uniform.at_parameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Seeds.Interval.Uniform.accurate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Seeds.Interval.Uniform.seed_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Seeds.Interval.Uniform.seeds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Seeds.Interval.Uniform.Given.test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Seeds.Interval.Uniform.Given.branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Seeds.Interval.Uniform.Given.actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Seeds.Interval.Uniform.Tables.exponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Seeds.Interval.Uniform.Tables.size' depends on axioms: [propext, Quot.sound]
+'PL01.Family.Coin.Seeds.Interval.Uniform.Tables.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Trails.Arc.Frame.Contact.linear_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Trails.Arc.Frame.Contact.quadratic_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Noise.scale_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Noise.noisy_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Range.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Range.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Range.robust' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.Range.robust_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PL01.Family.Coin.robust_separation' depends on axioms: [propext, Classical.choice, Quot.sound]

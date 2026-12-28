@@ -1,0 +1,231 @@
+[
+  {
+    "label": "ip:closure",
+    "title": "任意曲率符号下的闭包判据与重建",
+    "status": "proved",
+    "refs": [
+      "PL01.Family.Interp.given_parameters",
+      "PL01.Family.Interp.interpolation",
+      "PL01.Family.Interp.necessary",
+      "PL01.Family.Interp.Rules.realizes",
+      "PL01.Family.Interp.support_iff",
+      "PL01.Family.Interp.energy_half",
+      "PL01.Family.Interp.Rules.original_inf",
+      "PL01.Family.Interp.countable_witness"
+    ],
+    "scope": "非空样本集可任意大。用 m=−ℓ/(1−ℓ)、平移高度 E+m‖Y‖²/2 存储节点。支撑、中点、后继、重建的下确界和可数抽取均已证明。这里核对的是定理中显示的 rτ。",
+    "missing": ""
+  },
+  {
+    "label": "ip:levels",
+    "title": "每个深度的有限半正定可行性",
+    "status": "proved",
+    "refs": [
+      "PL01.Family.Interp.level_finite",
+      "PL01.Family.Interp.fixed_dimension",
+      "PL01.Family.Interp.arbitrary_dimension",
+      "PL01.Family.Interp.FiniteGram.realize",
+      "PL01.Family.Interp.FiniteGram.rotate",
+      "PL01.Family.Interp.FiniteGram.Rep.window",
+      "PL01.Family.Interp.FiniteGram.Rep.rows",
+      "PL01.Family.Interp.FiniteGram.capped",
+      "PL01.Family.Interp.FiniteGram.uncapped"
+    ],
+    "scope": "在有限的非空样本上给出有限索引的 Rows 约束，初始块用 Y、g 表示。固定有限维时要求秩不超过环境维数，允许扩大空间时去掉秩上界。包括奇异矩阵和初始块对齐。",
+    "missing": ""
+  },
+  {
+    "label": "ip:one",
+    "title": "p 等于 1 时的退化情形",
+    "status": "proved",
+    "refs": [
+      "PL01.Family.Interp.unit_interpolation",
+      "PL01.Family.Interp.walls_of_unit"
+    ],
+    "scope": "非空数据，ℓ≤1。检验零剩余高度、所有有序样本对的支撑，以及 ℓ>0 时的公共 Y。",
+    "missing": ""
+  },
+  {
+    "label": "ip:walks",
+    "title": "非负下曲率的路径充要条件",
+    "status": "proved",
+    "refs": [
+      "PL01.Family.Interp.walks_iff",
+      "PL01.Family.Interp.Rules.chain",
+      "PL01.Family.Interp.weak_limit",
+      "PL01.Family.Interp.Rules.rough"
+    ],
+    "scope": "无样本数上界，非空指标类型。路径按各自半径重参数化到 [0,1]，ℓ>0 时要求公共起点。",
+    "missing": ""
+  },
+  {
+    "label": "ip:closed",
+    "title": "凸情形的两点闭式",
+    "status": "proved",
+    "refs": [
+      "PL01.Family.Interp.PairTest.closed_test",
+      "PL01.Family.Interp.PairTest.check_iff",
+      "PL01.Family.Interp.PairTest.closed_int",
+      "PL01.Family.Interp.PairTest.closest",
+      "PL01.Family.Interp.PairTest.criterion"
+    ],
+    "scope": "两个次序均检验。端点采用稿中的零除约定，闭式由投影、截断和反正弦原函数给出。",
+    "missing": ""
+  },
+  {
+    "label": "ip:anchored",
+    "title": "给定极小点时的角度判据",
+    "status": "proved",
+    "refs": [
+      "PL01.Family.Interp.Anchor.normalized",
+      "PL01.Family.Interp.Anchor.Ends.sharp",
+      "PL01.Family.Interp.Anchor.Ends.need",
+      "PL01.Family.Interp.Anchor.Ends.enough"
+    ],
+    "scope": "0<ℓ<p<1。固定极小点和一个观测点，在原空间中证明充分及必要性，含退化时间与不需要额外角度检验的区间。",
+    "missing": ""
+  },
+  {
+    "label": "ip:finiteall",
+    "title": "有限维曲壁与直壁的有限分段表示",
+    "status": "proved",
+    "refs": [
+      "PL01.Family.Interp.Billiard.finiteall",
+      "PL01.Family.Interp.Billiard.StepArc.speed",
+      "PL01.Family.Interp.Billiard.curved_stroke",
+      "PL01.Family.Interp.Billiard.linear_stroke",
+      "PL01.Family.Interp.Billiard.time_angle",
+      "PL01.Family.Interp.Billiard.Test.finite_test",
+      "PL01.Family.Interp.Billiard.Test.zero_time",
+      "PL01.Family.RealSigns.Charts.Room.trace"
+    ],
+    "scope": "驻留、单位直线和两类显式弧的连接，段数上界 2^(M+1)+1。有限一阶式允许实数量词，覆盖逐段壁约束和零时长。右侧不再量化未知路径。",
+    "missing": ""
+  },
+  {
+    "label": "ip:finiteformal",
+    "title": "仿射壁的独立有限化",
+    "status": "proved",
+    "refs": [
+      "PL01.Family.Interp.Arcs.Law.finite",
+      "PL01.Family.Interp.Arcs.necessity",
+      "PL01.Family.Interp.Arcs.formula_iff",
+      "PL01.Family.Interp.Arcs.finite_test",
+      "PL01.Family.Interp.Arcs.reduced_test",
+      "PL01.Family.Interp.finite_interpolation"
+    ],
+    "scope": "先投影到梯度张成空间。链由至多 2^m 层的二叉分解描述，给出 2^(2^m)−1 段上界，允许横向速度系数范数小于 1。",
+    "missing": ""
+  },
+  {
+    "label": "ip:classification",
+    "title": "半代数分类及可变参数关系",
+    "status": "proved",
+    "refs": [
+      "PL01.Family.RealSigns.project",
+      "PL01.Family.RealSigns.Sector.fold_good",
+      "PL01.Family.RealSigns.Charts.obstruction",
+      "PL01.Family.RealSigns.Charts.extract",
+      "PL01.Family.RealSigns.Charts.classification",
+      "PL01.Family.RealSigns.Charts.subanalytic",
+      "PL01.Family.RealSigns.Charts.obstruction_after",
+      "PL01.Family.RealSigns.Charts.Coordinates.translated",
+      "PL01.Family.RealSigns.Charts.Coordinates.polynomial",
+      "PL01.Family.RealSigns.Charts.Coordinates.coordinate_test",
+      "PL01.Family.RealSigns.Charts.Coordinates.sign_criterion",
+      "PL01.Family.RealSigns.Charts.Coordinates.subanalytic"
+    ],
+    "scope": "固定维数和样本数都至少为 2 时，在有限正交基下，用位置、梯度、函数值和实常数生成的多项式环，给出存在有限多项式符号检验的充要条件。已验证投影消元。对允许任意等距线性嵌入的版本也有必要性结果。变量参数满足 0<p<1、0≤ℓ≤p 时，包含 ℓ=p 在内的插值关系有一阶定义，只用有序环、受限解析函数图、布尔运算和实变量量词。全局次解析性采用可定义性表述，没有单独形式化与几何定义等价的一般理论。",
+    "missing": ""
+  },
+  {
+    "label": "ip:arity",
+    "title": "平面小子集检验的反例",
+    "status": "proved",
+    "refs": [
+      "PL01.Family.Interp.Flow.signed_path",
+      "PL01.Family.Interp.CurveHull.Trail.reconstruct",
+      "PL01.Family.Interp.PlaneTest.Layout.impossible",
+      "PL01.Family.Interp.PlaneTest.Layout.repairs",
+      "PL01.Family.Interp.PlaneTest.obstruction",
+      "PL01.Family.Interp.PlaneTest.planar_arity"
+    ],
+    "scope": "独立的离散多边形构造。对每个 k 给出至多 k+3 个平面样本，任取至多 k 个都能以零为唯一极小点进行插值。全部样本即便放大空间也不相容。",
+    "missing": ""
+  },
+  {
+    "label": "ip:rate",
+    "title": "固定系数表的双边逼近和取到性",
+    "status": "proved",
+    "refs": [
+      "PL01.Family.Interp.Table.bounds",
+      "PL01.Family.Interp.Table.repair_all",
+      "PL01.Family.Interp.Table.estimate",
+      "PL01.Family.Interp.Table.compressed",
+      "PL01.Family.Interp.Table.maximum",
+      "PL01.Family.Interp.Table.doubling",
+      "PL01.Family.Interp.Table.two_sided",
+      "PL01.Family.Interp.Table.Example.Path.lower_witness",
+      "PL01.Family.Interp.Table.Example.Form.sound",
+      "PL01.Family.Interp.Table.Example.Dual.Report.sound",
+      "PL01.Family.Interp.Table.Example.Dual.Invoice.upper",
+      "PL01.Family.Interp.Table.Example.Dual.Invoice.actual",
+      "PL01.Family.Interp.Table.Example.samples",
+      "PL01.Family.Interp.Table.Example.schedule_set",
+      "PL01.Family.Interp.Table.Example.performance_table",
+      "PL01.Family.Interp.Table.Example.order_effect",
+      "PL01.Family.Interp.Table.Example.disjoint",
+      "PL01.Family.Interp.Table.Example.short",
+      "PL01.Family.Interp.Table.Example.Row0.certified_inner",
+      "PL01.Family.Interp.Table.Example.Row0.certified_outer",
+      "PL01.Family.Interp.Table.Example.Row1.certified_inner",
+      "PL01.Family.Interp.Table.Example.Row1.certified_outer",
+      "PL01.Family.Interp.Table.Example.Row2.certified_inner",
+      "PL01.Family.Interp.Table.Example.Row2.certified_outer",
+      "PL01.Family.Interp.Table.Example.Row3.certified_inner",
+      "PL01.Family.Interp.Table.Example.Row3.certified_outer"
+    ],
+    "scope": "证明最坏值能取到、充分大 k 的误差界和加倍后的单调性。下界单调在该层下界可行时叙述，充分大时同时证明可行。第 11 节的四行算例全部核验，包含路径内证、外部上界、下上网格值与实际最坏值的夹逼以及单步还原。两种变步长顺序的真实最坏值至少相差 0.001110891745。",
+    "missing": ""
+  },
+  {
+    "label": "ip:ratealg",
+    "title": "精确率图像和特殊值的代数性质",
+    "status": "proved",
+    "refs": [
+      "PL01.Family.RealSigns.Rates.rate_graph",
+      "PL01.Family.RealSigns.Rates.scale",
+      "PL01.Family.RealSigns.Rates.classification",
+      "PL01.Family.RealSigns.Rates.algebraic_values",
+      "PL01.Family.RealSigns.Rates.transcendental_values",
+      "PL01.Family.RealSigns.Rates.angular_reduction",
+      "PL01.Family.RealSigns.Rates.angle_obstruction",
+      "PL01.Family.RealSigns.Rates.flat_only",
+      "PL01.Family.RealSigns.Rates.mixed_only",
+      "Complex.transcendental_exp",
+      "Setup.gelfondSchneider",
+      "PL01.Family.RealSigns.Rates.flat_algebraic",
+      "PL01.Family.RealSigns.Rates.power_exclusion",
+      "PL01.Family.RealSigns.Rates.transcendental_rate",
+      "PL01.Family.Seventh.first_boundary",
+      "PL01.Family.Seventh.inversion",
+      "PL01.Family.Seventh.short_value",
+      "PL01.Family.Seventh.four_thirds",
+      "PL01.Family.Seventh.half_angle",
+      "PL01.Family.Seventh.root_polynomial",
+      "PL01.Family.Seventh.strict_poly",
+      "PL01.Family.Seventh.unique_root",
+      "PL01.Family.Seventh.value_root",
+      "PL01.Family.Seventh.Q_digits",
+      "PL01.Family.Seventh.H_digits",
+      "PL01.Family.RealSigns.Semidefinite.project_vector",
+      "PL01.Family.RealSigns.Semidefinite.cone",
+      "PL01.Family.RealSigns.Semidefinite.algebraic_sup",
+      "PL01.Family.RealSigns.Semidefinite.algebraic_inf",
+      "PL01.Family.RealSigns.Semidefinite.Program.finite_optimum",
+      "PL01.Family.RealSigns.Semidefinite.obstruction"
+    ],
+    "scope": "速率图像及任意正整数次幂的半代数分类与两类算术结论均已证明。ℓ=0 使用 Hermite–Lindemann。ℓ≠0 的非有理分支在第一象限内将复幂与指数对应，使用 Gelfond–Schneider。两个数论定理经适配后都已在同一固定工具链中核验，最终结论不再要求传入这两个命题。另证有限实代数系数半定规划的有限上下确界必为代数数，连到速率的超越性。核准 ℓ=−1、p=1/7 时的代数例子，含整段短支、R(4/3)=14641/21609、最优根与最优率的四次方程及精确小数区间。",
+    "missing": ""
+  }
+]

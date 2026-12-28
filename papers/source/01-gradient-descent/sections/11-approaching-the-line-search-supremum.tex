@@ -1,0 +1,76 @@
+\section{Approaching the line-search supremum}\label{s:remote}
+The obstruction in \eqref{e:obstruction} suggests a difficulty with using one local pattern repeatedly. A global line search, however, can select a distant minimizer. We construct a sequence of widely separated centers where gradients are small, directions alternate, and each center is the unique line minimum seen from the preceding center.
+
+\subsection{An objective on a plane with slack}
+Assume $0<p<1$, $-1\le\ell<0$ and $0<q<Q$. First choose $p'>p$ so close that the optimal factor at $(p',\ell)$ exceeds $q$. This is possible by the continuity of the optimal root. Indeed at $z_*$ the function $n/z-mz$ crosses $v(z)$ strictly from above. On either side nearby, $n/z-mz>z$ and the signs of the difference persist under small perturbations by $\Phi_v>0$.
+
+Apply the truncated example \eqref{e:saddle} for $p'$, translating its starting point to the origin. We may choose a smooth planar objective $F$ with $F_*=0$, $F(0)>0$, lower curvature $\ell$, $1$-Lipschitz gradient $g$, and PL parameter $\widehat p>p$, such that
+\begin{equation}\label{e:seed}
+ e=-g(0)/\norm{g(0)},\qquad F(se)\ge qF(0)\qquad(s\in\R).
+\end{equation}
+To justify smoothness, fix $p<\widehat p<p'$ and apply the smoothing proof of Theorem~\ref{t:analytic} with target $\widehat p$, subtracting the new minimum. The normalized gradient direction converges to that of the original instance. On bounded intervals the line values therefore converge uniformly, with a strict margin over $q$. Outside a sufficiently large interval the same bound follows from the quadratic growth in Lemma~\ref{l:local} and the uniform value error. Fix one such smooth $F$.
+
+\subsection{Local rotations supported in disjoint balls}
+Use $\R^4=U\oplus V$ with two orthogonal planes, $F$ defined on $V$ and $P$ the projection onto $V$. In $U$ take two orthogonal unit vectors and alternate them as $u_0,u_1,\ldots$. Let
+\[
+ B_i=q^{i/2}/2,\qquad c_0=0,\qquad c_{i+1}=c_i+D_i u_i.
+\]
+The distances $D_i$ will be chosen later. Denote by $O_i(\theta)$ the rotation in the $(u_i,e)$-plane taking $u_i$ to $e$ at $\theta=\pi/2$, acting as the identity on its orthogonal complement.
+
+In a ball about $c_i$ write $w=x-c_i$ and $r=\norm w$. Let $\chi_i$ be a smooth radial cutoff, equal to one at the center, strictly below one elsewhere, between zero and one, and zero at and beyond radius $R_i$. Set
+\begin{align}
+ \eta&=\chi_i\log B_i,\qquad b=\exp\eta,\qquad \theta=(\pi/2)\chi_i,\notag\\
+ Y&=P O_i(\theta)w,\qquad f(x)=b^2 F(Y/b).\label{e:rotate}
+\end{align}
+Outside all balls use $f(x)=F(Px)$. The formulas agree smoothly at the boundary since $Pc_i=0$.
+
+Here the cutoff must change slowly on the scale of the radius. Fix $0<\varepsilon<1$. Choose $\chi_i=\chi(\delta_i\log(1+r^2))$, where $\chi(s)=\exp(-s/(1-s))$ for $0\le s<1$ and $\chi(s)=0$ for $s\ge1$. For sufficiently small $\delta_i>0$ one has
+\begin{align}
+ (1+r)\norm{D\eta}+(1+r)^2\norm{D^2\eta}&\le\varepsilon,\notag\\
+ \norm{DY-PO_i(\theta)}+(1+r)\norm{D^2Y}&\le\varepsilon .\label{e:slow}
+\end{align}
+Indeed the first two derivatives of $\log(1+r^2)$ are bounded by constants times $(1+r)^{-1}$ and $(1+r)^{-2}$ respectively. Derivatives of $\chi$ and the rotation matrices are bounded. The product rule thus bounds these left sides by $C\delta_i(1+|\log B_i|)$ for $\delta_i\le1$. This choice may require a very large finite $R_i$.
+
+Choose $D_i>4(1+\max_{j\le i+2}R_j)$. The balls are pairwise disjoint and locally finite. In fact, for $j>i$ the separation is at least $D_{j-1}$ and all increments have nonnegative components along both axes of $U$. The line $c_i+\R u_i$ intersects only balls $i,i+1$. For an earlier ball, the orthogonal distance is at least $D_{i-1}$. For $j\ge i+2$, one of the last two increments leading to $c_j$ is orthogonal to $u_i$, of length greater than $4R_j$. Taking $Px$ to be a minimizer of $F$ and both coordinates in $U$ sufficiently negative gives a point outside all balls with $f(x)=0$.
+
+\subsection{Uniform curvature and PL estimates}
+Constants below are independent of $i,r$. Write $v=Y/b$, $G=b g(v)$. Then $\norm G\le\norm{g(0)}+r$, $2\widehat p f\le\norm G^2$ and
+\[
+ \nabla f=DY^*G+(2f-\ip GY)\nabla\eta .
+\]
+Since $(PO_i(\theta))^*$ is an isometry and $|2f-\ip GY|\le(\norm G/\widehat p+r)\norm G$, \eqref{e:slow} gives
+\[
+ \norm{\nabla f}\ge(1-C\varepsilon)\norm G .
+\]
+Take two derivatives in any unit direction, writing primes for these derivatives and $A_1=Y'-\eta'Y$. Directly from \eqref{e:rotate},
+\begin{align*}
+ f''={}&\nabla^2 F(v)[A_1,A_1]
+ +\ip G{Y''+2\eta'Y'-3(\eta')^2Y}\\
+ &+4(\eta')^2 f+\eta''(2f-\ip GY).
+\end{align*}
+Here $\norm{A_1}\le1+2\varepsilon$, while all terms after the Hessian are bounded in absolute value by $C\varepsilon$. This follows from \eqref{e:slow}, $\norm Y\le r$, $\norm G=O(1+r)$ and $f=O((1+r)^2)$. As $\ell<0$,
+\[
+ \ell-C\varepsilon\le f''\le1+C\varepsilon.
+\]
+These estimates also hold outside the balls. Fix $p/\widehat p<\lambda<1$, and take $\varepsilon$ small enough that
+\[
+ \lambda(1+C\varepsilon)<1,\qquad
+ \lambda(\ell-C\varepsilon)>\ell,\qquad
+ \lambda(1-C\varepsilon)^2\widehat p>p,\qquad C\varepsilon<1.
+\]
+This gives the required gradient Lipschitz bound, lower curvature and global PL inequality for $\lambda f$. Negative $\ell$ is used in the second inequality.
+
+\subsection{The unique minimizer on every search line}
+At $c_i$, formula \eqref{e:rotate} gives
+\[
+ f(c_i)=B_i^2 F(0),\qquad \nabla f(c_i)=-B_i\norm{g(0)}\,u_i .
+\]
+Check the line $c_i+\R u_i$ in three parts.
+\begin{itemize}
+ \item Inside ball $i$, $Y$ is a multiple of $e$. By \eqref{e:seed}, $f(x)\ge b^2 qF(0)>B_i^2qF(0)$ away from the center. The center value is also strictly larger.
+ \item Inside ball $i+1$, the direction $u_i$ is fixed by $O_{i+1}$. Hence $Y=0$ there on this line. The value $b^2F(0)$ has a unique minimum at $c_{i+1}$, equal to $qB_i^2F(0)$.
+ \item Outside these two balls the value is $F(0)$, strictly larger.
+\end{itemize}
+Thus $c_{i+1}$ is the unique minimum on both the line and the forward ray. Positive scaling by $\lambda$ preserves these points and ratios. This gives $q^N$ for every $N$ on a single function. Sending $q\uparrow Q$ proves part (iii) and the supremum assertion of Theorem~\ref{t:line}.
+
+The iterates and step lengths in this example are unbounded, even though the objective gaps converge geometrically to zero. Requiring a fixed search interval can exclude these examples.

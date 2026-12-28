@@ -1,0 +1,74 @@
+\section{Two-sided performance estimation}\label{ip:pep}
+Fix $0<p<1$, $0\le\ell\le p$. For an explicit first-order method with real coefficients $H_{ij}$ consider
+\begin{equation}\label{ip:method}
+ x_0=0,\qquad F(x_0)=1,\qquad x_i=x_0-\sum_{j<i}H_{ij}g_j,\qquad i=1,\ldots,N.
+\end{equation}
+We maximize $F(x_N)$ in the normalized class. The last gradient is included in the interpolation data for evaluation and does not count as a query. Projection as in Section~\ref{ip:path} shows dimension $N+1$ suffices. The supremum is a maximum by the bounds below and compactness of uniformly bounded Lipschitz paths in finite dimension.
+
+\subsection{Outer nodes and inner chords}
+Scale the time on each path to $[0,1]$. The path ending at $Y_i$ must have Lipschitz constant at most $\sqrt{2E_i/a}$ and satisfy
+\[
+ H_{ij}(s)=E_i s^2-B_j(X_i(s))\ge0 .
+\]
+Here the argument $s$ distinguishes the slack from the method coefficients. Use constant paths for zero energy and a common start for $\lambda>0$. For $k\ge1$ take the time grid $s_j=1-(j/k)^2$ for $j=0,\ldots,k$. Impose nonnegative energies and the path equations at the grid nodes, including the speed bounds between consecutive nodes. One can also add $\norm{g_i}^2\ge2aE_i$. This gives an upper bound $U_k$ by a semidefinite program in heights and a Gram matrix.
+
+For the lower bound $D_k$, on each interval $[s,t]$ of length $\Delta=t-s>0$ set $V=(X_i(t)-X_i(s))/\Delta$ and require for every supporting wall $j$
+\begin{equation}\label{ip:inner}
+ H_{ij}(s)+H_{ij}(t)\ge (E_i-\lambda\norm V^2/2)\Delta^2 .
+\end{equation}
+Under linear interpolation the slack is a quadratic. This condition says exactly that its middle degree-two Bernstein coefficient is nonnegative. With endpoint nonnegativity it proves validity on the whole chord, hence gives a global interpolant by Theorem~\ref{ip:walks}. The inner problem may be infeasible for small $k$.
+
+When $\lambda=0$ one needs only the gradient Gram matrix $G$ and, for each segment, a vector $u$ of inner products of the velocity with the gradients. Require
+\[
+ \begin{pmatrix}G&u\\u\T&2E_i/a\end{pmatrix}\succeq0.
+\]
+Indeed project a Gram realization of each velocity onto the same gradient span. Its length can only decrease. The remaining slacks depend on cumulative displacements through these inner products alone. Thus $k(N+1)$ blocks of order $N+2$ suffice, with a shared principal block.
+
+\begin{thm}\label{ip:rate}
+For every fixed table \eqref{ip:method} there is a finite constant $C$ depending only on the table and parameters such that for sufficiently large $k$,
+\[
+ \frac{U_k}{1+C/k^2}\le D_k\le\max F(x_N)\le U_k .
+\]
+Doubling $k$ gives nonincreasing upper and nondecreasing lower bounds.
+\end{thm}
+\begin{proof}
+Put $m_0=1,\ m_i=1+\sum_{j<i}|H_{ij}|m_j$ and $M=\max_i m_i^2$. Test the support of $i$ at $Y_0$. Completing the square and using $\lambda\ge0$ gives for every outer solution
+\[
+ f_i\le E_0+\norm{x_i-Y_0}^2/2
+ \le(\sqrt{f_0}+\norm{x_i-x_0}/\sqrt2)^2 .
+\]
+Thus $\sqrt{f_i}\le m_i$ and $\norm{g_i}\le\sqrt2m_i$. These bounds also imply compactness for fixed grids in Gram coordinates.
+
+Choose $\sigma\in(p,1)$ so that none of the queries or the output hits the minimizer of the scalar model $F_*(x)=\sigma x^2/2$, translating the initial point so its gap is one. This is possible since each relative iterate is a polynomial in $\sigma$ with constant term one. In these coordinates write $\rho=\sigma/(1-\sigma)>a$ and mark the scalar example's data by a superscript $*$. Let
+\[
+ q(s)=s(1-\kappa(1-s)),\qquad
+ X_i^*(s)=q(s)Y_i^*,\qquad 0<\kappa<1,\quad 1+\kappa<\sqrt{\rho/a}.
+\]
+The speed constraint holds since $E_i^*=\rho |Y_i^*|^2/2$. Using $g_j^*=\rho Y_j^*$ gives
+\[
+ H_{ij}^*(s)=E_i^*(s^2-q(s)^2)+
+ \frac{\rho-\lambda}{2}|q(s)Y_i^*-Y_j^*|^2 .
+\]
+For $0<s<1$ the first term is positive. At zero the second term is positive, and at one the first term divided by $1-s$ has positive limit. Thus $H_{ij}^*(s)\ge c(1-s)$ for some $c>0$ independent of $i,j$.
+
+Take an orthogonal sum of an outer maximizer and this example, after translating both starts to zero, scaling scalar vectors by $\sqrt C/k$ and its heights by $C/k^2$. All outer conditions persist before normalizing the combined initial value. Each slack is at least $Cc(1-s)/k^2$ and each energy at most $M(1+C/k^2)$. The graded grid has
+\[
+ (t-s)^2\le2(2-s-t)/k^2 .
+\]
+Choose $C=4M/c$ and $k^2\ge C$. This proves \eqref{ip:inner} throughout. Normalizing the initial value retains at least $U_k/(1+C/k^2)$ at the output. Nesting under doubling is immediate for the outer problem and follows from Bernstein subdivision for the inner one.
+\end{proof}
+
+\subsection{Certified examples}
+The following bounds use $p=1/2,\ell=0$. All endpoints are rounded outwards. The middle two schedules give disjoint intervals, so the order of the two steps changes the exact worst case.
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Steps & $k$ & Lower certificate & Upper certificate\\\midrule
+$4/3$ &128& $0.162978114103$ & $0.162996656105$\\
+$4/3,\ 4/3$ &128& $0.026560945595$ & $0.026567716285$\\
+$5/4,\ 29/20$ &64& $0.031107684343$ & $0.031125414371$\\
+$29/20,\ 5/4$ &64& $0.029968876187$ & $0.029996792598$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For lower certificates the checker verifies rational chord data and normalizes by the actual starting value. For upper certificates use nonnegative rational inequality multipliers and positive semidefinite rational block multipliers. The latter are checked by exact elimination. If their combination equals $\alpha f_0-f_N-\sum_r e_r z_r$ in scalar variables $z_r$, increase $\alpha$ by $\sum_r |e_r|b_r$ for valid bounds $|z_r|\le b_r$. The $m_i$ bounds suffice for energies and the gradient Gram entries. For a cumulative displacement inner product divided by $1-s$ use $2m_i m_j/\sqrt a$, replacing $1/\sqrt a$ by $\max(1,1/a)$. No numerical solver tolerance enters the certificates.

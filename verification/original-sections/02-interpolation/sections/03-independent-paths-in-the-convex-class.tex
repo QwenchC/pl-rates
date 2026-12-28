@@ -1,0 +1,71 @@
+\section{Independent paths in the convex class}\label{ip:path}
+Set $R_i=\sqrt{2E_i/a}$ whenever $E_i\ge0$.
+\begin{thm}\label{ip:walks}
+Let $0<p<1$ and $0\le\ell\le p$. Interpolation is equivalent to $E_i\ge0$ for all $i$ and the existence of paths
+\begin{equation}\label{ip:walk}
+ \begin{aligned}
+ X_i:[0,R_i]&\longrightarrow\HH,\qquad X_i(R_i)=Y_i,\qquad \lip X_i\le1,\\
+ B_j(X_i(t))&\le at^2/2\quad\text{for all }j,\ 0\le t\le R_i .
+ \end{aligned}
+\end{equation}
+For $\ell>0$ the paths must start at the same point. For $\ell=0$ they are independent, without a common-start requirement. No restriction on the sample cardinality is needed.
+\end{thm}
+\begin{proof}
+Take the family of Theorem~\ref{ip:closure}. At fixed $\tau$ take successive descendants of each sample, writing $R$ for the current radius $\sqrt{2E/a}$, $D$ for the next radius, and $l$ for the displacement norm. With $r=r_\tau$,
+\begin{align}
+ D\le\sqrt r R,\qquad l^2\le a\tau(rR^2-D^2),\qquad
+ l\le\sqrt{\frac{1+a\tau}{1+\lambda\tau}}\,(R-D),\qquad
+ l\le\sqrt{a\tau}\,R .\label{ip:rad}
+\end{align}
+The third inequality uses
+$r(R-D)^2-(1-r)(rR^2-D^2)=(D-rR)^2$.
+For $t\in[0,R_i]$ select the first point with radius at most $t+\tau$. Between two selected times the displacement is bounded by the third coefficient times the time difference, plus $\sqrt{a\tau}R_i$ for the final step crossing the lower threshold. At time $t$ each support is bounded by $a(t+\tau)^2/2$.
+
+As $\tau\downarrow0$ take a common weak cluster point of all selected positions using product compactness of bounded weakly compact balls. Norms and $B_j$ are weakly lower semicontinuous since $\lambda\ge0$. This gives \eqref{ip:walk}. For $\lambda>0$ nonnegative midpoint heights imply that two points selected at time zero have squared distance at most $4a\tau^2/\lambda$. Hence the limits have the same start.
+
+Conversely use all pairs $(X_i(t),at^2/2)$, and as successor on each path take the point at time $t/(1+a\tau)$. The speed bound gives \eqref{ip:succ} even with the stronger factor. Close under $\diamond$ by repeated finite operations. The supports are affine inequalities after subtracting $\lambda\norm Y^2/2$ from all heights. If $\lambda>0$ also preserve the support $E\ge\lambda\norm{Y-w}^2/2$ at the common start $w$. It holds initially by the speed bound and $\lambda\le a$, and implies nonnegativity after all midpoint operations. For $\lambda=0$ nonnegativity is automatic.
+
+For two current points with position difference $u$ let the successor difference be $v$. Use the midpoint of the successors as the successor of the midpoint. Relative to the averages of the two original inequalities, the left side of \eqref{ip:succ} decreases by $(\lambda\norm v^2+\norm{u-v}^2/\tau)/8$ and the right by $r_\tau\lambda\norm u^2/8$. The former is at least the latter since
+\[
+ \lambda\norm v^2+\norm{u-v}^2/\tau\ge
+ \frac{\lambda}{1+\lambda\tau}\norm u^2,\qquad r_\tau(1+\lambda\tau)\le1 .
+\]
+This proves all four closure rules.
+\end{proof}
+
+\head{Dimension reduction}
+For finite data, orthogonal projection onto the span of all $x_i,g_i$ can only improve the constraints. Hence feasibility in any extension of that span is equivalent to feasibility in the span. When $\ell=0$ one can instead project each displacement $X_i(t)-Y_i$ onto the span of the gradients alone.
+
+\subsection{A finite-grid dual for affine supports}\label{ip:griddual}
+When $\lambda=0$, fix $i$ and any finite grid $0\le t_1<\cdots<t_b\le R_i$, with $t_{b+1}=R_i$. For finitely supported weights $c_{kj}\ge0$ a necessary condition is
+\begin{equation}\label{ip:dual}
+ \sum_{k,j}c_{kj}(B_j(Y_i)-at_k^2/2)
+ \le\sum_{k=1}^b(t_{k+1}-t_k)
+ \left\|\sum_{h\le k,j} c_{hj}g_j\right\|.
+\end{equation}
+Indeed each reverse displacement can be chosen independently in its speed ball. Maximizing the corresponding weighted linear functional gives the right side. Conversely the set of attainable inner products for a finite number of walls is compact and convex. Separation from the prescribed orthant gives exactly these inequalities. By weak compactness, feasibility on all finite grids and finite wall sets suffices for \eqref{ip:walk}. The endpoint is still tested if $R_i=0$.
+
+\subsection{A necessary path for negative curvature}\label{ip:negative}
+For $\lambda<0$, \eqref{ip:walk} remains necessary. In finite dimensions use the first half of the path proof with strong compactness. For general Hilbert spaces we give an argument using the actual successors constructed in Theorem~\ref{ip:closure}.
+
+Write $Y_{n+1}=Y_n-\tau v_{n+1}$ where $v_{n+1}$ is a lower supporting slope of $e$ with curvature $\lambda$ at $Y_{n+1}$. Use step size $\tau$, starting from the given $Y_i$, and index the start locally by zero. The support gives
+\[
+ \sum_{n\ge0}\tau(1+\lambda\tau/2)\norm{v_{n+1}}^2\le E_i .
+\]
+Let $P_\tau$ be the linear interpolant at times $n\tau$, $Z_\tau$ the right endpoint step function and $-V_\tau$ the velocity. Add the lower supports for two discretizations, and use $\norm{P_\tau-Z_\tau}\le\tau\norm{V_\tau}$. Almost everywhere,
+\begin{align*}
+ \frac12\frac{\dd}{\dd t}\norm{P_\tau-P_\sigma}^2
+ &\le|\lambda|\norm{Z_\tau-Z_\sigma}^2\\
+ &\quad+(\tau\norm{V_\tau}+\sigma\norm{V_\sigma})
+                (\norm{V_\tau}+\norm{V_\sigma}).
+\end{align*}
+The square-integral bounds and Gronwall's inequality make $P_\tau$ uniformly Cauchy on every bounded time interval. The tail length is bounded by \eqref{ip:rad} since $r_\tau=1-a\tau+O(\tau^2)$ and after time $S$ the remaining radius is at most $R_i\exp(-a S/4)$ for small $\tau$. Thus the points selected by radius thresholds are relatively compact in norm as $\tau\downarrow0$. Take a diagonal subsequence at a countable dense set of times for each sample and extend continuously.
+
+\head{A sufficient check on contact faces}
+We will use one special construction with $\lambda=-m_0<0$. Take the closed convex hull of a compact finite-dimensional generating curve in the coordinates $(Y,E+m_0\norm Y^2/2)$, and extend upwards. Suppose it meets the support and nonnegativity requirements. For any supporting slope $P$ of this hull, suppose some contact generator $(Y_b,E_b)$ of highest original energy satisfies
+\begin{equation}\label{ip:mixneg}
+ 2(E_b-E_j)\ge m_0\norm{Y_b-Y_j}^2
+\end{equation}
+for the other contact generators. Then PL holds on the contact face provided it holds at the generators for this slope. Indeed $g_b=P-m_0Y_b$ has
+$\ip{g_b}{Y_b-Y_j}=E_b-E_j-m_0\norm{Y_b-Y_j}^2/2\ge0$.
+At a convex combination $Y$ the restored height is at most $E_b$ by the variance identity, while $\norm{P-m_0Y}\ge\norm{g_b}$. For a curve with energy $at^2/2$ and speed at most one, comparing with an earlier time gives $\norm{g_b}\ge at$ at each positive-time contact. At zero time PL is automatic. Since the minimizer in the reconstruction selects a supporting slope, this proves the needed PL check on such faces.

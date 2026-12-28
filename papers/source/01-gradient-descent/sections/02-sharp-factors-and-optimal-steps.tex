@@ -1,0 +1,108 @@
+\section{Sharp factors and optimal steps}\label{s:formula}
+Write $\amp(h)$ for the amplitude and $\rate(p,\ell,h)=\amp(h)^2$ for the one-step ratio of function gaps. When $p=1$ or $\ell=p$, put
+\[
+ \amp(h)=\max\{|1-ph|,|1-h|\}.
+\]
+For the main case $0<p<1$ and $-1\le\ell<p$ use the following parameters throughout,
+\begin{equation}\label{e:parameters}
+ a=\frac p{1-p},\quad m=\frac{-\ell}{1-\ell},\quad n=1-m,\quad
+ A=a+m,\quad b=\frac Aa,\quad K=\sqrt b.
+\end{equation}
+Thus $-a<m\le1/2$, $A>0$ and $n\ge1/2$. All inverse tangents take principal values. Set $M(u)=\sqrt{1+u^2}$, $J(u)=\arctan u-u/(1+u^2)$ and
+\begin{align}
+ \alpha(v,z)&=\arctan z+K\big(\arctan(v/K)-\arctan(z/K)\big),\notag\\
+ t(v,z)&=(v+mz)/n,\qquad \rho(v,z)=\sqrt{(b+z^2)/(b+v^2)},\label{e:coordinates}\\
+ \Phi(v,z)&=
+ \begin{cases}
+ \big(\alpha(v,z)-\arctan t(v,z)\big)/m,& m\ne0,\\[2pt]
+ (J(v)-J(z))/(2a)-(v+z)/(1+v^2),&m=0 .
+ \end{cases}\label{e:Phi}
+\end{align}
+For each $z\ge0$ take the unique root $v=v(z)>z$ of $\Phi(v,z)=0$. At $z=0$ this prescription excludes a zero root. In the next formula evaluate $t,\rho$ at $(v(z),z)$. Define $r(z)=\rho$ and
+\begin{equation}\label{e:D}
+ D(z)=
+ \begin{cases}
+ \big(n\rho M(t)/M(z)-1\big)/m,&m\ne0,\\[2pt]
+ \displaystyle\frac{1/M(z)^2-1/M(v)^2}{2a}+\frac{zv-1}{1+v^2},&m=0 .
+ \end{cases}
+\end{equation}
+
+A second, shorter branch uses $z=0$ and $0<v\le v(0)$. With $\rho,\alpha$ now evaluated at $(v,0)$ put
+\begin{equation}\label{e:short}
+\begin{array}{c|cc}
+  &m\ne0&m=0\\ \hline
+ d_{\rm s}(v)&\displaystyle\frac{\rho v/\sin\alpha-1}{m}
+ &\displaystyle\frac{1-\arctan(v)/v}{2a}\\[5pt]
+ P_{\rm s}(v)&\displaystyle\frac{\rho(1-v\cot\alpha)}m
+ &\displaystyle\frac{M(v)J(v)}{2av}
+\end{array}
+\qquad r_{\rm s}(v)=\frac{\rho+aP_{\rm s}(v)}{1+a}.
+\end{equation}
+The continuous endpoint values are $d_{\rm s}(0)=0$ and $r_{\rm s}(0)=1-p$.
+
+\begin{thm}[The exact constant-step rate]\label{t:fixed}
+Let $q_\infty$ be the positive root of
+\[
+ 1-(1+a-m)q-Aq^2=0,\qquad h_0=1+D(0),\qquad h_1=1+q_\infty .
+\]
+For the main case, $1<h_0<h_1<2$, and the amplitude for any real $h$ is
+\begin{equation}\label{e:factor}
+ \amp(h)=
+ \begin{cases}
+ 1-h,&h\le0,\\
+ 1-ph,&0<h\le 1,\\
+ r_{\rm s}(v),\quad d_{\rm s}(v)=h-1,&1<h<h_0,\\
+ r(z),\quad D(z)=h-1,&h_0\le h<h_1,\\
+ h-1,&h\ge h_1 .
+ \end{cases}
+\end{equation}
+Both inversions in \eqref{e:factor} are strictly monotone. In all cases, including the endpoints $p=1$ and $\ell=p$, the supremum in \eqref{e:target} equals $\amp(h)^{2N}$. For fixed $p,\ell,h$ a single planar function with a single starting point attains the bound simultaneously for every $N$.
+\end{thm}
+
+\begin{thm}[Comparison and the unique optimum]\label{t:best}
+In the main case, $\amp(h)>\max\{|1-ph|,|1-h|\}$ holds precisely on $(1,h_1)$. Outside this interval there is equality. The best constant step is independent of $N$. It is $H=1+D(z_*)$, with one-step factor $Q=r(z_*)^2$, where $z_*$ is the unique solution of
+\begin{equation}\label{e:star}
+ 0<z_*<1,\quad n/z_*-mz_*>z_*,\qquad
+ \Phi(n/z_*-mz_*,z_*)=0.
+\end{equation}
+More generally, $\amp$ is convex on $\R$ and strictly convex on $[1,h_1]$, and $\rate$ is strictly convex on $\R$. For $\ell=p$ the optimum is $H=2/(1+p)$ and $Q=((1-p)/(1+p))^2$. For $p=1$ this last formula applies throughout.
+\end{thm}
+
+\head{Two specializations}
+For $\ell=-1$ one has $m=n=1/2$ and
+\[
+ h_1=\frac12+\sqrt{\frac14+\frac{2(1-p)}{1+p}}<2-p.
+\]
+For $\ell=0$, equation \eqref{e:star} simplifies to
+\begin{equation}\label{e:cvx}
+ \arctan z_*+a z_*=\pi/4,\qquad
+ H=1+\frac{1-z_*^2}{2a(1+z_*^2)},\qquad Q=z_*^2 .
+\end{equation}
+At $p=1/2$ the following values are rounded to eight decimals.
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Lower curvature $\ell$ & $h_0$ & $H$ & $Q$ & $h_1$\\
+\midrule
+$-1$ & 1.25209356 & 1.32358828 & 0.18249316 & 1.45742711\\
+$0$ & 1.23777460 & 1.36050415 & 0.16210945 & 1.41421356\\
+$19/119$ & 1.23253930 & 1.36600846 & 0.15297660 & 1.39802567\\
+$1/2$ & \multicolumn{1}{r}{--} & 1.33333333 & 0.11111111 & \multicolumn{1}{r}{--}\\
+\bottomrule
+\end{tabular}
+\end{center}
+The worst ratio at a fixed step is nonincreasing in $\ell$ by inclusion of classes. The optimal step need not be monotone. The last three entries for $H$ prove this with a margin much larger than the certified rounding error.
+
+\subsection{Reading the rate as a statement about horizons}
+Theorems~\ref{t:fixed} and~\ref{t:best} distinguish the size of the gap from its dependence on time. For instance, at $p=1/2$, $\ell=-1$ and $h=4/3$, raising the one-step enclosure in Section~\ref{s:intro} to the fifth power gives
+\[
+ 0.00020278996045953157
+ < \sup\frac{f(x_5)-f_*}{f(x_0)-f_*}
+ < 0.00020278996045953158 .
+\]
+The calculation by itself would give only an upper estimate if the input were a sharp \emph{one-step} inequality. The reverse estimate follows because the lower construction realizes all five single-step equalities on the same objective. This is the feature that will cease to be automatic when steps are allowed to vary.
+
+The proof of the upper estimate requires no information about future iterates. The proof of the lower estimate has to preserve an entire family of supporting inequalities when one passes from a single arc to an infinite sequence. We separate these two uses of the geometry.
+
+\head{Organization of the proof}
+Section~\ref{s:flow} converts the global PL inequality into a path constraint. Section~\ref{s:comparison} obtains an upper bound from a comparison arc, allowing a different initial gradient length on the arc. Section~\ref{s:calculus} solves the scalar conditions. Section~\ref{s:construction} proves attainability on the plane. The remaining sections study regularity, equality, line search, step sequences and gradient corrections.

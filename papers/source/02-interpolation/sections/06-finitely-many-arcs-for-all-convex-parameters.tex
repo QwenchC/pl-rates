@@ -1,0 +1,126 @@
+\section{Finitely many arcs for all convex parameters}\label{ip:finite}
+We now eliminate the unknown paths. The main difficulty is the number of possible switches between supporting constraints. We bound it without assuming isolated contacts or independent gradients. The proof uses length minimization to obtain a unit speed representation. Section~\ref{ip:affine} gives a second proof for affine supports using a smooth finite-dimensional dual.
+
+\subsection{The finite test}
+Fix $a>\lambda\ge0$. On a finite-dimensional space of dimension $d$ take $m$ walls
+\[
+ B_j(X)=\lambda\norm X^2/2+\ip{c_j}X+d_j,\qquad 1\le j\le m .
+\]
+For interpolation use $c_j=g_j-\lambda Y_j$ and $d_j=E_j-\ip{g_j}{Y_j}+\lambda\norm{Y_j}^2/2$. Fix the endpoints and a duration $T$. We ask whether there is a 1-Lipschitz path such that
+\begin{equation}\label{ip:wall}
+ B_j(X(t))\le at^2/2\qquad(0\le t\le T,\ 1\le j\le m).
+\end{equation}
+For use with Theorem~\ref{ip:walks}, quantify the as yet unspecified starting points, using a common one for positive lower curvature.
+
+\begin{thm}\label{ip:finiteall}
+Put $M=\sum_{k=1}^{\min(d,m)}\binom mk$. If the system is feasible, a feasible path exists with at most $2^{M+1}+1$ pieces. It may first wait at its initial position and then travel along a straight line at unit speed. Every subsequent piece is a unit speed line or one of the following unit speed arcs. Times are absolute throughout, and the pieces join continuously.
+\begin{enumerate}[label=(\roman*)]
+\item If $\lambda>0$, choose $D>0$, a vector $c$ and an orthonormal pair $u,v$. With $K=\sqrt{(a-\lambda)/a}$ and $u_\theta,v_\theta$ as in Section~\ref{ip:anchor}, take
+\begin{equation}\label{ip:circle}
+ t=\sqrt{\frac{D}{a(a-\lambda)}}\sin\theta,\qquad
+ X(t)=\frac{\sqrt D}{\lambda}
+ \left(\cos\theta\,u_\theta+\frac{\sin\theta}{K}v_\theta\right)-\frac{c}{\lambda}
+ \quad(0\le\theta\le\pi/2).
+\end{equation}
+Here $X'=v_\theta$. The velocity travels along a circle.
+\item If $\lambda=0$, choose $D>0$ and an orthonormal pair $u,v$, and integrate
+\begin{equation}\label{ip:aform}
+ X'(t)=\frac{at}{\sqrt D}u+\sqrt{1-a^2t^2/D}\,v,\qquad 0\le at\le\sqrt D.
+\end{equation}
+\end{enumerate}
+Consequently \eqref{ip:wall} can be tested using finitely many real variables, field operations, order comparisons and restricted trigonometric functions.
+\end{thm}
+
+The last assertion follows directly from the formulas. On a straight path or during a wait the constraints are quadratic in $t$. On \eqref{ip:circle}, $\norm{\lambda X+c}^2=D+\lambda a t^2$, so the slack derivative for wall $j$ is $\ip{c-c_j}{v_\theta}$. Unless identically zero it has at most one interior zero and the corresponding direction is orthogonal to a fixed vector. For \eqref{ip:aform} use the elementary primitive of $\sqrt{1-s^2}$ as in Theorem~\ref{ip:closed}. Each slack derivative is a linear combination of $t$ and $\sqrt{1-a^2t^2/D}$ with the same zero count. Test the endpoints and the possible internal critical point. All trigonometric evaluations use bounded arguments. Alternatively one can quantify one scalar time on each piece.
+
+\subsection{Minimize length and record the wall multipliers}
+If the endpoint distance equals $T$ only a line is possible, including the case $T=0$. Otherwise fix $\delta>0$ and relax the right sides in \eqref{ip:wall} by $\delta$. Among paths satisfying these relaxed inequalities and the original endpoints and speed bound, minimize
+\[
+ \int_0^T\norm{v(t)}\,\dd t,\qquad X(t)=X(0)+\int_0^t v(r)\,\dd r .
+\]
+Here and in the proof $v$ denotes velocity. A minimizer exists. The velocity ball is weakly compact in $L^2$, the integrated paths converge uniformly under weak convergence on that ball and length is weakly lower semicontinuous. A small convex combination of the original feasible path with the constant speed chord gives strict feasibility of all relaxed walls and the speed bound.
+
+There are nonnegative finite Borel measures $\mu_j$ supported on the respective contact sets
+\[
+ G_j(t)=B_j(X(t))-at^2/2-\delta=0 ,
+\]
+and a vector $U$ of bounded variation satisfying
+\begin{equation}\label{ip:costate}
+ \dd U=\sum_j N_j\,\dd\mu_j,\quad N_j=\lambda X+c_j,\qquad
+ v\in\partial\psi(U)\ \text{a.e.},\qquad \psi(U)=(\norm U-1)_+ .
+\end{equation}
+For details, collect for all speeds in the ball the terminal displacement error, the $m$ functions $G_j$ and the length. Extend upwards in the last two groups of coordinates in $\R^d\times C([0,T])^m\times\R$. This is a closed convex set by the compactness and convexity just used. It has interior since the strict trajectory allows small terminal perturbations. Support the set at zero terminal error, zero wall coordinates and minimum length. The wall and length coefficients are nonnegative. If the length coefficient were zero, the strict feasible path would force all wall coefficients to vanish, and terminal perturbations would force the remaining coefficient to vanish too. Normalize the length coefficient to one. Represent the positive functionals by measures. Complementarity gives the stated support. Linearizing the smooth terms of the Lagrangian at the minimizing path preserves its minimality by convexity and the directional derivative test. With terminal multiplier $\xi$, Fubini's theorem gives
+\[
+ U(t)=-\xi-\sum_j\int_{(t,T]}N_j\,\dd\mu_j .
+\]
+Pointwise minimization of $\norm v-\ip Uv$ over the unit ball gives \eqref{ip:costate}.
+
+\subsection{Jumps and possible waiting}
+Use the increasing variable $s=t+\sum_j\mu_j([0,t])$ and fill each jump linearly in all masses and in $U$. Then $t$ and the accumulated masses $\beta_j$ are 1-Lipschitz nondecreasing functions with sum $s$. The functions $X,U,\psi(U)$ are Lipschitz in $s$. A dot denotes differentiation in this variable. Put $\sigma=\sum_j\dot\beta_j$. We claim
+\begin{equation}\label{ip:chain}
+ \dot U=\sum_j N_j\dot\beta_j,\qquad
+ \frac{\dd}{\dd s}\psi(U)=at\,\sigma\qquad\text{a.e.}
+\end{equation}
+The first identity follows by substitution into the integral, with $X$ constant during a filled jump. For the second, note that the endpoints have no mass by strict slack there. At any internal contact the left and right secant velocity limits, along arbitrary convergent subsequences, satisfy
+\[
+ \ip{N_j}{v_-}\ge at\ge\ip{N_j}{v_+}.
+\]
+They belong respectively to $\partial\psi(U_-)$ and $\partial\psi(U_+)$. Indeed a secant is a local average of the velocities. The subdifferential here has closed graph, convex values and is contained in the unit ball. Hence its values near a one-sided limit lie in any prescribed neighborhood of its value at that limit.
+
+For a jump of total mass $\Delta\beta$, multiply the inequalities by the atom masses and add. The subgradient inequalities give
+\[
+ at\Delta\beta\le\ip{v_-}{\Delta U}
+ \le\psi(U_+)-\psi(U_-)
+ \le\ip{v_+}{\Delta U}\le at\Delta\beta .
+\]
+Equality throughout makes $\psi$ affine on the filled segment. Away from jumps, $\dot\beta_j>0$ can occur only at a contact up to a null set. At simultaneous differentiability of $U,\psi(U)$ in $s$, the derivative of $\psi(U)$ equals $\ip{v_*}{\dot U}$ for every $v_*\in\partial\psi(U)$ by the two-sided subgradient inequality. Testing the two secant limits gives \eqref{ip:chain}, including on singular continuous mass.
+
+Thus $\psi(U)$ is nondecreasing. On its initial zero interval, \eqref{ip:chain} forces all masses constant and $U$ constant. The path is stationary or travels along a fixed direction at speeds in $[0,1]$. Postpone its motion as long as possible and then use unit speed. This change preserves feasibility because each position is visited no earlier and the walls relax with time. This accounts for the first two possible pieces.
+
+On the remaining open interval $L=\norm U=1+\psi(U)>1$ and $v=U/L$. At jumps with both endpoints in this regime the equality above and equality in the triangle inequality force the same direction on both sides. The normalized direction is therefore continuous in original time with $X'=v$. Statements at the outer endpoints will follow from continuity of $X$.
+
+\subsection{A finite list of effective normals}
+Whenever $\sigma>0$ put $I=\{j:\dot\beta_j>0\}$ and use the weights $\dot\beta_j/\sigma$ to average $c_j,d_j,N_j,B_j$ over $I$, denoting the results by subscript $I$. At every contact $\ip{N_j}U=at L$ in this regime. An absolutely continuous scalar function has derivative zero almost everywhere on its zero set. Differentiating this equality on the active sets and using \eqref{ip:chain} shows that almost everywhere with $\sigma>0$,
+\begin{equation}\label{ip:forced}
+ (a-\lambda)L\dot t=(\ip{N_j}{N_I}-a^2t^2)\sigma\qquad(j\in I).
+\end{equation}
+Hence $\ip{c_j-c_k}{N_I}=0$. Since the values of the walls agree at $X$, this yields
+\[
+ c_I\in\aff\{c_j:j\in I\},\qquad
+ \ip{c_j-c_k}{c_I}=\lambda(d_j-d_k)\quad(j,k\in I).
+\]
+These equations determine $c_I$ uniquely. The difference of two solutions would be in the span of the differences and its orthogonal complement. The value $d_I$ is unique too, since $d_j-d_k=-\ip{c_j-c_k}X$. Thus the possible pairs $(c_I,d_I)$ form a finite list independent of the weights. All active normals have the same projection $at$ on $v$. Their affine dimension is at most $d-1$. By convex combination reduction at most $d$ affinely independent indices suffice to produce this same pair. The reduced subset satisfies the same normal equations. There are at most $M$ possible pairs.
+
+For any fixed such pair write
+\begin{align*}
+ D_I&=\norm{c_I}^2-2\lambda(d_I-\delta),&
+ G_I&=B_I(X)-at^2/2-\delta,\\
+ N_I&=\lambda X+c_I,&
+ Z_I&=\ip{N_I}U-atL=L G_I'(t).
+\end{align*}
+Then $G_I\le0$ and $\norm{N_I}^2=D_I+\lambda at^2+2\lambda G_I$. If the current pair is $J$ with $\sigma>0$, then $G_J=0$. Average \eqref{ip:forced} to get
+\begin{equation}\label{ip:lambda}
+ (a-\lambda)L\dot t=(D_J-a(a-\lambda)t^2)\sigma .
+\end{equation}
+Differentiate $Z_I$ and substitute $2\ip{N_I}{N_J}=\norm{N_I}^2+\norm{N_J}^2-\norm{c_I-c_J}^2$. We obtain the comparison
+\begin{equation}\label{ip:compare}
+ \dot Z_I=
+ \begin{cases}
+ \big(\lambda G_I+(D_I-D_J-\norm{c_I-c_J}^2)/2\big)\sigma,&\sigma>0,\\
+ -(a-\lambda)L\dot t,&\sigma=0 .
+ \end{cases}
+\end{equation}
+
+\subsection{No gap for a smallest parameter}
+On any open subinterval of the completed time interval, count only pairs that occur on a set of positive measure. Let their count be $k$. If $k=0$, $U$ is constant, giving a straight segment or a single point in physical time. Otherwise select a pair $I$ with smallest $D_I$. By \eqref{ip:compare}, $Z_I$ is nonincreasing. Since $\dot G_I=\dot t Z_I/L$, the nonpositive function $G_I$ first does not decrease and then does not increase. Its zero set is an interval containing almost every occurrence of $I$.
+
+If this interval has zero physical duration, ignore it. Otherwise at every interior physical time in it, $Z_I=0$ by the continuous velocity. Equation \eqref{ip:compare} then requires $\sigma>0$ almost everywhere there, and $c_J=c_I,\ D_J=D_I$. Contact gives $d_J=d_I$ as well. Thus a single effective normal controls the entire positive-duration part. On each of the two sides at least one pair has disappeared. The piece count satisfies $P(0)=1$, $P(k)\le1+2P(k-1)$, giving $P(M)\le2^{M+1}-1$. Include the two possible initial pieces.
+
+On a positive-duration contact interval $D=D_I\ge a(a-\lambda)t^2$. The inequality is strict on its interior. On compact interior intervals \eqref{ip:lambda} bounds $\sigma$ by a constant times $\dot t$. Hence $U$ is locally absolutely continuous in physical time, and
+\begin{equation}\label{ip:ode}
+ X'=v,\qquad v'=\frac{a-\lambda}{D-a(a-\lambda)t^2}
+                  (\lambda X+c_I-atv),\qquad \ip{\lambda X+c_I}v=at.
+\end{equation}
+The vector $\lambda X+c_I-atv$ is orthogonal to $v$ with norm $\sqrt{D-a(a-\lambda)t^2}$. When $\lambda>0$, normalize these two vectors at an interior point to get $u_\theta,v_\theta$, then undo the rotation. Direct differentiation gives \eqref{ip:circle} with the correct data, so uniqueness in the linear equation \eqref{ip:ode} proves the representation. When $\lambda=0$ use $u=c_I/\sqrt D$ and normalize the component of velocity orthogonal to $u$ to obtain \eqref{ip:aform}. All formulas extend to endpoints by continuity.
+
+Finally let $\delta\downarrow0$. The number and types of pieces can be fixed along a subsequence. Times and positions are bounded, directions lie on finite-dimensional spheres, and $c_I,d_I$ come from a fixed finite list. On any limiting arc of positive duration $D\ge a(a-\lambda)t_{\rm end}^2>0$. The formulas therefore pass continuously to the limit. Drop pieces of zero duration and recover a feasible path for the original constraints. Conversely any concatenation satisfying the finite tests is a feasible path. This completes the proof of Theorem~\ref{ip:finiteall}.\hfill$\square$

@@ -1,0 +1,44 @@
+\section{Optimality and strictness}\label{sec:opt}
+We derive the simple geometric criterion in Proposition~\ref{prop:mon}. The calculation uses only the comparison data of Section~\ref{sec:contact}.
+
+\begin{prop}[Derivative of the inverse amplitude]\label{prop:der}
+On each open branch
+\[
+ 2E\,\frac{\dd L_0}{\dd\beta}=1-Y^2,\qquad L_0=D^{-1}.
+\]
+In particular, for $\ell<p<1$ the true amplitude strictly exceeds both outer quadratic examples at every interior inverse step.
+\end{prop}
+\begin{proof}
+Use the relative coordinates $x=(1,Y)$ and the data $Z,g$ of \eqref{eq:contact}. Denote a parameter variation by $\delta$ and the prescribed scalar value along the curve by $F$. Use a fixed parameter interval on each piece, multiplying $l,u$ by the appropriate positive time scales. The transfer and all open-branch data depend smoothly on $\beta$ by \eqref{eq:transder} and the strict derivative signs.
+On the arc the two identities
+\[
+ 2pF=\norm g^2,\qquad
+ F-E=\ip g Z-\hh\ip{\matM Z}{Z}
+\]
+give $\ip g{\delta g}=p\delta F$ and
+$\ip{\delta g}{Z}=\delta F-\delta E-\ip{g-\matM Z}{\delta Z}$.
+Using $F'=\ip g{Z'}$, \eqref{eq:motion} and $(Kg)'=Ku(\matM Z-g)$ gives
+\[
+ [K(\delta F-\delta E-\ip g{\delta Z})]'=Kpl\,\delta E .
+\]
+This follows by first varying $F'=\ip g{Z'}$ and then substituting $Z'=lg+uZ$ in the term $\ip{\delta g}{Z'}$. The same identity holds along the straight segment, since $u=0$ there.
+
+The initial expression inside the derivative is $k_0(1,-mY)\cdot\delta g_0$. At a singular end use $K\ip{\delta(g-\matM Z)}{Z}$ and its limit. The terminal expression is
+$\delta F_x-\delta E-\ip{g_x}{\delta x}$.
+On the radial branch this uses $Z_e=\rho x$ and the homogeneous support continuation with $K_e=1/\rho$.
+After integration, \eqref{eq:constant} gives
+\[
+ \delta F_x=(L_0^2-p\lambda_0)\delta E+
+ L_0 bY\,\delta Y+k_0[(1-mY^2)\delta\beta-mbY\,\delta Y].
+\]
+Use $p\lambda_0\delta E=\lambda_0\ip{g_0}{\delta g_0}$ and \eqref{eq:L}. This simplifies to
+$\delta F_x=L_0^2\delta E+L_0(1-Y^2)\delta\beta$. Compare with $F_x=L_0^2 E$ to get the formula.
+
+For strictness, first compare with the increasing inverse amplitude $\beta/a$ of the high quadratic. We have
+\[
+ 2E\ge a^2+\frac{b^2Y^2}{p}
+\]
+since $2pE=a^2+b^2Y^2-H\nu_z\alpha^2$ and $\nu_z\alpha^2\le a^2$. For $\ell<0$ the latter follows from $(a/\alpha)^2=(1+q/h_0)^2\ge 1-\ell q$, using $d=b-\ell\alpha>-\ell\alpha$; for $\ell\ge0$ it is immediate. Thus $L_0'<1/a^2$. Also $L_0'>-p/b^2$ by the same bound. Compare at $\beta_-$ for the first inequality and at $\beta_+$ for the second. The inverse amplitude in the middle lies strictly below both $\beta/a$ and $1+p/b$. The argument passes through the join by continuity.
+\end{proof}
+
+Since $Y$ increases continuously from 0 to infinity with $\beta$, the inverse amplitude first increases and then decreases. The outer ranges continue these strict monotonicities, and maximizing $L_0$ is equivalent to minimizing $D^{2N}$. This proves Proposition~\ref{prop:mon}. For the endpoint parameters, the two elementary pieces give the stated optimum directly.

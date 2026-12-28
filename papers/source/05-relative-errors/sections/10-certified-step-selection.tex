@@ -1,0 +1,53 @@
+\section{Certified step selection}\label{sec:certified}
+The scalar inversions above describe exact real numbers. A certificate for a numerical choice of step must also account for truncating the step itself. We give a way to do this using a nearby contact arc. The construction uses the two displacement parameters of Section~\ref{sec:best}.
+
+\subsection{Transferring a value to a nearby step}
+For any real $h,s$ and nonnegative $w,u$, one has
+\begin{equation}\label{eq:transfer}
+ \left|\sqrt{T_0(h,w)}-\sqrt{T_0(s,u)}\right|\le |h-s|+|w-u|.
+\end{equation}
+Indeed \eqref{eq:basic} and smoothness imply $\norm{g(x)}\le\sqrt{2F(x)}$ and
+$\sqrt{2F(y+v)}\le\sqrt{2F(y)}+\norm v$. Write the two feasible outputs as
+$x-hg(x)+w\norm{g(x)}q$ and $x-sg(x)+u\norm{g(x)}q$ using the same vector $\norm q\le1$.
+Their distance is bounded by the right side of \eqref{eq:transfer} times $\norm{g(x)}$.
+Divide the inequality for the square roots by $\sqrt{2F(x)}$, take suprema, and exchange the two pairs of parameters.
+
+For interior parameters choose rational $0\le z<v$ in Section~\ref{sec:arc}.
+Use the arc quantities there and check $0<\alpha<\pi/2$, $s=1+d>1$ and
+$0<P_c<\rho<1$. These inequalities place the endpoint before $v_0(z)$.
+Indeed, for $m\ne0$,
+\[
+ P_c-\rho=\rho\,\frac{(1-m)\tan\alpha-v-mz}{m(\tan\alpha+z)},
+\]
+which has the sign of $\Phi(z,v)$ in \eqref{eq:phi}. For $m=0$ the difference is $\Phi(z,v)/\sin\theta$. Theorem~\ref{thm:direct} now supplies a nearby exact pair with $T_0(s,u)=r_0^2$. For $z>0$ use $u=\rho-P_c$ and $r_0=\rho$. For $z=0$ any $0\le u\le\rho-P_c$ works, with $r_0=(1-p)\rho+p(P_c+u)$. In particular $u$ can be chosen as close as possible to $es$. The required fixed-step enclosure follows by setting $w=|h|e$ in \eqref{eq:transfer}.
+
+\subsection{Enclosing the minimizer and its loss}
+Fix $e<1$. For a checked pair $(s,u)$ write $C=\cos\theta$ and use the energy parameter $\eta$ in \eqref{eq:energyno}. Define
+\[
+ \begin{aligned}
+ \Delta&=es-u,& b_0&=(e-C)(r_0+p\Delta),& D_0&=1+e^2-2eC,\\
+ U&=(r_0+|\Delta|)^2,&
+ A_0&=r_0^2+2\eta r_0\Delta+p\eta\Delta^2-\frac{\eta b_0^2}{pD_0}.
+ \end{aligned}
+\]
+Here $D_0\ge(1-e)^2>0$. Substitution of $\Delta h=t$ and $\Delta w=\Delta+et$ in \eqref{eq:joint} and completion of the square give, for $s+t\ge0$,
+\[
+ T_0(s+t,e(s+t))\ge A_0+p\eta D_0\left(t+\frac{b_0}{pD_0}\right)^2 .
+\]
+On the other hand \eqref{eq:transfer} gives $T_0(s,es)\le U$.
+Thus the optimal step $H$ and ratio $Q$ satisfy
+\begin{equation}\label{eq:tunecheck}
+ \max(0,A_0)\le Q\le U,\qquad
+ \left|H-\left(s-\frac{b_0}{pD_0}\right)\right|
+ \le\sqrt{\frac{U-A_0}{p\eta D_0}} .
+\end{equation}
+If the implemented step is a finite decimal $\bar h>0$ and $|\bar h-H|\le d_0$, the $N$-step ratio is at most
+$(\sqrt U+(1+e)d_0)^{2N}$. This estimate accounts for the step truncation. Errors in computing the updates must separately satisfy the oracle model.
+
+\head{Integer certificate}
+The script \code{src/certify.py} proposes a pair and recomputes the enclosures by outward rounding. Division across zero is rejected. Square roots use integer comparisons. Elementary functions use interval range reduction and series with an enclosed remainder. A saved certificate can be rechecked without the high-precision library used to propose the pair.
+\begin{quote}\small\ttfamily
+python -B src/certify.py --p 1/2 --error 1/10 --h opt --out trial.json\\
+python -I -S -B src/certify.py --check trial.json
+\end{quote}
+The checker reads the input parameters from the file. Exact rational exterior cases are handled separately. The integer implementation is independent of the Lean verification of the fixed-step identity.

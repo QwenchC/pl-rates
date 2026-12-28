@@ -1,0 +1,31 @@
+\section{Introduction}
+How much is private randomness worth when an algorithm has only a few opportunities to observe the objective? On the smooth convex class with a global Polyak--{\L}ojasiewicz (PL) inequality, the leading improvement at a large condition number is the same for deterministic and randomized algorithms. The distinction first appears in the next term. A second question is whether this difference survives errors in the gradient readings.
+
+We fix the number $N$ of calls, set $p=\mu/L$, and let $p$ decrease to zero. We measure the output gap divided by the initial gap. The algorithm knows the smoothness and PL parameters and the initial and optimal values. It may choose any query position based on the replies available to it, then return an arbitrary point. In a randomized run the objective is fixed before the seed is drawn. We take the worst case over finite dimensions, allowing the algorithm to depend on dimension.
+
+\subsection{The scales of the problem}
+Write $W_N=N-1+\sqrt2$. Subtract the common reference value $1-2W_N^2p$ from each minimax loss. The table describes the remainder. In the last four rows $N=2$, and $\calC,\calL$ are positive constants defined in Section~\ref{part:noise}.
+\begin{center}\small
+\renewcommand{\arraystretch}{1.13}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Information and budget & Remainder & Result\\
+\midrule
+Deterministic, fixed $N$ & $4W_N^2 Bp^{3/2}+O_N(p^2)$ & Theorem~\ref{dt:det}\\
+Randomized, fixed $N$ & $o_N(p^{3/2})$ & Theorem~\ref{dt:rand}\\
+Two seed values & $37.23498\ldots\,p^{5/3}+O(p^2)$ & Theorem~\ref{ra:three}\\
+Unrestricted seed & $\calC p^{5/3}+O(p^2)$ & Theorem~\ref{ra:main}\\
+Error $\ve=c p^{2/3}$ & $\HH(c)p^{5/3}+o(p^{5/3})$ & Theorem~\ref{theorem}\\
+Error $\ve=b\sqrt p$, $b>0$ & $b\calL p^{3/2}+o(p^{3/2})$ & Corollary~\ref{compare}\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here $B$ is given by \eqref{dt:W}. The first four rows use exact replies. In the last two, function values remain exact and the relative gradient error may depend on the observed history. The constants $b,c$ are fixed. The two scales differ because the randomized correction itself is smaller than the gap between the deterministic and randomized values.
+
+\subsection{Why the same objective matters}
+A fixed table can be tested against a single trajectory of function values and gradients. A randomized method creates potential trajectories that share a prefix. Testing those trajectories separately would give the adversary the ability to choose the objective after seeing the seed. The upper bounds below instead use inequalities between points belonging to different possible trajectories. The lower bounds must construct compatible replies, including replies to points outside the span of all gradients observed so far.
+
+The exact deterministic two-query problem throughout $0<p<1$ is treated in \cite{two}. Here the small-$p$ limit permits a result for arbitrary fixed budgets and a quantitative comparison of seed distributions. We use the path characterization of convex PL interpolation \cite{ip} and identify the places where the oracle reductions of \cite{games,ob} enter. A finite-parameter comparison appears separately in Section~\ref{bits}.
+
+\head{Notation across the proofs}
+Section~\ref{part:fixed} uses $V_N$ and $\ran_N$ for deterministic and randomized loss. Section~\ref{part:random} writes $V(p)=\ran_2$ for the latter at two calls. Section~\ref{part:noise} uses $V(p,\ve)$, so $V(p,0)=V(p)$. In all three arguments $\delta^2=p/(1-p)$. With $N=2$, $W=W_2$ and $\eta=\delta^{2/3}$, hence the error scale $\eta^2$ is asymptotic to $p^{2/3}$. The first two proofs use gradients, while the last uses readings of the negative gradient. Auxiliary vectors and multipliers are local to each argument.

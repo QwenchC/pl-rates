@@ -1,0 +1,105 @@
+{
+  "corrected_claim": "III tq:slacklem",
+  "distinct_references": 1005,
+  "entry_checks": {
+    "Paper01": {
+      "count": 107,
+      "distinct_references": 107,
+      "log_sha256": "968d9296e5ac85deb44e5953f7233b53abaa4a403a62fc1e3700437bf17a2ede",
+      "source_sha256": "13754a9b734e1363863151480f74a09d3bf007c64bc94f250d3511acd7ce31c7"
+    },
+    "Paper02": {
+      "count": 122,
+      "distinct_references": 121,
+      "log_sha256": "fde2dacfc092c897ca8df833b7333eaa43b16382f6d4d7956824664b4b403c14",
+      "source_sha256": "6fe3101a2856c5edc6ce6d54f2baa08b327a788321a880dc77e942adfd2d39a0"
+    },
+    "Paper03": {
+      "count": 263,
+      "distinct_references": 263,
+      "log_sha256": "a1b64a03f99172b8336e16ac25694b12dc12861bc7d86ee7a934524246fbb659",
+      "source_sha256": "52ce43953f524f4fcb13596e30b7e843f17c726299504b5b71b344249a349764"
+    },
+    "Paper04": {
+      "count": 111,
+      "distinct_references": 79,
+      "log_sha256": "4463dc175a65b95201873b4e24af183ff32cba5fe4dd84a56a99331b5f38493c",
+      "source_sha256": "fc39b4bf17aa1f1f2c20a5b08fb7349d7ac861f28851921582c21ef710dc8d4a"
+    },
+    "Paper05": {
+      "count": 110,
+      "distinct_references": 110,
+      "log_sha256": "a1efb131cbe99b522ce8923a8ec7e2dde9ebf65ebcf6a2300ad58f1896aa2db5",
+      "source_sha256": "f5621e6a0f161ad21410a3e42ff96c2048ac0806c7201259e42fb9fb2fadb3cb"
+    },
+    "Paper06": {
+      "count": 359,
+      "distinct_references": 325,
+      "log_sha256": "6276c7c782f1a9eadeff05422579ab37b5c2d46672b55ea9dbef6a4fb3ad4a22",
+      "source_sha256": "54e47d25e767912ad097f758177e2b2814809201218123834bff866e83bbe20f"
+    }
+  },
+  "manuscript": {
+    "pdfs": {
+      "02-interpolation.pdf": {
+        "bookmarks": 35,
+        "corrected_sha256": "359a6d08550ab343e3c1addec7a5b9a2313fc643abe67a1103fc42db61f23a07",
+        "different_rendered_pages": [
+          22
+        ],
+        "links": 121,
+        "log_sha256": "c826af0cd9a453a71d18794211a3937d86e6d52633afd14b61611334ff909b34",
+        "original_sha256": "1648be9b1383918c501512fc61da78ecb4980fb96769dff4e33920ffc41c2f71",
+        "pages": 27,
+        "warnings": 0
+      },
+      "03-two-queries.pdf": {
+        "bookmarks": 37,
+        "corrected_sha256": "bad20aa01800e927a9d6fe00a1e5f5e18abcaaf343881db02250a0763a93cf07",
+        "different_rendered_pages": [
+          7,
+          8,
+          11,
+          15
+        ],
+        "links": 81,
+        "log_sha256": "a180486aa35d81f748e5a1c2b33c0ccbb825ade1decf22c8f5ec3f787fdf8dcd",
+        "original_sha256": "2183ff83e2fea1197c0994f3b2dd6f83867f0f66d34572a1d2a09ae9ec0486f1",
+        "pages": 21,
+        "warnings": 0
+      },
+      "04-proximal-gradient.pdf": {
+        "bookmarks": 48,
+        "corrected_sha256": "cc154a98709c0bc7933693d5c545b8c3c44dbb9ce11446a356ba710bdc1ac9ee",
+        "different_rendered_pages": [
+          1
+        ],
+        "links": 179,
+        "log_sha256": "2bd1287a12e975ef641905a7724434a311ae32a9a871517c2c56e1eaa94d5972",
+        "original_sha256": "ef13d17e56871dfad5018d063fd2b251033401f0b90f076de79970094f283f7f",
+        "pages": 29,
+        "warnings": 0
+      }
+    },
+    "source_manifest": "96998d8538b6268e40cf9bb87cf8098223098eebd68317a0d0a10b3e77a49be7"
+  },
+  "per_paper": [
+    21,
+    12,
+    8,
+    10,
+    12,
+    11
+  ],
+  "proved_as_printed": 73,
+  "proved_with_corrections": 74,
+  "references": 1009,
+  "regenerated": {
+    "III": 991,
+    "modules": 1167,
+    "other": 176
+  },
+  "third_party": 16,
+  "total": 74,
+  "version": "dev4210"
+}

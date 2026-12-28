@@ -1,0 +1,69 @@
+\section{Two runs on the same function}\label{tq:random}
+The following argument uses only the established equations and strict contact conditions. It applies at the changes of type as well. Let $J=\PS_1(V)$ so $J_2>0$, using $J$ locally as a vector. Choose $\sigma\in\{-1,1\}$ uniformly, and set
+\[
+ x_1^\sigma=-(h+\sigma\zeta)g,\qquad
+ x_2^\sigma=x_1^\sigma-\bout g_1^\sigma-\delta g+
+                       \sigma\zeta(u_2+\lambda J_2) g .
+\]
+Thus $\Delta h=\sigma\zeta$ and $\eta=\sigma\lambda\zeta J_2$ in \eqref{tq:pert}. Here $g=\nabla f(0)$, $g_i^\sigma=\nabla f(x_i^\sigma)$, and $0<\lambda,\zeta<1$ will be chosen in that order. Normalize the actual $f_0$ to one. Take the paths in Lemma~\ref{tq:path} for the union of observations in the two runs, sharing the path for the first observation. In particular, all supports hold on all paths.
+
+Write $D_\sigma=(g,g_1^\sigma,g_2^\sigma)$ and define
+\[
+ A=\norm g^2\in[2p,2],\quad
+ \Delta=g_1^--g_1^+,\quad n=\norm{\Delta},\quad
+ m=\ip g\Delta,\quad m_2=\ip g{g_2^--g_2^+}.
+\]
+Let $L_\sigma$ be the negative of the left side of \eqref{tq:master} and $L_\Sigma=L_-+L_+\ge0$. Thus
+\begin{equation}\label{tq:tworun}
+ f(x_2^-)+f(x_2^+)=2Q+\zeta(u_1m-\lambda J_2m_2)-L_\Sigma.
+\end{equation}
+All constants below depend only on the reference data and $p$. The distances between the queries and between the outputs of the two runs are $O(\zeta)$.
+
+\subsection{The difference in second responses}
+The two nonnegative cross slacks $B_1^\pm(Y_1^\pm)-B_1^\mp(Y_1^\pm)$ sum to $2\zeta m-n^2$, so
+\begin{equation}\label{tq:coco}
+ n^2\le2\zeta m .
+\end{equation}
+On $[V,r]$ the weight $\omega_1$ is bounded below by a positive constant. The integral of the squared derivative in \eqref{tq:master}, with $\mathcal E_1^\sigma(r)=0$, implies $\norm{\mathcal E_1^\sigma}_\infty=O(\sqrt{L_\Sigma})$. The other run's second support on each second path gives
+\begin{align*}
+ -\ip\Delta{Y_1^+-X_1^+}&\le S_{11}^++2\zeta m,\\
+ \ip\Delta{Y_1^--X_1^-}&\le S_{11}^-+2\zeta m.
+\end{align*}
+Replace both displacements by $D_+\PS_1$, at cost $O(n(\zeta+\sqrt{L_\Sigma}))$. Integrating and using \eqref{tq:master} yields
+\begin{equation}\label{tq:span}
+ \int|\ip\Delta{D_+\PS_1}|\,\dd W_{11}
+ \ \le C_1(L_\Sigma+\zeta m+\zeta n+n\sqrt{L_\Sigma}).
+\end{equation}
+
+On the interior of $A_1$, the measure $\dd W_{11}$ has positive density and the derivatives of $\PS_1$ span
+\[
+ \sspan\{e_1/B+e_2/C,\ e_0-xe_1/B\}.
+\]
+Indeed $\PS_1'=-D^{-1}T_1/a$ and the two scalar functions in the direction formula are linearly independent. The derivatives belong to the span of the curve. If $N_1$ has positive length, the derivatives on its interior also supply $e_1$. Thus the span contains $e_0$. The integral of the absolute value of a linear functional on the curve is a norm on the dual of this span. Equivalence of norms in the fixed reference coordinates bounds $m$ by a constant times the right side of \eqref{tq:span}.
+
+If $N_1$ has zero length, the type is 3 or its endpoint. In this case path 0 has the endpoint atom $u_*e_1$. Compare the two supports at $Y_0$, and subtract the cross slack at $Y_1^+$. This gives
+\[
+ |\ip\Delta{dg+g_1^+}|\le C_2(L_\Sigma+\zeta m).
+\]
+The additional vector $de_0+e_1$ together with $e_0-xe_1/B$ supplies $e_0$ because $1+dx/B>0$. The same bound follows. Applying \eqref{tq:coco} to that bound, then completing squares with sufficiently small $\zeta$, gives
+\begin{equation}\label{tq:smallm}
+ m=O(L_\Sigma+\zeta^3),\qquad n=O(\sqrt{L_\Sigma}+\zeta^2).
+\end{equation}
+
+\subsection{The common initial atom}
+The measure for support 0 on path 1 has a positive atom at $V$. With $\rho=V^2/r^2<1$, the difference of its two slacks satisfies
+\begin{align*}
+ S_{10}^-(V)-S_{10}^+(V)
+ &=\rho(E_1^--E_1^+)-2\zeta A+(1+J_1)m+J_2m_2\\
+ &\quad +\ip g{\mathcal E_1^-(V)-\mathcal E_1^+(V)} .
+\end{align*}
+The left side has absolute value $O(L_\Sigma)$. Gradient monotonicity implies $\ip g{g_1^-}\le A$. Convexity and bounded gradients at the two queries give $E_1^--E_1^+\le2\zeta A+O(n)$. Hence
+\[
+ J_2m_2\ge2(1-\rho)\zeta A-O(L_\Sigma+\sqrt{L_\Sigma}+\zeta^2).
+\]
+Use this and \eqref{tq:smallm} in \eqref{tq:tworun}, absorb $O(\zeta L_\Sigma)$, and complete the square in $\sqrt{L_\Sigma}$. We obtain
+\[
+ f(x_2^-)+f(x_2^+)
+ \le 2Q-\big[4p(1-\rho)\lambda-O(\lambda^2)\big]\zeta^2+O(\zeta^3).
+\]
+Fix a sufficiently small positive $\lambda$ and then a sufficiently small positive $\zeta$. The strict improvement holds uniformly, proving Theorem~\ref{tq:coin}. It is essential here that the function is fixed before the coin is drawn.

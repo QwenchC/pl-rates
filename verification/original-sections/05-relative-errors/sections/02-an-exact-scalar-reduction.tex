@@ -1,0 +1,109 @@
+\section{An exact scalar reduction}\label{sec:shift}
+
+Let $\rate(p,\ell,h)$ denote the worst one-step objective-gap ratio for exact readings. It includes the square. We use that for any fixed parameters there is a planar $G$, attaining zero, and an exact trajectory $u_i$ with $G(u_0)>0$, such that $G(u_i)$ and $\norm{\nabla G(u_i)}^2$ both form geometric progressions with ratio $\rate$ \cite[Sections 2 and 6]{Core}. This property also holds at a step that reaches a minimizer, with all subsequent terms zero. The exact rate itself can be evaluated by the scalar formulas of Section~\ref{sec:arc} at $e=0$.
+
+\begin{thm}\label{thm:main}
+The largest possible ratio $F(x_N)/F(x_0)$, for $F(x_0)>0$, is $r(h,e)^{2N}$. One objective on the plane and one sequence of admissible readings attain this for all $N$. The amplitude is given as follows.
+\begin{enumerate}[label=(\roman*)]
+\item For $h\le0$ or $e\ge1$, $r=|1-h|+|h|e$.
+\item For $0\le h\le1$, $0\le e\le1$, $r=1-ph(1-e)$.
+\item For $h>1$ and $e>0$, put $b=1-\lambda$ and define
+\begin{equation}\label{eq:shift}
+ p'=\frac{bp}{1-\lambda p},\quad
+ \ell'=\frac{b\ell}{1-\lambda\ell},\quad
+ h'=\frac{h-\lambda}{b},\quad
+ P(\lambda)=\rate(p',\ell',h').
+\end{equation}
+There is exactly one solution in $0<\lambda<1$ of
+\begin{equation}\label{eq:lag}
+ \boxed{\lambda^2P(\lambda)=(he)^2.}
+\end{equation}
+It satisfies $\lambda\le he/(h-1+he)$ and gives $r=\sqrt{P(\lambda)}=he/\lambda$. For $e=0$ one uses $\lambda=0$ and $r^2=\rate(p,\ell,h)$.
+\end{enumerate}
+In particular $r<1$ if and only if $e<1$ and $0<h<2/(1+e)$.
+\end{thm}
+
+\begin{proof}
+The basic inequalities used below are
+\begin{equation}\label{eq:basic}
+ 0\le2F(y)\le2F(x)-\norm{g(x)}^2+\norm{y-x+g(x)}^2,\qquad
+ 2pF(x)\le\norm{g(x)}^2\le2F(x).
+\end{equation}
+In \eqref{eq:model}, the last norm in the upper bound is at most $(|1-h|+|h|e)\norm{g(x)}$. When this multiplier is at least one the unit quadratic is sharp, which proves (i). When it is below one we have strict contraction uniformly by PL. This proves the stability test, and also handles $p=1$ since both gradient bounds then agree.
+
+\head{Transforming the entire class}
+Fix $0<\lambda<1$. Define
+\[
+ G(u)=b\sup_y\{F(y)-\norm{y-u}^2/(2\lambda)\}.
+\]
+Writing $u=x-\lambda g(x)$ gives all $u$ exactly once, by the contraction mapping theorem applied to $x\mapsto u+\lambda g(x)$. Strong concavity makes $x$ the unique maximizer. Taking differences at nearby maximizers, whose dependence on $u$ is $1/b$-Lipschitz, yields
+\begin{equation}\label{eq:g}
+ G(u)=b(F(x)-\lambda\norm{g(x)}^2/2),\qquad \nabla G(u)=b g(x).
+\end{equation}
+These identities imply smoothness with constant one and PL with parameter $p'$. Taking the supremum with the lower quadratic support of $F$ at $x$ gives lower curvature $\ell'$. Moreover $\inf G=0$, since $0\le G(u)\le b F(x)$.
+
+Conversely let $G$ have these transformed constants. Define
+\begin{equation}\label{eq:lower}
+ F(x)=\min_u\{G(u)/b+\norm{x-u}^2/(2\lambda)\}.
+\end{equation}
+The minimized function is strongly convex since $b+\lambda\ell'>0$. Its minimizer is Lipschitz in $x$ by strong monotonicity and satisfies $x=u+(\lambda/b)\nabla G(u)$. Thus \eqref{eq:g} holds again. Minimizing the lower and upper quadratic supports of $G$ produces lower and upper curvatures $\ell,1$, respectively. These imply a 1-Lipschitz gradient, for example by restricting to any plane and mollifying there. The norm of a gradient difference is tested on the plane spanned by the displacement and that difference. Substitution in the PL inequality for $G$ gives the one for $F$. The infima agree at zero. The two transformations are inverse by \eqref{eq:g} and uniqueness.
+
+\head{The upper bound}
+Write $G_i=g(x_i)$ for true gradients of $F$, and at one step use $x=x_i$, $y=x_{i+1}$. The exact trial point in transformed coordinates is
+\[
+ u-h'\nabla G(u)=x-hg(x).
+\]
+Consequently
+\begin{align}
+ F(y)&\le G(x-hg(x))/b+(he)^2\norm{g(x)}^2/(2\lambda)\nonumber\\
+ &\le P(\lambda) F(x)+\frac{(he)^2-\lambda^2P(\lambda)}{2\lambda}\norm{g(x)}^2.
+ \label{eq:cancel}
+\end{align}
+The defining equation cancels the last term.
+
+\head{Simultaneous equality}
+Take the planar geometric trajectory of $G$ with step $h'$, and set $x_i=u_i+\lambda G_i$, where $G_i=\nabla G(u_i)/b=g(x_i)$. Then
+\begin{equation}\label{eq:read}
+ x_{i+1}=x_i-hG_i+\lambda G_{i+1},\quad
+ \norm{\lambda G_{i+1}}=he\norm{G_i},\quad
+ F(x_{i+1})=P(\lambda) F(x_i).
+\end{equation}
+This specifies a valid sequence of readings on a fixed objective. Computing the update never requires a second call.
+
+\head{Existence and uniqueness of the lag}
+By the two-way transformation, $P(\lambda)$ is the maximum over the original class and $F(x)>0$ of
+\[
+ \frac{\sup_y\{F(y)-\norm{y-x+hg(x)}^2/(2\lambda)\}}
+      {F(x)-\lambda\norm{g(x)}^2/2}.
+\]
+The numerator $N$ is nonnegative and nondecreasing. The denominator $D$ is positive and nonincreasing. Also $bN$ is nonincreasing, since $N'=\norm{g(y_\lambda)}^2/2$ at the unique maximizer, so $bN'\le N$ by \eqref{eq:basic}. The derivative follows by comparing maximizers at two nearby lags, using their continuous dependence on the lag. Meanwhile $D/b$ is nondecreasing. Taking maxima proves that $P$ is nondecreasing and $b^2P$ is nonincreasing. These two inequalities squeeze $P$ continuously at every interior lag. Thus $\lambda^2P$ tends to zero at the left endpoint and increases strictly wherever positive. The unit quadratic gives $P\ge(h-1)^2/b^2$, proving the claimed bracket and uniqueness for $h>1$.
+
+Finally, when $0<h\le1$, $p<1$ and $0<e<1$, set $\lambda=he/(1-ph(1-e))$. Then $0<\lambda<h$, $0<h'\le1$ and the exact small-step identity $\rate=(1-p'h')^2$ gives \eqref{eq:lag}. This proves (ii) by the same argument. The remaining cases were covered above or are exact-gradient updates.
+\end{proof}
+
+\subsection{Exactly when quadratics suffice}
+Call the parameters interior if $0<p<1$ and $\ell<p$. For such parameters write
+\[
+ a=\frac p{1-p},\quad m=\frac{-\ell}{1-\ell},\quad n=1-m,\quad A=a+m>0 .
+\]
+\begin{thm}\label{thm:strict}
+Let $h\ge0$, $0\le e<1$. The sharp amplitude in dimension one, or on quadratic objectives, is $B(h,e)$. If the parameters are not interior this is also $r(h,e)$. For interior parameters,
+\[
+ r(h,e)> B(h,e) \quad\Longleftrightarrow\quad 1<h<1+d_1,
+\]
+where $d_1$ is the positive root of
+\begin{equation}\label{eq:end}
+ (1+e)A d_1^2+(1+e+a-m+A e)d_1=1-e.
+\end{equation}
+Everywhere else $r=B$.
+\end{thm}
+
+\begin{proof}
+In one dimension the reading is a multiple of the true gradient with multiplier in $[1-e,1+e]$. The exact one-dimensional result of \cite{Core} gives $B$, attained by curvature $p$ or 1. All bounded-below quadratics satisfying PL have Hessian spectrum contained in $\{0\}\cup[p,1]$, by taking the leading terms along rays. The Hessian has closed range, so a minimizer exists. Projecting away the kernel preserves the error bound and reduces the problem to strong convexity.
+
+For $h>1$ use \eqref{eq:lag}, including $\lambda=0$ if $e=0$. Comparisons of $r$ with $1-p'h'$ and $h'-1$ are equivalent to comparisons with $1-ph(1-e)$ and $h(1+e)-1$ respectively. Multiply by $1-\lambda p$ or $1-\lambda$ and use $\lambda r=he$. This proves the endpoint claims from the exact-gradient answer. For interior parameters, equality with the benchmark at $h'>1$ occurs exactly in the high-step branch \cite{Core}. There $r=h'-1=d+he$ with $d=h-1$. Since the transformed parameters are $a'=ba$, $m'=bm$, the high-step test
+\[
+ (1+a'-m')(h'-1)+(a'+m')(h'-1)^2\ge1
+\]
+reduces to $d+he+d(a-m+A(d+he))\ge1$. Conversely, if this last inequality holds, $\lambda=he/(d+he)$ verifies the high-step condition and \eqref{eq:lag}. This gives \eqref{eq:end}. The small-step assertion follows directly from Theorem~\ref{thm:main}.
+\end{proof}

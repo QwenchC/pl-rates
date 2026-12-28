@@ -1,0 +1,52 @@
+\section{Exact line search}\label{s:line}
+A global exact line search chooses any minimizer of $f(x-hg(x))$ over all real $h$, or over the nonnegative ray. We include only trajectories for which the searches are attained. At a stationary point we allow termination and use zero thereafter. We consider two additional rules at nonstationary steps. One requires the minimizer to be unique. The other selects a minimizing step with smallest absolute value. A bounded search interval is a different model.
+
+\begin{thm}[Worst-case global line search]\label{t:line}
+For every $N\ge1$, the worst ratio is $Q^N$ as a supremum, for both search domains and all three rules. With arbitrary tie breaking the supremum is attained. In more detail,
+\begin{enumerate}[label=(\roman*)]
+ \item At one step the maximum is attained on the plane. In the main case a single planar example satisfies, for every real $h$,
+ \begin{equation}\label{e:saddle}
+ f(x-hG)\ge Qf(x)+\tfrac p2(h-H)^2\norm G^2,\qquad f(x-HG)=Qf(x).
+ \end{equation}
+ \item For $\ell\ge0$ one planar example attains the maximum with unique searches simultaneously for all $N$.
+ \item For $\ell<0$, $p<1$, and any $0<q<Q$, one $C^\infty$ example on $\R^4$ attains $q^N$ with unique searches simultaneously for all $N$.
+ \item For $\ell<0$ and $p<1$, a $C^{1,1}$ function on $\R^4$ attains $Q^N$ at all horizons if the farther of two tied minimizers is selected at each step.
+ \item For $\ell<0,\ p<1$ and $N\ge2$, the unique-minimizer and shortest-step rules attain $Q^N$ exactly when $\Xi\le1$ in \eqref{e:Xi}. This inequality fails throughout the full PL class $\ell=-1$.
+\end{enumerate}
+\end{thm}
+The upper bound follows at each step by testing $h=H$. For $\ell=p<1$ use $f(x_1,x_2)=(p x_1^2+x_2^2)/2$ from $(1,p)$. The gradient components have equal magnitudes and the minimizer along every line is at $H=2/(1+p)$. For $p=1$ the unit step reaches a minimizer and a unit quadratic suffices. We prove the remaining assertions for $p<1,\ \ell<p$, proving (iii) in Section~\ref{s:remote}, (iv) in Section~\ref{s:ties} and (v) in Section~\ref{s:selection}.
+
+\subsection{A saddle example for one step}
+Use the optimal arc and truncate immediately after $Z_1$, as in Section~\ref{s:regularity}. Write $r=\sqrt Q$, $z=z_*$ and $E_1=r^2/(2a)$ in this subsection. Let $T_1$ be the terminal tangent, $N_1$ the terminal normal of the first arc, and $g_1=-rT_1-zrN_1$. We have a global lower support
+\begin{equation}\label{e:strongtail}
+ e(Y)\ge E_1+\ip{g_1}{Y-Z_1}+\tfrac a2\norm{Y-Z_1}^2.
+\end{equation}
+Indeed, for an earlier curve point a distance $s$ back in arc length, $\norm{Y-Z_1}\le s$ and $\ip{N_1}{Y-Z_1}\ge0$ since the terminal normal points out of the sector. The energy increase back to that point is $rs+as^2/2$, which suffices. Along the later straight segment there is equality. Adding $m\norm Y^2/2$ on both sides gives a convex quadratic lower bound on the lift, of curvature $A>0$. It therefore holds throughout the convex hull.
+
+Taking the envelope of \eqref{e:strongtail} and completing a square gives
+\[
+ f(x_1+u)\ge f(x_1)+\ip{g_1}u+\tfrac p2\norm u^2.
+\]
+Since $\ip{g_0}{g_1}=0$ at the optimal step, this proves \eqref{e:saddle}. In particular, the order of choosing a fixed step and choosing a worst instance can be interchanged at one step.
+
+\subsection{Many steps for convex objectives}
+For $\ell\ge0$, use the infinite construction at $H$. The derivative on every search line vanishes at the prescribed next point. Convexity gives global optimality, and positive $\ell$ gives uniqueness. We check uniqueness at $\ell=0$ separately.
+
+Fix a joint $Z_i$, $i\ge1$, and write $G=g_i$, $w=r^i$. Then $m=0$ and $e=\psi$. Every lifted curve point in contact with the support of slope $G$ at $Z_i$ satisfies
+\begin{equation}\label{e:flat}
+ w\norm{Y-Z_i}\le-2\ip G{Y-Z_i}.
+\end{equation}
+No earlier point can be in contact, by the same backward support argument as in \eqref{e:strongtail}. In fact the full backward length can be used since all tangents are in the same sector. For a later contact at remaining weight $w_Y$, unit speed gives $a\norm{Y-Z_i}\le w-w_Y$ and contact gives $-2a\ip G{Y-Z_i}=w^2-w_Y^2$. This proves \eqref{e:flat}. Convexity of the norm extends it to the whole contact face.
+
+If another point $v$ on the search line gives the same value, then $\ip G{v-x_i}=0$ by orthogonality. Testing the affine support of $e$ at $P_v$ and completing a square in \eqref{e:moreau} forces $P_v=v-G$ and contact with that face. Now \eqref{e:flat} gives $P_v=Z_i$, hence $v=x_i$.
+
+\subsection{A first obstruction to attainment}
+Suppose two successive steps at $H$ are both sharp. Write $y=x-HG$, $U=g(y)$, $u=y-HU$. By Theorem~\ref{t:rigid}, $\ip GU=0$, $g(u)=QG$ and $\norm U^2=Q\norm G^2$. At the alternative point $y-QG$ on the first line use the quadratic upper bound from $u$. This gives
+\begin{align}
+ 2(f(y-QG)-f(y))
+ &\le 2(Q-1)f(y)+(H^2-Q)\norm U^2 \notag\\
+ &=(nd^2-mQ)\norm U^2,\label{e:obstruction}
+\end{align}
+where \eqref{e:energyB} was used at $y$. The alternative step $H+Q$ belongs to the positive ray. If the line-search ratio is $Q^N$ with $N\ge2$, every search must give equality and the trial step $H$ is also optimal on each line. Uniqueness on the first line forces the first selected point to be $y$. Consequently the two fixed steps just considered are sharp, contradicting \eqref{e:obstruction} when $nd^2\le mQ$. If $\ell=-1$ then $n=m=1/2$ and $d<\sqrt Q$, giving strict inequality in the last comparison.
+
+This argument uses the unique first minimizer to determine the second starting point. With a tie, a selection rule might use a different point. We will construct such ties explicitly. First we sharpen \eqref{e:obstruction} to a complete criterion.

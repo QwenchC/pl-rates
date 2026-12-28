@@ -1,0 +1,61 @@
+\input{figure-data}
+\newcommand{\ratepicture}[4]{%
+\begin{tikzpicture}[font=\small\sffamily,text=ink,x=1cm,y=1cm,line join=round]
+\foreach \x/\lab in {0/1.0,2.5/1.1,5/1.2,7.5/1.3,10/1.4,12.5/1.5}{
+  \draw[grid,line width=.3pt] (\x,0) -- (\x,4.15);
+  \node[below] at (\x,-.055) {\lab};
+}
+\foreach \y/\lab in {0/0.10,1.25/0.15,2.5/0.20,3.75/0.25}{
+  \draw[grid,line width=.3pt] (0,\y) -- (12.5,\y);
+  \node[left] at (-.035,\y) {\lab};
+}
+\draw[slate,line width=.55pt] (0,4.15) -- (0,0) -- (12.5,0);
+\node[left] at (-.045,4.38) {$\rate$};
+\node[right] at (12.70,-.21) {$h$};
+\draw[slate,line width=.95pt,densely dashed] \dataCK
+\draw[jade,line width=1.65pt] \dataPL
+\draw[redclay,line width=1.15pt] \dataConvex
+\draw[ink,line width=.85pt,dash pattern=on 4pt off 2pt on 1pt off 2pt] \dataStrong
+\dataBestPL\dataBestConvex
+\filldraw[fill=jade,draw=white,line width=.7pt] (bestPL) circle (2.8pt);
+\filldraw[fill=redclay,draw=white,line width=.7pt] (bestConvex) circle (2.8pt);
+\draw[jade,line width=1.65pt] (0,4.85)--(.65,4.85);
+\node[right] at (.72,4.85) {#1};
+\draw[redclay,line width=1.15pt] (6.50,4.85)--(7.15,4.85);
+\node[right] at (7.22,4.85) {#2};
+\draw[ink,line width=.85pt,dash pattern=on 4pt off 2pt on 1pt off 2pt] (0,4.36)--(.65,4.36);
+\node[right] at (.72,4.36) {#3};
+\draw[slate,line width=.95pt,densely dashed] (6.50,4.36)--(7.15,4.36);
+\node[right] at (7.22,4.36) {#4};
+\end{tikzpicture}}
+\newcommand{\tracepicture}[3]{%
+\begin{tikzpicture}[font=\small\sffamily,text=ink,x=1cm,y=1cm,line cap=round,line join=round]
+\dataSteps
+\draw[jade,line width=1.65pt] \dataTrace
+\foreach \i/\j in {0/1,1/2,2/3,3/4,4/5,5/6,6/7,7/8,8/9,9/10,10/11}{
+  \draw[ink,line width=.85pt] (X\i)--(X\j);
+}
+\foreach \i/\j in {0/1,1/2,2/3,3/4,4/5,5/6}{
+  \draw[ink,line width=1pt,-{Stealth[length=1.7mm]}] (X\i)--(X\j);
+}
+\foreach \i in {0,...,7}{
+  \fill[ink] (X\i) circle (1.8pt);
+  \filldraw[fill=white,draw=jade,line width=.85pt] (Z\i) circle (2pt);
+}
+\foreach \i in {0,1,3,5}{\node[below] at (X\i) {$x_{\i}$};}
+\foreach \i in {2,4,6}{\node[above left,inner sep=1.4pt] at (X\i) {$x_{\i}$};}
+\node[below] at (Z0) {$Z_0$};
+\node[right] at (Z1) {$Z_1$};
+\node[above] at (Z2) {$Z_2$};
+\node[right] at (Z3) {$Z_3$};
+\fill[redclay] (Z12) circle (2.0pt);
+\node[above right,redclay] at (Z12) {$o$};
+\draw[ink,line width=1pt,-{Stealth[length=1.8mm]}] (-3.5,6.9)--(-2.54,6.9);
+\node[right] at (-2.32,6.9) {#1};
+\draw[jade,line width=1.65pt] (-3.5,6.25)--(-2.54,6.25);
+\filldraw[fill=white,draw=jade,line width=.85pt] (-3.02,6.25) circle (2pt);
+\node[right] at (-2.32,6.25) {#2};
+\fill[redclay] (-3.02,5.60) circle (2.0pt);
+\node[right] at (-2.32,5.60) {#3};
+\draw[slate,line width=.55pt] (1.77,0)--(1.77,.27)--(2.042,.27);
+\end{tikzpicture}}

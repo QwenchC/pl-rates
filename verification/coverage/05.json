@@ -1,0 +1,221 @@
+[
+  {
+    "label": "thm:main",
+    "title": "相对误差的精确最坏比率",
+    "status": "proved",
+    "refs": [
+      "PL01.Family.Relative.global_upper",
+      "PL01.Family.Relative.global_sharp",
+      "PL01.Family.Relative.sharp",
+      "PL01.Family.Relative.iterate",
+      "PL01.Family.Relative.stable",
+      "PL01.Family.Relative.joint_hit",
+      "PL01.Family.Relative.step_iff",
+      "PL01.Family.Relative.invert",
+      "PL01.Family.Relative.lag_bound",
+      "PL01.Family.Relative.price_eq",
+      "PL01.Family.Relative.negative",
+      "PL01.Family.Relative.uncontrolled",
+      "PL01.Family.Relative.small_eq",
+      "PL01.Family.Relative.sq_amplitude"
+    ],
+    "scope": "对任意实步长、非负误差和任意有限步数给出上界。同一个平面函数同时取等。包括移位方程正根的存在唯一性、根的上界及收缩区间。",
+    "missing": ""
+  },
+  {
+    "label": "thm:strict",
+    "title": "一维及二次函数基准与严格间隙",
+    "status": "proved",
+    "refs": [
+      "PL01.Family.Relative.Quadratic.bound",
+      "PL01.Family.Relative.Quadratic.scalar",
+      "PL01.Family.Relative.Quadratic.extremal",
+      "PL01.Family.Relative.strong_all",
+      "PL01.Family.Relative.strict_iff",
+      "PL01.Family.Relative.boundary_high",
+      "PL01.Family.Relative.boundary_low",
+      "PL01.Family.Relative.bench_left",
+      "PL01.Family.Relative.benchmark_lower",
+      "PL01.Family.Relative.Direct.end_poly",
+      "PL01.Family.Relative.Direct.end_exists",
+      "PL01.Family.Relative.Direct.stop_iff"
+    ],
+    "scope": "二次上界在实 Hilbert 空间上处理自伴 Hessian 并允许核空间。基准和严格比较以非负振幅的平方表达，端点以单调多项式的根表达。",
+    "missing": ""
+  },
+  {
+    "label": "thm:direct",
+    "title": "匹配方程与振幅的双分支公式",
+    "status": "proved",
+    "refs": [
+      "PL01.Family.Relative.Direct.matching",
+      "PL01.Family.Relative.Direct.step_mono",
+      "PL01.Family.Relative.Direct.steps_order",
+      "PL01.Family.Relative.Direct.steps_continuous",
+      "PL01.Family.Relative.Direct.invert_steps",
+      "PL01.Family.Relative.Direct.steps_mem",
+      "PL01.Family.Relative.Direct.first_range",
+      "PL01.Family.Relative.Direct.short_formula",
+      "PL01.Family.Relative.Direct.long_formula",
+      "PL01.Family.Relative.Direct.stop_spec"
+    ],
+    "scope": "在内部参数和 0≤e<1 下得到终点唯一、两段单调反演、连续性及准确的区间开闭性。",
+    "missing": ""
+  },
+  {
+    "label": "lem:terminal",
+    "title": "末端的全局二次下支撑",
+    "status": "proved",
+    "refs": [
+      "PL01.Family.Relative.Direct.fit_exists",
+      "PL01.Family.Relative.Direct.Fit.model",
+      "PL01.Family.Relative.Direct.terminal_support",
+      "PL01.Family.Relative.energy_evaluation"
+    ],
+    "scope": "用 Touch 同时固定读数、两处梯度范数、夹角、函数值及末端的全局下支撑。",
+    "missing": ""
+  },
+  {
+    "label": "thm:best",
+    "title": "唯一最佳步长与一次线搜索",
+    "status": "proved",
+    "refs": [
+      "PL01.Family.Relative.best_exists",
+      "PL01.Family.Relative.unique_best",
+      "PL01.Family.Relative.Best.every_budget",
+      "PL01.Family.Relative.best_iff_aligned",
+      "PL01.Family.Relative.Direct.unique_alignment",
+      "PL01.Family.Relative.Direct.best_step",
+      "PL01.Family.Relative.Direct.Flat.convex_best",
+      "PL01.Family.Relative.edge_best",
+      "PL01.Family.Relative.strong_all",
+      "PL01.Family.Relative.line_saddle",
+      "PL01.Family.Relative.line_upper",
+      "PL01.Family.Relative.Direct.Decimal.arc",
+      "PL01.Family.Relative.Direct.Decimal.trig",
+      "PL01.Family.Relative.Direct.Decimal.Roots.continuous_terminal",
+      "PL01.Family.Relative.Direct.Decimal.Roots.continuous_alignment",
+      "PL01.Family.Relative.Direct.Decimal.Roots.check",
+      "PL01.Family.Relative.Direct.Decimal.Roots.optimum",
+      "PL01.Family.Relative.Direct.Decimal.Roots.fixed",
+      "PL01.Family.Relative.Direct.Decimal.printed_table",
+      "PL01.Family.Relative.Direct.Decimal.TableRow.actual"
+    ],
+    "scope": "严格最优性覆盖每个正步数，另证内点的匹配条件、凸情形简式、端点及整条直线上严格取极小值的例子。另证匹配终点和角度函数的连续性。第 1 节三行的最优步长、最优比率及 4/3 步长下的比率，全部九个十位小数已通过精确区间证明。",
+    "missing": ""
+  },
+  {
+    "label": "prop:angular",
+    "title": "给定横向误差的最优代价",
+    "status": "proved",
+    "refs": [
+      "PL01.Family.Relative.Angular.prescribed",
+      "PL01.Family.Relative.Angular.bound_ball",
+      "PL01.Family.Relative.Angular.cost_hit",
+      "PL01.Family.Relative.Angular.exact_direction"
+    ],
+    "scope": "最小代价用 IsLeast 表达。上界允许横向长度不超过给定值，平面轨迹用精确横向长度同时使每个步数取等。",
+    "missing": ""
+  },
+  {
+    "label": "05:prop:1",
+    "title": "不可微性与解析类上确界",
+    "status": "proved",
+    "refs": [
+      "PL01.Family.Relative.Saturated.strict_nondiff",
+      "PL01.Family.Relative.Return.analytic_sup",
+      "PL01.Family.Relative.Return.analytic_excluded"
+    ],
+    "scope": "严格间隙内起点梯度 Fréchet 可微排除一步取等。单独处理具有唯一极小点的实解析平面目标在固定步数下的上确界。",
+    "missing": ""
+  },
+  {
+    "label": "05:prop:2",
+    "title": "预定步长列表的取等分类",
+    "status": "proved",
+    "refs": [
+      "PL01.Family.Relative.Saturated.Lists.schedule",
+      "PL01.Family.Relative.Saturated.equality",
+      "PL01.Family.Relative.Saturated.Lists.greatest",
+      "PL01.Family.Relative.Saturated.Lists.pull"
+    ],
+    "scope": "内部参数、共同误差界下的任意有限列表。删除零步后验证三种情形，排除时证明最坏值严格小于乘积。",
+    "missing": ""
+  },
+  {
+    "label": "thm:search",
+    "title": "线搜索、平局规则及精确判据",
+    "status": "proved",
+    "refs": [
+      "PL01.Family.Relative.Search.search_max",
+      "PL01.Family.Relative.Search.convex",
+      "PL01.Family.Relative.Search.four",
+      "PL01.Family.Relative.Search.Route.touches",
+      "PL01.Family.Relative.Search.Route.remote",
+      "PL01.Family.Relative.Search.criterion",
+      "PL01.Family.Relative.Search.criterion_finite",
+      "PL01.Family.Relative.Search.chain_strict",
+      "PL01.Family.Relative.ScalePath.Orbit.Xi_formula",
+      "PL01.Family.Relative.ScalePath.Orbit.escape",
+      "PL01.Family.Relative.Direct.Decimal.formula",
+      "PL01.Family.Relative.Direct.Decimal.choices",
+      "PL01.Family.Relative.ScalePath.coupled"
+    ],
+    "scope": "定义域可取任何包含全部正步长的实数集合。对唯一和允许平局两种规则证明上确界。对内部非凸参数，N≥2 时唯一搜索达界当且仅当 Ξ≤1。Ξ>1 时只规定第一步取最近者已足以得到严格不等式。用最优标量点构造轨道，显式换回原参数的 Ξ_e，统一给出同时取等、有限步唯一取等及首轮选择最近极小值时的严格损失。",
+    "missing": ""
+  },
+  {
+    "label": "thm:cap",
+    "title": "跨全部参数的统一阈值",
+    "status": "proved",
+    "refs": [
+      "PL01.Family.Relative.Threshold.cap_sup",
+      "PL01.Family.Relative.Threshold.threshold",
+      "PL01.Family.Relative.Threshold.critical_digits",
+      "PL01.Family.Relative.Threshold.critical_unique",
+      "PL01.Family.Relative.Threshold.integral_formula",
+      "PL01.Family.Relative.Threshold.sufficient",
+      "PL01.Family.Relative.Threshold.early_sign",
+      "PL01.Family.Relative.Threshold.late_sign",
+      "PL01.Family.Relative.Threshold.checkA",
+      "PL01.Family.Relative.Threshold.checkB",
+      "PL01.Family.Relative.Threshold.c_lim",
+      "PL01.Family.Relative.ScalePath.Orbit.Xi_upper",
+      "PL01.Family.BoxProof.Plot.check"
+    ],
+    "scope": "验证 Ξ 的上确界、内部不取到、达到统一保证的充要条件及临界误差严格小数区间。两个多项式符号证书在内核内计算，覆盖 2160 和 1504 个系数位置。",
+    "missing": ""
+  },
+  {
+    "label": "thm:call",
+    "title": "单次查询的随机与确定性界",
+    "status": "proved",
+    "refs": [
+      "PL01.Family.Relative.OneQuery.fixed_query",
+      "PL01.Family.Relative.OneQuery.deterministic",
+      "PL01.Family.Relative.OneQuery.Haar.Many.one_sup",
+      "PL01.Family.Relative.OneQuery.Haar.gains",
+      "PL01.Family.Relative.OneQuery.Haar.order",
+      "PL01.Family.Relative.OneQuery.Haar.left_gain",
+      "PL01.Family.Relative.OneQuery.Haar.right_gain"
+    ],
+    "scope": "分别核验固定查询、确定性自由查询、随机自由查询的维度条件与上确界。两侧增益和固定参数下的阶在相应的可测策略模型中成立。",
+    "missing": ""
+  },
+  {
+    "label": "thm:unit",
+    "title": "单位 PL 参数下的多次查询",
+    "status": "proved",
+    "refs": [
+      "PL01.Family.Relative.OneQuery.Haar.Many.one_exact",
+      "PL01.Family.Relative.OneQuery.Haar.Many.unit_bounds",
+      "PL01.Family.Relative.OneQuery.Haar.Many.unit_sup",
+      "PL01.Family.Relative.OneQuery.Haar.Many.unit_order",
+      "PL01.Family.Relative.OneQuery.Haar.Many.recovery",
+      "PL01.Family.Relative.OneQuery.Haar.Many.value_exact",
+      "PL01.Family.Relative.OneQuery.Haar.Many.integrated"
+    ],
+    "scope": "正整数维度，覆盖单次精确值、多次乘积下界及两个上界、固定查询次数的维度极限与阶、查询数不少于维度时的恢复和 e≥1 的精确值。",
+    "missing": ""
+  }
+]

@@ -1,0 +1,136 @@
+\section{Line search and the equality criterion}\label{sec:line}
+At each step minimize $F(x-tV)$ globally, either for $t\in\R$ or for $t\ge0$. The reading is chosen before minimizing on the line. We consider problems on which the requested minima are attained and allow no bound on the length of the search. A nearest minimizer has smallest $|t|$. Once the optimum is reached, continue with the same point, counting the singleton line as a unique minimizer.
+
+\begin{thm}\label{thm:search}
+Let $0\le e<1$ and let $H,Q$ be as in Theorem~\ref{thm:best}. For either search domain the supremum of the ratio after $N\ge1$ searches is $Q^N$, even when every search has a unique minimizer.
+\begin{enumerate}[label=(\roman*)]
+\item On convex objectives a single planar example attains this with unique searches. For $\ell<0$ there is a four-dimensional example attaining the bound with ties allowed.
+\item Suppose $0<p<1$, $-1\le\ell<0$ and $N\ge2$. Use the optimal arc and define
+\begin{align*}
+ \theta&=\arccos e,\;\sigma=\sin\theta,\; d=H-1,\; k=1+md,\;
+ q=r-He,\quad t_0=r-e=q+ed,\\
+ c&=\frac{q\sigma}{d+eq},\qquad \bB=A(1+z^2)(1+z/v),\qquad
+ \Xi_e=m\left(\frac{c^2}n+\frac{(c-z)^2}{\bB}\right).
+\end{align*}
+If $\Xi_e\le1$, a planar example attains the bound at all horizons with unique line minimizers. If $\Xi_e>1$, settling a tie just at the first search in favor of a nearest minimizer precludes equality.
+\end{enumerate}
+\end{thm}
+
+\head{The convex case}
+Testing $H$ gives the upper bound and \eqref{eq:saddle} gives one-step equality. On the repeated planar example the terminal gradient of every step is orthogonal to the reading. Convexity gives global optimality and positive lower curvature gives uniqueness. For $\ell=0$ consider the support at a joint $Z_i$ of weight $w_i$. Every point $Z$ of the lifted generating curve in contact with the support of slope $G_i$ satisfies
+\[
+ w_i\norm{Z-Z_i}\le-2\ip{G_i}{Z-Z_i}.
+\]
+Indeed, earlier points are strictly above the support by the backward arclength estimate in Lemma~\ref{lem:terminal}, since all tangents are in a sector of width $\theta-2\arctan z$. For a later contact of weight $w$, we have $a\norm{Z-Z_i}\le w_i-w$ and $-2a\ip{G_i}{Z-Z_i}=w_i^2-w^2$. Convexity of the norm extends the assertion to the contact face. If another point on the line had the same value, completing the square with the affine support forces its proximal point onto this face, with zero inner product in the displayed inequality. Hence the proximal point is $Z_i$ and the original point is $x_i$. The endpoint cases follow by the quadratics of Theorem~\ref{thm:best}.
+
+\subsection{Remote minimizers for negative lower curvature}
+We give the changes needed to the two gluing arguments in \cite[Sections 11 and 12]{Core}. The planar building block is the truncated example of Lemma~\ref{lem:terminal}. Translate the starting point to the origin and use the unit search direction $e_0=-V_0/\norm{V_0}$, with $\norm{V_0}=\sigma\norm{G_0}$. The restriction to this line has its unique minimum at distance $H\norm{V_0}$.
+
+For a target $0<Q'<Q$, increase $p$ slightly and smooth as in Section~\ref{sec:fixed}. Continuity of the optimal crossing and its two strict surrounding signs allow a positive PL slack and a strict margin over $Q'$ on the entire line. In detail, take the smoothed reading to be the new gradient plus the old error direction times $e$ times the new gradient norm. On bounded segments use uniform convergence, and on the tails use the coercive quadratic lower bound and the uniform value error. Call the resulting smooth planar function $F_0$.
+
+In $\R^4$ take two orthogonal planes $U,W$, projection $P$ onto $W$, and successive centers $c_i\in U$ separated along alternating orthogonal positive unit directions $u_i$. Use rotations $O_i$ in the $(u_i,e_0)$ plane, sending $u_i$ to $e_0$ at the quarter-turn. In disjoint balls about these centers the function is
+\[
+ b^2 F_0(PO_i(\psi)(x-c_i)/b),\qquad
+ b=(Q'^{\,i/2}/2)^{\chi_i},\quad \psi=\pi\chi_i/2 .
+\]
+Here $\chi_i$ is the radial slow cutoff of \cite[Section 11]{Core}, equal to one only at the center and zero on the exterior. The exterior function is $F_0(Px)$. The curvature and PL estimates there use only the strict PL slack, $\ell<0$, and that $PO_i$ has isometric adjoint. They give admissibility after one common positive scaling. At a center take the original reading and gradient both pulled back by that adjoint and multiplied by the same scale and $b$. Thus the reading error is preserved. The search line meets only its own ball and the next. In the first, the argument of $F_0$ lies on its prescribed line and the margin is strict. In the next, the incoming direction is fixed by the rotation and the argument is zero. This gives the unique minimizer at $c_{i+1}$ and the exact ratio $Q'$. This proves the supremum assertion.
+
+\head{Two tied minimizers}
+To attain $Q$ with ties, use the unsmoothed model and the compact local modification of \cite[Section 12]{Core}. We verify the only quantitative condition involving the arc. Let $\phi=\theta-2\arctan z$. The active PL points in the truncated model have the same bound on their gradient direction as in that construction because the restored arcs have parameters $a,m$ and total turn $\phi$. We need
+\begin{equation}\label{eq:tilt}
+ 2(1-p)(1-\cos\phi)<1 .
+\end{equation}
+Write $s=(1-p)/(1+p)$. The quadratic lower bound gives $r\ge(s+e)/(1+se)$. By \eqref{eq:pc}--\eqref{eq:match},
+\begin{equation}\label{eq:stat}
+ k(e+\sigma z)=r-mq,\quad k(\sigma-ez)=rv+mzq,\quad k\sigma z=nt_0 .
+\end{equation}
+Using $n\ge1/2$ and $d<(1-e)/(1+e)$, obtain
+$z\ge s\sigma(1+e)/[(3+e)(1+se)]\ge s\sigma/(3+e)$.
+Since $s/3-s\sigma/(3+e)\le4e/9\le\arcsin(e)/2$, we have $\phi\le\pi/2-2\arctan(s/3)$. Hence $\cos\phi\ge6s/(9+s^2)$. Inequality \eqref{eq:tilt} follows from $-3s^3+25s^2-27s+9\ge22s^2-27s+9>0$.
+
+The local modification retains the old function on $W$ near each center and replaces it outside a ball by a model with uniform strict slack in both curvatures and PL. Its interpolation with a stricter quadratic raises the two required values strictly for any positive mixing parameter. The verification in \cite[Section 12]{Core} uses \eqref{eq:tilt}, strict inequality $\norm{G_i}^2<2F(x_i)$ at the two contacts, the local strong convexity at the minimizer, and strictness away from the unique line minimizer. These properties were just established. The horizontal mixing parameter vanishes exactly at horizontal displacement zero. With $b_i=Q^{i/2}/2$, use constant quarter-turn and scale $b_i$ in the inner ball and the same slow exterior transition as above. The reading at the center is again $b_i$ times the rotated original one. On the current inner ball the sole minimizing displacement is $b_iH\norm{V_0}u_i$. In the next inner ball the incoming line has zero vertical coordinate, and equality occurs only at its center. The two annuli and exterior lie strictly above. Taking the farther of these two positive minimizing steps now attains every power of $Q$.
+
+\subsection{The forced local geometry}
+In the nonconvex interior case, two fixed-step equalities give two consecutive equalities of the same transformed exact critical step. The rigidity result of \cite[Section 8]{Core} and \eqref{eq:read} yield
+\[
+ G_2=r^2G_0,\qquad V_i=G_i-eG_{i+1}/r
+\]
+as well as \eqref{eq:energyno}. They also give every upper quadratic of the two intervening arcs with the heights restored as in Section~\ref{sec:arc}. If $y=x-HV$ is a sharp step, write $G=g(x),\,U=g(y)$ and $\Delta=(x-G)-(y-U)$. The lifted energy is affine on this first arc with initial slope $G$ relative to its first joint. Hence
+\[
+ F(y)-\norm U^2/2=F(x)-\norm G^2/2-\ip G\Delta-m\norm\Delta^2/2 .
+\]
+The function $W(v)=F(y)+\ip Uv+\norm v^2/2-F(y+v)$ is nonnegative, convex and has upper curvature $1/n$. It vanishes at zero. The last identity gives $W(HV)=n\norm\Delta^2/2$ and $\nabla W(HV)=\Delta$. Thus $W(HV-n\Delta)=0$. By convexity and the upper curvature, $W(tHV)\le t^2W(HV)$ for $0\le t\le1$. Since $U\perp V$,
+\[
+ F(y+tHV)\ge F(y)+t^2(F(x)-F(y)).
+\]
+In the opposite direction $\ip GV=\norm V^2$ and $H<2$ give $F(x+sV)\ge F(x)$ for $0\le s\le H$. A nearest minimizer giving the worst ratio must therefore be the fixed step. A second line-search equality, regardless of how it resolves ties, then forces two consecutive fixed-step equalities by testing $H$ on that line.
+
+\head{Coordinates along the search}
+Normalize $\norm U=1$, take $Z_1=y-U$ as origin and use $V/\norm V,U$ as axes. The three gradients are $(\sigma,e)/r,(0,1),r(\sigma,e)$. The preceding and following joints are $(d\sigma/r,t_0/r)$ and $(-q\sigma,-d-eq)$. Write
+\[
+ u=\frac{d\sigma}{t_0},\quad Z=\frac{\sigma-e z}{e+\sigma z},\quad
+ D=\frac{r(d+eq)}{t_0}.
+\]
+The absolute ratios of horizontal to vertical increments on the two types of arc are $u,c$. Tangent ratios range from $z$ to $Z$ and
+\begin{equation}\label{eq:order}
+ z<u<\tan(\theta/2)<c<Z,\qquad c=(\sigma-eu)/(e+\sigma u).
+\end{equation}
+Indeed the tangent angles from the negative vertical range from $\arctan z$ to $\theta-\arctan z$, the arcs reflect into one another, and $q>d$ implies $c>u$. Useful relations from \eqref{eq:stat} are
+\begin{equation}\label{eq:propagate}
+ rv=k\sigma-(ne+mr)z,\quad
+ \bB=\frac{A M^4 k\sigma}{rv},\quad z/v<D.
+\end{equation}
+For the last inequality substitute $u$ for $z$ in the first expression. The resulting product with $d+eq$ minus $\sigma d$ is $\sigma e(q^2-d^2)/t_0\ge0$. Now use $z<u$.
+
+For a point $(X,Y)$ on the restored curve of energy $E$ set
+\[
+ L_0=E-E_1+m(X^2+Y^2)/2-Y,\qquad E_1=F(y)-1/2 .
+\]
+For any convex mixture of such points let bars denote averages. Twice the function excess over $F(y)$ at horizontal displacement $\bar X$ on the search line is at most
+\begin{equation}\label{eq:mixture}
+ \mathcal A=2\bar L_0+n\bar Y^2-m\bar X^2 .
+\end{equation}
+Indeed, the arc inequalities supply $\sup_w(F(w)-\norm{w-P}^2/2)\le E(P)$. The supremum plus $m\norm P^2/2$ is convex in $P$, as is seen by replacing $F$ with the supremum of its lower quadratic supports and completing the square. For the planar example all values are obtained by first taking the hull of the lifted curve, hence by minimizing \eqref{eq:mixture} plus $(s-\bar X)^2$ over mixtures for a displacement $s$. The curve with its limit is compact.
+
+\head{Necessity}
+On the preceding arc looking backward, $L_0=(k\sigma/r)(X-zY)$. The terminal normal coefficient is $v/M$ and $X''(0)=AM^4/v$ when parametrized by $Y$. Thus $X=zY+O(Y^2)$ and $2L_0=\bB Y^2+o(Y^2)$. On the following arc $L_0=0$. Give its far joint weight $(1-b_0)Y/(d+eq)$ for fixed $b_0<1$, and give the remaining weight to the backward point. Then
+\[
+ \mathcal A/Y^2\longrightarrow \bB+n b_0^2-m(c b_0-(c-z))^2 .
+\]
+If $mc^2\ge n$ take $b_0$ sufficiently negative. Otherwise the minimum occurs at $b_0=-mc(c-z)/(n-mc^2)$ and has sign $1-\Xi_e$. Thus $\Xi_e>1$ supplies a strictly lower point at negative horizontal displacement, corresponding to a positive step. This contradicts optimality on the first line.
+
+\head{Sufficiency}
+For every generating point of the infinite planar example we claim
+\begin{equation}\label{eq:three}
+ L_0\ge0,\qquad mX_+^2\le2L_0,\qquad
+ \bB(cY-X)_+^2\le(c-z)^2\,2L_0 .
+\end{equation}
+The latter two are strict for positive arguments of the positive parts. The first follows from the lifted support. Looking backward through arclength $s$, the vertical speed is at most $1/M$, hence
+\[
+ 2L_0=2(s/M-Y)+as^2+m(X^2+Y^2)\ge A(X^2+Y^2)\ge A M^2Y^2 .
+\]
+All terms in the sum are nondecreasing along the backward path. This proves the second inequality. Call arcs of increasing horizontal-to-vertical ratio, in the backward traversal, type I and the alternating arcs type II. The first type has chord ratio $u$, the second $c$. On the first arc $X''(Y)$ increases strictly because curvature increases and vertical speed decreases. Thus $2L_0\ge\bB Y^2$ while $cY-X\le(c-z)Y$. Any prefix of a type II arc has ratio at least $c$, so the deficit cannot exceed its value at the beginning of that arc.
+
+If a complete type II arc is present, let $P$ be the sum of vertical increments on type I arcs, possibly including a partial one. Each complete type II arc has vertical increment $D$ times that of the following complete type I arc and $D/r^2$ times the preceding one. This follows by scaling the two adjacent joints. Every used type I arc is adjacent to a complete type II arc. Thus $Y\ge(1+D/2)P$, $cY-X\le(c-z)P$. Now use \eqref{eq:propagate} and $(1+D/2)^2>1+D$ to prove the last inequality of \eqref{eq:three} strictly when needed.
+
+On the forward path both coordinates are nonpositive. The first arc has prefix ratios at most $c$, and complete arcs have ratios $c,u$ alternately. Only a final partial arc of the latter type can make the deficit positive. Suppose this arc starts at the $(2j+1)$st future joint and its absolute increments are $s,t$. The jump of lifted support slopes there is
+\[
+ k\sigma r^{2j} (-(e+\sigma z),\,\sigma-e z).
+\]
+Every earlier jump has nonnegative inner product with the increment. Hence $L_0\ge k\sigma(\sigma-e z)r^{2j}(t-s/Z)$. The horizontal speed is at most $(\sigma-e z)/M$ and the normal coefficient at most $v r^{2j+2}/M$. The curvature formula gives
+\[
+ t''(s)\ge\frac{A M^4}{v r^{2j+2}(\sigma-e z)^3},\qquad
+ 2L_0\ge\frac{\bB\, s^2}{r(\sigma-e z)^2}.
+\]
+But $cY-X\le s-ct\le(1-c/Z)s$, and
+\[
+ c-z-(\sigma-e z)(1-c/Z)=(1+e+\sigma z)(c-\tan(\theta/2))>0.
+\]
+The limit point follows by continuity with nonpositive deficit. This proves \eqref{eq:three}.
+
+If $\bar X>0$, Jensen's inequality gives $\mathcal A>0$ by the second bound. For $\bar X<0$ we have
+\[
+ -\bar X\le c|\bar Y|+(c\bar Y-\bar X)_+
+ \le c|\bar Y|+\frac{c-z}{\sqrt{\bB}}\sqrt{2\bar L_0}.
+\]
+The last step is strict if the positive part is nonzero. Otherwise use $mc^2<n$. Cauchy--Schwarz and $\Xi_e\le1$ give $\mathcal A>0$. At $\bar X=0$ we automatically have $\mathcal A\ge0$. Thus the fixed step is the unique minimizer on every line. This proves Theorem~\ref{thm:search}.\hfill$\square$

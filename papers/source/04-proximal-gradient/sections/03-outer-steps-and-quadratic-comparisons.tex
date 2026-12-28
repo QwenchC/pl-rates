@@ -1,0 +1,102 @@
+\section{Outer steps and quadratic comparisons}\label{sec:ends}
+
+Translate $x^+$ to the origin. By subtracting a supporting affine function from $h$ and adding it to $f$, arrange
+\[
+ h(0)=0\le h,\qquad \nabla f(x)=\beta x,\qquad E=F(0).
+\]
+For $\Delta>0$ use the normalized convex function
+\[
+ \phi(u)=\frac{f(u)-E-\ip{\nabla f(0)}{u}-\ell\norm u^2/2}{\Delta}.
+\]
+Its gradient is 1-Lipschitz. Indeed, convexity and the smooth upper estimate give, with $P_u=\nabla\phi(u)$,
+\begin{equation}\label{eq:inter}
+ I(u,v)=\phi(u)-\phi(v)-\ip{P_v}{u-v}-\hh\norm{P_u-P_v}^2\ge0.
+\end{equation}
+To see this, take one unit gradient step on $\phi-\ip{P_v}{\cdot}$ at $u$, and use its minimum at $v$. Adding the inequalities in both directions gives the Lipschitz claim. Write $Q_u=u-P_u$ and
+$D_u=\ip{P_u}{u}-\phi(u)-\norm{P_u}^2/2$. In particular with $P=P_x,\ Q=Q_x$,
+\begin{equation}\label{eq:g0}
+ 0\le D_x\le \ip P Q,\qquad
+ g_0=\nabla f(0)=-aP+bQ\in\del F(0).
+\end{equation}
+For $\ell=1$ the smooth term is a quadratic plus an affine function, and $\phi$ can be set to zero.
+
+\begin{lem}[Envelope]\label{lem:env}
+For $r>0$, $r+\ell>0$ and $u$ in the effective domain, let
+$E_r(u)=\inf_z\{F(z)+r\norm{z-u}^2/2\}$. Then $(r+p)E_r(u)\le r F(u)$.
+\end{lem}
+\begin{proof}
+The minimizer $z_r$ exists by strong convexity, completeness and lower semicontinuity. More explicitly, the midpoint inequality makes each minimizing sequence Cauchy. Write $Z_t=\norm{z_t-u}^2/2$. By optimality and \eqref{eq:pl},
+$Z_t\ge p E_t(u)/(t(t+p))$. For $r\le s\le t$,
+$E_s(u)\le E_t(u)-(t-s)Z_t$. Substituting gives
+\[
+ (1+p/s)E_s(u)-(1+p/t)E_t(u)
+ \le\frac{p E_t(u)(t-s)^2}{st(t+p)}.
+\]
+Partition $[r,t]$ into equal subintervals, sum and let the mesh tend to zero using $E_t(u)\le F(u)$ throughout. Now let $t\to\infty$.
+\end{proof}
+
+\subsection{Short steps}
+Take $b>0$ with $b(2\beta-1)\ge a$ and $s=\Delta/(1+b)\in[0,1]$.
+The inequalities at $x$ and 0 in \eqref{eq:inter} imply
+$\phi(z)\ge s\ip{P}{z}-s^2\norm P^2/2-sD_x$. This follows by weighting with $s,1-s$ and completing a square in $P_z$. Insert in the definition of $E_b(x)$ and minimize in $z$. The result is
+\[
+ 2(E_b(x)-E)\ge A'\norm P^2+b\norm Q^2+2b\ip P Q-2\Delta s D_x,\quad
+ A'=b-\Delta^2/(1+b).
+\]
+Since $bA'-a^2=\Delta[b(2\beta-1)-a]/(1+b)\ge0$ and $A'+a=\beta\Delta/(1+b)$, multiplying by $b$ and using \eqref{eq:g0} bounds the right side times $b$ below by $\norm{g_0}^2\ge2pE$. Lemma~\ref{lem:env} yields $E\le (b/(b+p))^2 F(x)$. If $\beta=\ell=1$, the step minimizes $F$ directly.
+
+\subsection{Long steps}
+For $0<\beta\le1/2$, smoothness and convexity give $E\le F(x)+(1/2-\beta)\norm x^2$ and $0\le F(a x)\le F(x)-\beta^2\norm x^2/2$. Elimination gives $E\le (a/\beta)^2 F(x)$ without any PL assumption.
+
+Now suppose $1/2<\beta<1$. We prove the same bound if $(2\beta-1)(b-\ell a)\le 2pa^2$. For any $w$ put $e=ax$ and define
+\[
+ \Phi=\phi(w)+\ip{\beta x-P}{w}+\frac{\beta}{4a}\norm{w-e}^2+
+       \frac{a}{\beta}(a\phi(x)-\phi(e)).
+\]
+With $u=P_w-aP,\ j=P_e-aP,\ v=w-e+2aQ$ direct expansion gives
+\begin{align*}
+ \Phi={}&\frac{aI(w,x)+aI(w,e)+\beta I(w,0)+(2a^2/\beta)I(x,e)+a\beta I(x,0)}{1+a}\\
+ &+\hh\norm{u-\frac{a}{1+a}j}^2+
+ \frac{\beta}{4a}\norm{v+\frac{2a^2}{\beta(1+a)}j}^2+\frac{a}{2\beta(1+a)}\norm j^2\ge0 .
+\end{align*}
+For $\sigma=(b-\ell a)/(2a)$ we obtain
+\[
+ \beta(F(w)+\sigma\norm{w-e}^2/2)-aF(e)\ge \beta^2 E-a^2F(x).
+\]
+Indeed the smooth remainder is $\beta\Delta\Phi$ and the other remainder is $\beta h(w)+a(a h(x)-h(e))\ge0$. Increase $\sigma$ to $r=pa/(2\beta-1)$. Then $r+\ell\ge\sigma+\ell=\beta\Delta/(2a)$, with strict positivity also when $\ell=1$. Taking the infimum in $w$, the left side is at most $[\beta r/(r+p)-a]F(e)=0$.
+
+\subsection{Endpoint parameters}
+If $p=1$ and $1/2<\beta<\beta_+$, choose $r=a/(2\beta-1)\ge b$, so $r+\ell\ge\beta$. As in the short-step proof, take $s=(r+a)/(r+1)\in[0,1]$ and minimize over $z$. For $B_j=2\beta-j-\beta^2/(r+j)$ the result after using $D_x\le\ip P Q$ is
+\[
+ 2(E_r(x)-E)\ge B_1(\norm P^2+2\ip P Q)+B_\ell\norm Q^2 .
+\]
+Here $B_1=a(2\beta-1)=a^2/r$ and
+$rB_\ell-b^2=(r-b)\Delta(r+a+\ell)/(r+\ell)\ge0$, valid also for negative $b$. Thus the right side is at least $\norm{g_0}^2/r\ge 2E/r$ by \eqref{eq:g0} and \eqref{eq:pl}. The envelope estimate now gives
+\[
+ (1+1/r)E\le E_r(x)\le rF(x)/(r+1),\qquad E\le(a/\beta)^2F(x).
+\]
+When $\ell=1$ use the exact smooth quadratic with $P=x$ and $Q=0$, with the upper endpoint taken to be 1.
+
+For $\ell=p<1$ the long-step proof covers $\beta\le (1+p)/2$. For larger $\beta$ use the result for $\ell'<p$, to be proved independently below, and let $\ell'\uparrow p$. For all sufficiently close $\ell'$ the short or middle range applies by the threshold equation. In the middle, $D^{-1}\ge 1+\ell'/(\beta-\ell')$ follows from monotonicity of $V-\ell'\theta S$ in \eqref{eq:linear}. On the radial branch put $v_+=V_+/z$. Then $v_+-\ell'\rho\ge b$ and $D^{-1}b=v_++\ell'(1-\rho)$, where $\rho=S_+$. On the straight branch $A b-\ell'm\rho\ge b$ and $D^{-1}b=A b+p(1-m\rho)$. The formulas for $\rho$ are given immediately below. This proves the required limit. Both outer amplitudes are attained by $f(t)=\ell t^2/2,\ h(t)=(p-\ell)t^2/2$ and $f(t)=t^2/2,\ h(t)=0$, respectively.
+
+\subsection{Why a nonquadratic regularizer matters}
+For $0<p\le1$, $1/2<\beta<1$, $b>0$, consider any finite-dimensional quadratic decomposition. Translate a minimizer to zero. Denote the total Hessian by $C$, the regularizer Hessian by $B$ and set $P_0=\beta I+B$. Then $0\preceq C$, its positive eigenvalues are at least $p$ by PL, and
+\[
+ \beta C\preceq P_0\preceq C+bI .
+\]
+On the range of $C$ the objective seminorm sees $I-C^{1/2}P_0^{-1}C^{1/2}$, whose spectrum lies in $[1-1/\beta,1-p/(p+b)]$. For the upper bound on $C^{1/2}P_0^{-1}C^{1/2}$ use the equal nonzero spectra of $TT^*$ and $T^*T$ for $T=C^{1/2}P_0^{-1/2}$. Thus the worst quadratic amplitude is precisely $\max\{a/\beta,b/(p+b)\}$, even without simultaneous diagonalization.
+
+Here is an elementary separation already at $p=\beta=2/3,\ell=0$. Use the following smooth term on the plane and the indicated regularizer on $s\le1,t\le1$
+\[
+ f(s,t)=s^2/2+2t/3+1/3,\qquad
+ h(s,t)=\frac{11(t_+)^2}{32(1-s/12)}+\frac{(t_-)^2}{3}
+\]
+and set $h=+\infty$ elsewhere. The perspective term is convex. The total equals
+$(s^2+p(t+1)^2+D(s)t_+^2)/2$ with $D(s)=(11/16)/(1-s/12)-p$.
+For $0\le t\le1$, $F_t>0$ and the slack in \eqref{eq:pl} is
+\[
+ (1-p)s^2+sD't^2+(D')^2t^4/4+(2p+pt)Dt+D^2t^2 .
+\]
+For $s\ge0$ each term is nonnegative. For $s<0$, with $C=11/16$ and $\theta=1/12$, the sum is at least
+$(1-p)s^2+2p(C-p)t+(1+3p)C\theta st\ge0$
+by $t^2\le t$ and the discriminant. For $t<0$ the slack is $(1-p)s^2$, and the boundary normals only increase the gradient norm. The minimum is zero at $(0,-1)$. The step $(-2/3,1)\mapsto(1/3,0)$ gives the ratio $152/605>1/4$. The next sections identify the exact value.

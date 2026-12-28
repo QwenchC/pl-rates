@@ -1,0 +1,44 @@
+\section{Introduction}\label{s:intro}
+For a quadratic objective the slowest direction of gradient descent can switch from the smallest positive curvature to the largest one as the step grows. If one retains smoothness and gradient domination but allows the directions of slow decrease to turn, does this calculation still predict the worst possible loss? The answer depends on the step. There is an entire interval on which it fails, and the discrepancy already occurs in the plane.
+
+The issue is visible after a single update. To establish a sharp bound for several updates, one must also decide whether the configuration that produces the first loss can occur again on the \emph{same} objective. We solve both problems by identifying an arc that controls one update and showing how copies of it can be joined. The equality conditions then supply information about algorithms that use more than the last gradient.
+
+\subsection{Problem and normalization}
+
+Let $f$ be a real-valued differentiable function on a real Hilbert space, and write $f_*=\inf f>-\infty$. Our assumptions hold for every $x,y$ in the space,
+\begin{align}
+ \norm{\nabla f(x)-\nabla f(y)}&\le L\norm{x-y},&
+ 2\mu(f(x)-f_*)&\le\norm{\nabla f(x)}^2,\label{e:pl}\\
+ f(y)&\ge f(x)+\ip{\nabla f(x)}{y-x}+\tfrac{\nu}{2}\norm{y-x}^2 .\nonumber
+\end{align}
+We assume $0<\mu\le L$, $-L\le\nu\le\mu$. The lower bound with $\nu=-L$ is automatic. The choices $\nu=0$ and $\nu=\mu$ give convex PL and strongly convex objectives, respectively. Write
+\[
+ p=\mu/L,\qquad \ell=\nu/L,\qquad h=\gamma L,\qquad
+ x_{j+1}=x_j-\gamma\nabla f(x_j).
+\]
+For $N\ge1$ the quantity of interest is
+\begin{equation}\label{e:target}
+ \sup_{f,x_0\,:\,f(x_0)>f_*}
+ \frac{f(x_N)-f_*}{f(x_0)-f_*},
+\end{equation}
+where the supremum allows any real Hilbert space. The parameters $p,\ell,h$ and the number of iterations are fixed. A basic descent argument bounds \eqref{e:target} by $(1-ph(2-h))^N$ when $0<h<2$. The question is what the global inequality implies beyond this local estimate.
+
+\subsection{What changes just above the unit step?}
+For ordinary gradient descent, the endpoints of the spectrum of a positive quadratic suggest the benchmark $\max\{1-ph,h-1\}^2$ when $0<h<2$. It is exact for $p$-strongly convex objectives in normalized units. It is also exact for general PL objectives on the real line. In the plane the answer changes immediately above $h=1$.
+
+\begin{figure}[ht!]
+\centering
+\ratepicture{General PL}{Convex PL}{Strong convexity}{Upper bound in \cite{CK}, Thm.~3.1}
+\caption{One-step ratios for $p=1/2$. A dot marks the minimizer of each of the two PL curves. The general and convex curves return to the strongly convex benchmark at different stepsizes. The vertical scale starts at $0.10$.}\label{fig:rates}
+\end{figure}
+
+For $p=1/2$ and $h=4/3$, the benchmark is $1/9$ and the previous explicit upper bound in \cite[Theorem~3.1]{CK} is $2/9$. In the full PL class we find
+\[
+ 0.18256153979902109155 < \rate < 0.18256153979902109156.
+\]
+Adding convexity gives $0.16299101129755\ldots$. A two-dimensional convex counterexample with rational data already separates the PL and strongly convex classes without any root finding (Appendix~\ref{a:box}).
+
+\subsection{Relation to existing results}
+The PL condition and its use in optimization are discussed in \cite{KNS}. Hong and Ling \cite{HL} study performance estimation with PL constraints at iterates. Such constraints alone do not impose an inequality throughout a Hilbert space. Cortild and Ketels \cite[Theorem~3.1 and Remark~3.2]{CK} gave sharp bounds at $0<h\le 1$ and $2-p\le h<2$ and indicated an improvement near $2-p$. Their Section~5 asks for the sharp rate in the intervening range. Here we solve that question for ordinary gradient descent, including the dependence on an additional lower curvature bound.
+
+The exact line-search result for strongly convex functions is due to de Klerk, Glineur and Taylor \cite{DGT}. Our treatment distinguishes the attainment of the supremum from its value for nonconvex PL objectives. The asymptotic exponents in a local finite-dimensional $C^2$ setting were studied by Kassing and Kruse \cite{KK}. We contrast a fixed horizon with successive ratios along a fixed trajectory. Our momentum result concerns global worst-case constants with restarts. For local heavy-ball acceleration and general first-order lower bounds see \cite{KW,YFL}.

@@ -1,0 +1,52 @@
+\section{Introduction}
+A relative error budget permits both a change of length and a change of direction. On a quadratic objective the largest one-step loss can be obtained by rescaling a gradient along an extreme eigendirection. For a general gradient-dominated objective the exact worst case may already require a turn between successive gradients. An error can exploit this geometry.
+
+We first ask what happens when the algorithm reads a gradient at its current point and follows the reading. We next allow the length of the step to be chosen by global line search. Finally we ask how much one could gain by moving the query itself. The first two questions have a common extremal construction. The last requires an information argument that keeps track of the ambient dimension.
+
+\subsection{Model and benchmark}
+
+Let $f$ be differentiable on a real Hilbert space, with finite infimum $f_*$. Assume for all $x,y$ that
+\begin{align*}
+ \norm{\nabla f(x)-\nabla f(y)}&\le L\norm{x-y},&
+ 2\mu(f(x)-f_*)&\le\norm{\nabla f(x)}^2,\\
+ f(y)&\ge f(x)+\ip{\nabla f(x)}{y-x}+\nu\norm{y-x}^2/2.
+\end{align*}
+Here $0<\mu\le L$ and $-L\le\nu\le\mu$. Write
+\[
+ p=\mu/L,\qquad \ell=\nu/L,\qquad h=\gamma L .
+\]
+Throughout the proofs we subtract the infimum and divide the objective and readings by $L$, writing $F$ and $g$ for the resulting objective and gradient. The update and oracle condition become
+\begin{equation}\label{eq:model}
+ x_{i+1}=x_i-h V_i,\qquad \norm{V_i-g(x_i)}\le e\norm{g(x_i)}.
+\end{equation}
+The bound holds separately at each query. We impose no independence or unbiasedness. The error level $e$ is nonnegative. We use $r(h,e)$ for the square root of the worst single-step objective-gap ratio, suppressing $p,\ell$.
+
+\head{The main comparison}
+When $0\le e<1$ and $h\ge0$ the exact quadratic benchmark is
+\[
+ B(h,e)=\max\{1-ph(1-e),\, h(1+e)-1\},\qquad
+ H_{\rm sc}=\frac{2}{1+e+p(1-e)}.
+\]
+The worst ratio is $B^2$ on the strongly convex subclass, and also on all one-dimensional PL functions. At intermediate stepsizes, two dimensions already give a strictly larger answer in every class with $p<1$ and $\ell<p$. Our formulas determine this penalty and the optimal choice $H$ of step. At $p=1/2$ and $e=1/10$, for example, we obtain
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Objective class & $H$ & $Q=r(H,e)^2$ & $r(4/3,e)^2$\\
+\midrule
+General PL & $1.2735893421$ & $0.2431633311$ & $0.2476454088$\\
+Convex PL & $1.3053692938$ & $0.2246180511$ & $0.2268690762$\\
+Strongly convex & $1.2903225806$ & $0.1758584807$ & $0.2177777778$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{figure}[ht]
+\centering\relativePlot
+\caption{General PL objectives at $p=1/2$. Left, $e=0.1$ and the quadratic optimum lies below the general one. Right, the nearest line minimizer permits equality at every step exactly when $\Xi_e\le1$. The dashed curve is the sharp upper bound over all parameters. Plots illustrate the formulas. The proofs use no graph sampling.}
+\label{fig:profiles}
+\end{figure}
+
+\head{Relation to the literature}
+Strong convexity and inexact search directions have a substantial literature. The optimally tuned strong-convexity benchmark follows from Uschmajew and Vandereycken \cite[Theorem 4.2]{UV}. For exact line search along noisy directions see de Klerk, Glineur and Taylor \cite[Theorem 5.1]{DGT}. Frequency-domain analysis of relative errors appears in Gannot \cite{Ga}. Vernimmen and Glineur \cite{VG} and Zhao \cite{Z} treat smooth convex worst-case criteria involving the final gradient. Our measure is the relative objective gap under a global PL assumption.
+
+For exact readings, Cortild and Ketels \cite{CK} give tight rates in two stepsize ranges. We use the solution of the exact-gradient problem in the companion paper \cite{Core}. We state each required geometric property below. Sections~\ref{sec:shift}--\ref{sec:arc} give the reduction and inversion. Sections~\ref{sec:best}--\ref{sec:fixed} treat optimal steps, prescribed angles and schedules. Sections~\ref{sec:line}--\ref{sec:cap} analyze attainment in line search. Sections~\ref{sec:one}--\ref{sec:unit} consider unrestricted randomized queries.

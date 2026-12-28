@@ -1,0 +1,38 @@
+--- a/sections/04-the-upper-certificate.tex
++++ b/sections/04-the-upper-certificate.tex
+@@ -55,7 +55,7 @@
+ We use two perturbations of the algorithm,
+ \begin{equation}\label{tq:pert}
+  \widetilde x_1=-(h+\Delta h)\widetilde G_0,\qquad
+- \widetilde x_2=\widetilde x_1-\bout\widetilde G_1-\delta\widetilde G_0+\eta\widetilde G_0 .
++ \widetilde x_2=\widetilde x_1-\bout\widetilde G_1-(\delta-\eta-u_2\Delta h)\widetilde G_0 .
+ \end{equation}
+ 
+ \begin{lem}\label{tq:slacklem}
+@@ -91,7 +91,11 @@
+  +(du_2+\delta)\widetilde M_{02}
+  +(\bout-v_2)\widetilde M_{12}+\widetilde M_{22}.
+ \]
+-The two perturbation terms in \eqref{tq:master} are immediate. By Lemma~\ref{tq:wt} and \eqref{tq:stat}, only the coefficient of $\widetilde M_{00}$ could still differ from the desired expression. Evaluate at the reference triple, using the algorithm's output for $x_2$. Its support plane is unchanged since $G_2$ is normal to the output plane. Both sides equal zero and $M_{00}=1$. This proves the remaining coefficient identity.
++The first perturbation contributes
++$\Delta h(u_1\widetilde M_{01}-v_0\widetilde M_{00}+u_2\widetilde M_{02})$.
++The output perturbation contributes
++$-(\eta+u_2\Delta h)(u_2+v_2)\widetilde M_{02}$.
++Since $u_2+v_2=1$, their sum is the perturbation in \eqref{tq:master}. By Lemma~\ref{tq:wt} and \eqref{tq:stat}, only the coefficient of $\widetilde M_{00}$ could still differ from the desired expression. Evaluate at the reference triple, using the algorithm's output for $x_2$. Its support plane is unchanged since $G_2$ is normal to the output plane. Both sides equal zero and $M_{00}=1$. This proves the remaining coefficient identity.
+ \end{proof}
+ 
+ To check the signs of the coefficients let $P_{ij}$ be coordinate $j$ of $\PS_i(V)$. The first coordinate of $W_1$ is $xu_*$ throughout the interval from $V$ to $r$. When $u_2>0$, the last coordinate of $W_0$ is $u_2$ throughout the first path above $V$. In this case both paths at $V$ touch all three planes, so $\PS_0(V)-\PS_1(V)=(d,1,0)$. Consequently
+--- a/sections/08-two-runs-on-the-same-function.tex
++++ b/sections/08-two-runs-on-the-same-function.tex
+@@ -3,9 +3,9 @@
+ \[
+  x_1^\sigma=-(h+\sigma\zeta)g,\qquad
+  x_2^\sigma=x_1^\sigma-\bout g_1^\sigma-\delta g+
+-                       \sigma\lambda\zeta J_2 g .
++                       \sigma\zeta(u_2+\lambda J_2) g .
+ \]
+-Here $g=\nabla f(0)$, $g_i^\sigma=\nabla f(x_i^\sigma)$, and $0<\lambda,\zeta<1$ will be chosen in that order. Normalize the actual $f_0$ to one. Take the paths in Lemma~\ref{tq:path} for the union of observations in the two runs, sharing the path for the first observation. In particular, all supports hold on all paths.
++Thus $\Delta h=\sigma\zeta$ and $\eta=\sigma\lambda\zeta J_2$ in \eqref{tq:pert}. Here $g=\nabla f(0)$, $g_i^\sigma=\nabla f(x_i^\sigma)$, and $0<\lambda,\zeta<1$ will be chosen in that order. Normalize the actual $f_0$ to one. Take the paths in Lemma~\ref{tq:path} for the union of observations in the two runs, sharing the path for the first observation. In particular, all supports hold on all paths.
+ 
+ Write $D_\sigma=(g,g_1^\sigma,g_2^\sigma)$ and define
+ \[

@@ -1,0 +1,10 @@
+{
+  "patch_sha256": "62d5605c9699912e219de3529d2ebd028dad5eb31265dfefc6bb3e7e48d2fe6d",
+  "original": {
+    "06-existence-and-continuation-of-the-four-patterns.tex": "d846a34b63f75143ff71a66893f7f4951d4b45835f111d6203f851d5fed0a68e"
+  },
+  "corrected": {
+    "06-existence-and-continuation-of-the-four-patterns.tex": "e9f7d15f52961797c83f7f0f173d3e5362526915bf23231fb3c8d11521975ecc"
+  },
+  "result": "PASS temporary forward and reverse application, byte-identical recovery"
+}

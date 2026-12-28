@@ -1,0 +1,102 @@
+\section{Comparison with a scaled arc}\label{s:comparison}
+The difficulty in \eqref{e:cap} is that the path can turn. We now give a sharp distance bound. The reference gradient will be parallel to the actual gradient, with a possibly different norm.
+
+\subsection{Geometry and stopping conditions}
+Fix $0\le z<v$ with $\alpha=\alpha(v,z)<\pi/2$, let $\rho=\rho(v,z)$, and put $\tau=(1-\rho)/a$. Choose orthonormal vectors $e,u$ with $e=g/G$. In dimension one the comparison can be performed in the direct sum of the original space with a real line, placing the path in the original summand. No change in the function is needed.
+
+Set $g_\circ=M(z)e$ and $c=G/M(z)$. For $0\le s\le\tau$ use $w(s)=1-as$ and define
+\begin{align}
+ B^2&=z^2+A s(2-as),\quad B\ge0,\qquad
+ \beta=\alpha(B/w,z),\label{e:B}\\
+ T&=-\cos\beta\, e+\sin\beta\,u,\qquad
+ \Nrm=\sin\beta\,e+\cos\beta\,u,\qquad Z(s)=\int_0^s T\,\dd s.\label{e:T}
+\end{align}
+Since $B^2+bw^2=z^2+b$, we have $B(\tau)=v\rho$. The angle increases from $\arctan z$ to $\alpha$. At positive times
+\[
+ B'=Aw/B,\qquad \beta'=A/B,\qquad T'=(A/B)\Nrm,\qquad
+ \Nrm'=-(A/B)T .
+\]
+The following identities hold even at $m=0$,
+\begin{equation}\label{e:identity}
+ g_\circ-mZ=-wT+B\Nrm,\qquad
+ 2\ip{g_\circ}Z-m\norm Z^2=\Lambda(s).
+\end{equation}
+For the first, both sides start at $g_\circ$ and have derivative $-mT$. The derivative of the second identity is twice the inner product of the first with $T$.
+
+We seek a bound at $h=1+d$ from the following conditions, with $P,W$ denoting coordinates in the final frame,
+\begin{align}
+ Z(\tau)+dg_\circ&=P T(\tau)+W\Nrm(\tau),\label{e:stopA}\\
+ 0<P\le\rho,\qquad
+ \Delta&=\frac{\rho-P}{1+a},\quad R=P+\Delta=\rho-a\Delta,\quad
+ z\Delta=0,\quad W=zR.\label{e:stopB}
+\end{align}
+A positive $\Delta$ means that we append a straight portion of length $\Delta$ along the final tangent. The total length is $S=\tau+\Delta=(1-R)/a$. In particular $0<R<1$. If $m\ne0$, the coordinates in \eqref{e:stopA} can be read off from \eqref{e:identity}. With $k=1+md$ they satisfy
+\begin{equation}\label{e:coord}
+ mP=\rho-kM(z)\cos\alpha,\qquad mW=kM(z)\sin\alpha-v\rho .
+\end{equation}
+
+\begin{prop}[Comparison principle]\label{p:compare}
+If \eqref{e:stopA}--\eqref{e:stopB} hold with $0<d\le1$, then for every admissible objective and starting point the one-step factor is at most $R^2$.
+\end{prop}
+
+\subsection{A potential with a singular initial point}
+Write $X=\ip Zu$. Then $X'=\sin\beta>0$ at positive times. Also $X'$ is concave, since $\beta$ is increasing and concave and its values belong to $[0,\pi/2)$. Consequently $sX'(s)\le2X(s)$. Put $q=X'/X$ for $s>0$. Differentiation of the frame gives
+\begin{equation}\label{e:jacobi}
+ (T/B)'=A(g_\circ-mZ)/B^3,\qquad
+ (X'/B)'=-mAX/B^3,\qquad
+ (q/B)'=-mA/B^3-q^2/B.
+\end{equation}
+Take a path from Lemma~\ref{l:flow} for $S$ and write
+\[
+ e_Y=Y-cZ,\quad r_g=g-mcZ,\quad
+ D_\varepsilon=\Lambda+\varepsilon s^2-2\ip gY+m\norm Y^2\ge0 .
+\]
+On the arc the speed and obstacle inequalities are
+\begin{align}
+ 2\ip{cT}{e_Y'}&\le1-c^2-\norm{e_Y'}^2,\notag\\
+ 2\ip{r_g}{e_Y}&=(1-c^2)\Lambda+m\norm{e_Y}^2+\varepsilon s^2-D_\varepsilon .\label{e:expanded}
+\end{align}
+For $\mathcal P=(2\ip{cT}{e_Y}+q\norm{e_Y}^2)/B$, equations \eqref{e:jacobi} and \eqref{e:expanded} imply
+\begin{equation}\label{e:potential}
+ \mathcal P'\le
+ -\frac{\norm{e_Y'-q e_Y}^2}{B}
+ +(1-c^2)\frac{z^2}{B^3}
+ +\frac{A}{B^3}(\varepsilon s^2-D_\varepsilon).
+\end{equation}
+Indeed, the terms in $mA\norm{e_Y}^2/B^3$ cancel, the cross term completes a square, and $B^2+A\Lambda=z^2$. This choice of potential retains a term of either sign when $c\ne1$.
+
+We have $\norm{e_Y}\le(1+c)s$, $sq\le2$ and $B^2\ge As$. Thus $\mathcal P\to0$ at the origin, even when $z=0$, and the positive error is integrable. As $(w/B)'=-(az^2+A)/B^3$, set
+\begin{equation}\label{e:primitive}
+ I(s)=\int_0^s\frac{z^2}{B(t)^3}\,\dd t=
+ \frac{z(1-zw(s)/B(s))}{az^2+A}\quad (s>0).
+\end{equation}
+When $z=0$ both sides vanish. Integration from a positive time followed by passage to zero gives
+\begin{equation}\label{e:integrated}
+ \mathcal P(s)\le (1-c^2)I(s)+O(\varepsilon),\quad 0<s\le\tau .
+\end{equation}
+
+\subsection{Cancellation at the chosen endpoint}
+Omit the argument $\tau$ on the arc. Define $\lambda_1=BP+\rho W>0$ and $j=W/B\ge0$. The stopping identities give
+\begin{equation}\label{e:multipliers}
+ cZ+dg=\lambda_1 cT/B+jr_g,\qquad
+ \lambda_1 q/B=1+mj,\qquad \lambda_1 I+j\Lambda=0 .
+\end{equation}
+The first identity follows from the frame, and the second from the first by projection onto $u$ and division by $cX$. For the third, if $z=0$, then $I=j=0$. Otherwise $P=\rho,W=z\rho$ and $a\Lambda=\rho^2-1$. Multiplying the left side by $aB(az^2+A)$ gives
+\[
+ z\rho\{aB^2+A\rho^2-(az^2+A)\}=0 .
+\]
+It is this cancellation that permits arbitrary scaling of the initial gradient. In fact,
+\begin{align}
+ \norm{Y+dg}^2-\norm{cZ+dg}^2
+ &=2\ip{cZ+dg}{e_Y}+\norm{e_Y}^2 \notag\\
+ &=\lambda_1\mathcal P+j\{(1-c^2)\Lambda+\varepsilon\tau^2-D_\varepsilon\}
+ \le O(\varepsilon)-jD_\varepsilon .\label{e:distance}
+\end{align}
+
+\begin{proof}[Proof of Proposition~\ref{p:compare}]
+Assume $E>0$ and use \eqref{e:scaling}. If $\Delta=0$, then $\norm{cZ(\tau)+dg}^2=c^2(P^2+W^2)=R^2G^2$. If $\Delta>0$, then $z=W=0$ and $c=G\ge1$. The speed bound gives
+\[
+ \limsup_{\varepsilon\downarrow0}\norm{Y(S)+dg}\le cP+\Delta\le cR=RG .
+\]
+In both cases \eqref{e:cap} at $S$ yields $2f(-dg)\le R^2(1/a+G^2)$. To cover $E=0$, first apply the result just proved to $\sigma\norm x^2/2$ at a nonzero point, for $p\le\sigma<1$. Then $(1-h\sigma)^2\le R^2$. Letting $\sigma\uparrow1$ gives $d\le R$, as needed.
+\end{proof}

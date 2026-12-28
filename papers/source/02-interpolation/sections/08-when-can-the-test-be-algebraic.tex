@@ -1,0 +1,46 @@
+\section{When can the test be algebraic?}\label{ip:alg}
+A semialgebraic description can use arbitrary fixed real coefficients, Boolean operations and finitely many auxiliary real variables with any quantifier pattern. By the Tarski--Seidenberg theorem these descriptions give exactly the semialgebraic sets. This includes finite systems of linear matrix inequalities with auxiliary real variables.
+
+\begin{thm}\label{ip:classification}
+Fix $0\le\ell<p<1$, a finite dimension at least two and a finite sample count at least two. The set of interpolable data is semialgebraic if and only if
+\[
+ K=\sqrt{\frac{p-\ell}{p(1-\ell)}}\quad\text{is rational and }K\ne1 .
+\]
+For all $0\le\ell\le p<1$ the relation with $p,\ell$ variable is globally subanalytic.
+\end{thm}
+\begin{proof}
+When $0<K=r/s<1$ for positive integers $r,s$, write $q=\exp(i\theta/s)$ in \eqref{ip:circle}. Choose the sector of the unit circle with argument in $[0,\pi/(2s)]$, bounded by rays with algebraic coefficients. The required coordinates at $\theta$ and $K\theta$ are those of $q^s$ and $q^r$. Time order is encoded by the first of these powers. Thus all constraints in Theorem~\ref{ip:finiteall} use only real closed field operations, even when an entire segment is checked by one universal quantifier. For arbitrary $K$ the formulas involve only restricted analytic functions and field operations. Inverse sine on the compact interval can be defined by interchanging the coordinates of the restricted sine graph. They give a definition in $\ran$, hence global subanalyticity \cite{Val}. The endpoint $\ell=p$ is covered by strong convex interpolation including an unknown minimizer.
+
+\head{An irrational $K$}
+For $0<\ell<p$, fix $D=1$ and center $c=0$ in Section~\ref{ip:anchor}. Take $z=(1/\lambda,0)$, choose $T\in(0,1/\sqrt{a(a-\lambda)})$ and vary $g$ on the upper semicircle with $\norm g^2=1+\lambda a T^2$. Set
+\[
+ Y=g/\lambda,\qquad x=Y+g,\qquad f=aT^2/2+\norm g^2/2 .
+\]
+Here $\tau=0$. The feasible vector with smallest first coordinate is, in complex notation,
+\[
+ g=(\cos\theta+i\sin\theta/K)\exp(-iK\theta),\qquad
+ \sin\theta=T\sqrt{a(a-\lambda)}.
+\]
+This follows by the attaining path of Theorem~\ref{ip:anchored} and the angle bound. If interpolation were semialgebraic then the graph of this extremal vector would be too, by quantifying the other points. Dividing by the first factor would give a semialgebraic graph for $s\mapsto\cos(K\arcsin s)$ on $(0,1)$.
+
+Any semialgebraic graph over an interval satisfies a nonzero polynomial equation. Indeed at each point some nonzero polynomial in a finite sign description must vanish since the graph has empty interior. Take the product. Substitution of $(\sin t,\cos(Kt))$ yields a real analytic identity, hence one holding on the entire real line. For irrational $K$ replacing $t$ by $t+2j\pi$ gives infinitely many distinct second coordinates at each fixed first coordinate. Hence all coefficients vanish on an interval, a contradiction.
+
+\head{The affine endpoint}
+When $\ell=0$ take $Y_0=0$, $g_0=(1,0)$, $E_0=b^2/(2a)$ and $Y_1=(-1/(2a),-z/a)$, $g_1=(0,1)$, $E_1=0$. Convert back by $x_i=Y_i+g_i,\ f_i=E_i+\norm{g_i}^2/2$. For $1/\sqrt2<b<1$, Theorem~\ref{ip:closed} gives exactly
+\[
+ z\le\tfrac12\left(\arcsin b+b\sqrt{1-b^2}\right)-\pi/8 .
+\]
+Thus a semialgebraic test would make the graph of $\arcsin b$ semialgebraic on this interval. Applying the preceding polynomial argument to $(\sin t,t)$ rules this out. Both constructions work in all larger dimensions by projection and for extra samples by repetition.
+\end{proof}
+
+\head{Consequences}
+With algebraic $p,\ell$ and rational $K\ne1$, the feasible relation over the real algebraic numbers leads to a decision procedure for algebraic data. With $0<K<1$ rational, the parameter relation is $\ell=p(1-K^2)/(1-pK^2)$ and the interpolation relation is semialgebraic jointly along that curve. In general, definability using restricted trigonometric functions does not by itself supply an unconditional symbolic decision procedure. The two small tests above have additional structure that makes exact comparisons possible.
+
+\subsection{Deciding the anchored test for rational data}
+In the curved case of Theorem~\ref{ip:anchored}, all the angles in \eqref{ip:angle} can be written as $\arg(\sqrt u+i\sqrt v)$ with rational $u,v\ge0$. For the angle of $w,g$ use $u=\ip wg^2$ and $v=\norm w^2\norm g^2-u$. Directed interval refinement by square roots and inverse tangents decides all strict comparisons.
+
+For irrational $K$ equality is impossible. Indeed $\exp(2i(\theta_T-\theta_\tau))$ is algebraic and different from zero and one. At equality a value of its $K$th power would be algebraic, contradicting Gelfond--Schneider. For the transcendence results used here and below see \cite{trans}. For $K=r/s$ rational let $A$ be the right side minus the left side of \eqref{ip:angle}. Refine until the sign is decided or $|sA|<1$. In the latter case equality is equivalent to a zero imaginary part of $\exp(2isA)$. Use
+\[
+ \exp(2i\arg(\sqrt u+i\sqrt v))=\frac{u-v+2i\sqrt{uv}}{u+v}.
+\]
+After integer powers, multiply at most five factors. The imaginary part is a rational linear combination of square roots of rationals. Group them by square class and sum within each class. Distinct classes are linearly independent over the rationals, by the distinct sign characters of the multiquadratic extension. This avoids factoring the radicands. A nonzero test result permits continued interval refinement until the comparison is strict. No polynomial running-time assertion is needed.

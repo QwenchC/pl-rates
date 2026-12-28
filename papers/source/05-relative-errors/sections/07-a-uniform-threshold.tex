@@ -1,0 +1,115 @@
+\section{A uniform threshold}\label{sec:cap}
+The criterion in Theorem~\ref{thm:search} simplifies after taking the supremum over the problem parameters. The threshold describes attainment of the worst case, and gives no reason to increase the actual measurement error.
+\begin{thm}\label{thm:cap}
+For $\theta=\arccos e\in(0,\pi/2]$, set $\sigma=\sin\theta$. Then
+\begin{equation}\label{eq:limitxi}
+ \sup_{\substack{0<p<1\\-1\le\ell<0}}\Xi_e=C^2,\qquad
+ C=\frac{\theta-e\sigma}{\sigma^2}
+ =\frac{\int_0^\theta\sin^2 u\,\dd u}{\int_0^\theta\sin u\cos u\,\dd u}.
+\end{equation}
+Every parameter pair admits simultaneous equality with unique searches if and only if $e\ge e_c=\cos\theta_c$, where $\theta_c$ is the unique solution in $(0,\pi/2)$ of $\theta_c=\sin\theta_c(\sin\theta_c+\cos\theta_c)$. In particular
+\[
+ 0.35675382578647846397 < e_c < 0.35675382578647846398.
+\]
+\end{thm}
+Here $C>\tan(\theta/2)$ by $\theta>\sigma$. Differentiation gives $C'=2(\sigma-\theta e)/\sigma^3>0$ and the endpoint values are $0$ and $\pi/2$. Thus \eqref{eq:limitxi} implies the threshold claim. The following proof uses finite polynomial sign certificates, specified below.
+
+\subsection{Two moments on the arc}
+Consider the first future arc in the coordinates of Section~\ref{sec:line}, starting with gradient of unit norm. Put
+\[
+ x=\arctan z,\quad y=\theta-x,\quad f_0=y-x,\quad \lambda=m/A\in(0,1).
+\]
+In this section $\lambda$ is independent of the envelope parameter. Parameterize by the tangent angle $u$ from the negative vertical axis. With arclength $s$, normal coefficient $b(u)$ and tangential weight $w$, the arc equations give
+$\dd u/\dd s=A/b$, $b'=w$ and $w'=-ab/A$. Hence
+\begin{align*}
+ b(x)&=\sin x,\quad b'(x)=\cos x,\quad b''+b=\lambda b,\\
+ b(v')&=\sin v'+\lambda\int_x^{v'}\sin(v'-u)b(u)\,\dd u .
+\end{align*}
+In particular $\sin u\le b(u)\le l(u)=\sin x+(u-x)\cos x\le u$. At the other end $b(y)/b'(y)=v$, the end parameter of the arc. Since $(b'\sin u-b\cos u)'=\lambda b\sin u\ge0$, we get $1/(1+z/v)\le\cos x\sin y/\sigma$.
+
+Integrating the displacement gives
+\[
+ N=\int_x^y b(u)\sin u\,\dd u=Aq\sigma,\quad
+ D_b=\int_x^y b(u)\cos u\,\dd u=A(d+eq),\quad c=N/D_b .
+\]
+In particular
+\[
+ J_b=\int_x^y b(u)\cos(\theta+x-u)\,\dd u=A\cos x(t_0-z\sigma d).
+\]
+By \eqref{eq:stat}, $\lambda J_b-\sigma\sin x=(m-n)t_0\cos x\le0$. The kernel is nonnegative, giving
+\begin{equation}\label{eq:J0}
+ \lambda\le\min(1,\sigma\sin x/J_0),\quad
+ J_0=\int_x^y\sin u\cos(\theta+x-u)\,\dd u
+ =\frac{f_0\sin(\theta+x)-\sin x\sin f_0}{2}>0 .
+\end{equation}
+
+\head{A sufficient bound}
+Write
+\begin{align*}
+ L_0&=\int_x^y(C\cos u-\sin u)\sin u\,\dd u
+ =\tfrac12(\theta\sin f_0/\sigma-f_0),\\
+ K_0&=2\int_{\theta/2}^y(v'-\theta/2)\int_x^{v'}(v'-u)u\,\dd u\,\dd v'
+ =\frac{17x f_0^4}{192}+\frac{49f_0^5}{1920}.
+\end{align*}
+Since $C>\tan(\theta/2)$ and $\sqrt{1+C^2}<2$, we have
+$\sin v'-C\cos v'\le2(v'-\theta/2)_+$. Substitute the integral equation for $b$ into the moments, using $\sin(v'-u)b(u)\le(v'-u)u$. This proves
+\[
+ C D_b-N\ge L_0-\lambda K_0 .
+\]
+Also $(N-zD_b)\cos x\le S_l$, where
+\[
+ S_l=\int_x^y l(u)\sin(u-x)\,\dd u
+ =\sin x(1-\cos f_0)+\cos x(\sin f_0-f_0\cos f_0).
+\]
+We will verify the two-variable inequality
+\begin{equation}\label{eq:enough}
+ L_0>\min(1,\sigma\sin x/J_0)
+ \left[K_0+\frac12\left(\cos x-\frac{\sin x}{C}\right)\cos x\frac{\sin y}\sigma S_l\right].
+\end{equation}
+It gives $C>c$ since $z<\tan(\theta/2)<C$, and then
+\[
+ C-c>\frac{\lambda\cos^2 x}{2(1+z/v)}(1-z/C)(c-z).
+\]
+Now $(C+c)(1-z/C)\ge2(c-z)$, so
+\[
+ C^2>c^2+\frac{\lambda\cos^2 x}{1+z/v}(c-z)^2\ge\Xi_e .
+\]
+Conversely take $\ell=-1$ and let $p\uparrow1$. Then $m=n=1/2$, $\lambda\to0$ and $z\to0$ by $e\le r\le1-p(1-e)$ and \eqref{eq:stat}. The integral equation and $b(u)\le u$ show that $b-\sin$ tends to zero uniformly on the arc. Thus $c\to C$ and $\Xi_e\to C^2$.
+
+\subsection{Integer verification of the sufficient bound}
+Let $w=\theta^2,\ t=x/\theta,\ T=1-2t$. Use the rectangle $[0,5/2]\times[0,1/2]$ in $(w,t)$. In the application $w,t,T$ are all strictly positive. Define the continuous extensions of
+\[
+ S(u)=\frac{\sin u}u,\quad V(u)=\frac{1-\cos u}{u^2},\quad
+ P(u)=\frac{\sin u-u\cos u}{u^3},\quad W=\frac{1-S(2\theta)}w .
+\]
+Set $S=S(\theta)$, so $W=CS^2/\theta$. Introduce
+\begin{align*}
+ D&=(S(f_0)-S)/(wt), &J&=(1+t)S(\theta+x)-tS(x)S(f_0),\\
+ U&=wT^2(17t/192+49T/1920), &Z&=tS(x)V(f_0)+T\cos x\,P(f_0),
+\end{align*}
+\[
+ R=2SWU+(\cos x\,W-tS(x)S^2)\cos x(1-t)S(y)Z .
+\]
+We have $L_0=\theta^3 TtD/(2S),\ J_0=\theta^2 TJ/2,\ K_0=\theta^3T^2 U$ and $S_l=\theta^3T^2 Z$. The bracket in \eqref{eq:enough} is $\theta^3T^2R/(2SW)$. Use the second choice in the minimum for $t\le1/4$ and the first for $t\ge1/4$. It suffices to check respectively
+\begin{equation}\label{eq:twosigns}
+ D J W-2S S(x) R>0,\qquad t D W-T R>0 .
+\end{equation}
+
+Use alternating Taylor polynomials in the squared argument for $S,\cos,V,P$, with upper degree four and lower degree five, counting from zero. For $W$ use coefficients $(-1)^i4^{i+1}/(2i+3)!$. For $D$ use
+\[
+ \sum_{i=0}^\infty \frac{2(-w)^i}{(2i+3)!}\sum_{j=0}^{2i+1} T^j .
+\]
+Alternating remainders apply since $\theta+x\le3\pi/4$, successive geometric sums have ratio at most two and the ratio for $W$ is bounded by $4w/20$. To bound $R$ above, expand it as a sum of products and take upper factors in positive terms and lower ones in subtracted terms. Bound $J$ in the opposite direction. All needed lower factors in the subtractions are nonnegative by the alternating series, for example $S\ge1-w/6$ and its degree-five polynomial has the same lower bound. The lower polynomials of $D,W$ are positive by grouping terms in pairs. Since $J>0$, even a negative lower polynomial for $J$ still yields a valid lower bound in the first expression of \eqref{eq:twosigns}.
+
+For each resulting lower polynomial and each of its variables $u\in[l,h]$, substitute $(l+h b)/(1+b)$, multiply by $(1+b)^{\deg_u}$ and clear positive denominators. The integer computations in \code{verify_threshold.py} give the following results.
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Range of $t$ & Bidegree & Positive & Zero & Negative\\
+\midrule
+$[0,1/4]$ & $(39,53)$ & 2159 & 1 & 0\\
+$[1/4,1/2]$ & $(31,46)$ & 1504 & 0 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+The sole zero is the constant coefficient. The origin is excluded. The leading faces give strict positivity at the upper endpoints too. This proves \eqref{eq:twosigns} and completes the proof. The script also checks 7606 coefficients with degrees six and seven, and brackets the root by sign tests with directed integer rounding. Independent reconstruction from the integrals, using a Bernstein basis conversion, is provided in \code{check_relative.py}.\hfill$\square$

@@ -1,0 +1,91 @@
+\section{Introduction}\label{sec:problem}
+A gradient step followed by a proximal map can achieve its worst performance on a decomposition with two quadratic terms when the step is small. This observation suggests a simple way to tune the method. Optimize first over quadratic decompositions, then take the step with the best resulting bound. We show where this prescription fails and determine the loss on the full class.
+
+\head{An instance of the discrepancy}
+Suppose the smooth term is convex and $\mu/L=2/3$. At the step $3/(2L)$ every finite-dimensional quadratic decomposition gives a one-step ratio at most $1/4$. A rational example already yields $152/605$. On the full class the sharp ratio satisfies
+\begin{equation}\label{ex:pg}
+ 0.28540037992769029887\ \le\ \rate_1\ \le\ 0.28540037992769029888 .
+\end{equation}
+The optimal step $1.4207082608\ldots/L$ lowers the factor to $0.2644064104\ldots$. At horizon $N$ each factor is raised to the $N$th power. Appendix~\ref{app:code} explains the enclosures.
+
+\subsection{Model and exact rate}
+
+Let $\HH$ be a real Hilbert space. We divide both terms of the objective by $L>0$ and the original stepsize by $1/L$. Write $F=f+h$ and subtract its finite infimum, so that $\inf F=0$. Assume that $f$ is differentiable with $1$-Lipschitz gradient, $f-\ell\norm{\cdot}^2/2$ is convex for $-1\le\ell\le1$, and $h$ is proper, lower semicontinuous and convex. The hypothesis on the sum is
+\begin{equation}\label{eq:pl}
+ 2p F(u)\le \norm{v}^2
+ \quad\text{for all } u\in\operatorname{dom} h,\quad
+ v\in\del F(u):=\nabla f(u)+\del h(u).
+\end{equation}
+An empty subdifferential imposes no constraint at that point. This formulation agrees with the infimum over the entire subdifferential. It permits both constrained problems and nonconvex sums. If $\ell>p$, replace $p$ by $\ell$ throughout. Indeed strong convexity and the infimum give \eqref{eq:pl} with that larger parameter.
+
+For the inverse normalized step $\beta=1/(\gamma L)>0$ write
+\begin{equation}\label{eq:step}
+ x^+=\arg\min_u\{h(u)+\ip{\nabla f(x)}{u-x}+\tfrac{\beta}{2}\norm{u-x}^2\},\qquad
+ a=1-\beta,\quad b=\beta-\ell,\quad\Delta=1-\ell.
+\end{equation}
+Let $\rate_N$ be the supremum of $F(x_N)/F(x_0)$ over the indicated problems and $0<F(x_0)<\infty$. The normalization of the initial objective is immaterial. A zero gap stays zero by the first-order condition for a minimizer.
+
+\begin{thm}[Exact constant steps]\label{th:main}
+Suppose $0<p\le1$ and $-1\le\ell\le p$. Then $\rate_N=D^{2N}$ for every $N\ge1$. The amplitude $D=D(\beta)$ is as follows.
+\begin{enumerate}[label=\textup{(\roman*)}]
+ \item If $\ell=p$, then $D=\max(|1-\beta|,|\beta-p|)/\beta$.
+ \item If $p=1$ and $\ell<1$, let $\beta_+=(\ell+\sqrt{1+\Delta^2})/2$.
+ Use $D=b/(b+1)$ for $\beta\ge\beta_+$ and $D=a/\beta$ below it.
+ \item For $\ell<p<1$, use the same $\beta_+$. Let $\beta_-$ be the unique root in $(\max(1/2,(1+\ell)/2),\beta_+)$ of
+ \[
+ (2\beta-1)(b-\ell a)=2pa^2.
+ \]
+ Then
+ \[
+ D=
+ \begin{cases}
+ b/(b+p),& \beta\ge\beta_+,\\
+ \text{the amplitude of Section~\ref{sec:scalar}},&\beta_-<\beta<\beta_+,\\
+ a/\beta,&0<\beta\le\beta_-.
+ \end{cases}
+ \]
+\end{enumerate}
+For each choice of parameters one instance in dimension at most two, with a finite regularizer, attains the formula for all $N$ simultaneously.
+\end{thm}
+
+The same argument bounds a variable-step run by the product of the one-step factors. The product is sharp when all steps use the same outer quadratic. We make no general product assertion for varying steps inside the middle range.
+
+\head{Thresholds}
+$\beta_+$ solves $(2\beta-1)b=a$. At this point the left side of the equation for $\beta_-$ minus the right side is $a(1-\ell a/b-2pa)>0$ since $1-2a=a/b$. At $\beta=\max(1/2,(1+\ell)/2)$ the difference is negative. On this interval $b-\ell a>0$ and increases weakly with $\beta$, proving uniqueness. In particular $a,b>0$ and $a<b$ in the middle.
+
+\head{Related results}
+Cortild and Ketels \cite[Theorem~4.1]{CK} prove the small-step formula for $\gamma L\le1$ by an envelope argument, with the PL assumption on the sum as in \eqref{eq:pl}. The first range here extends beyond 1 whenever $\ell<1$. Kong, Jiang and He \cite[Theorems 1 and 3]{KJH} obtain explicit performance bounds under a sublevel-set PL hypothesis. For a strongly convex smooth term, Taylor, Hendrickx and Glineur \cite{THG} establish sharp rates, including for objective accuracy. Our item (i) recovers that case. The distinction between subgradient PL and conditions using a proximal residual matters in defining the problem.
+
+\head{Proof strategy}
+Section~\ref{sec:scalar} gives the scalar evaluation. After treating the outer steps in Section~\ref{sec:ends}, we construct the planar example in Sections~\ref{sec:contact}--\ref{sec:pl}. The upper bound starts in Section~\ref{sec:action}. Its sign conditions are established in Sections~\ref{sec:low}--\ref{sec:finalweight}. Section~\ref{sec:opt} derives the optimality criterion.
+
+\head{The size of the gap}
+The table gives the normalized step $s=\gamma L$ minimizing $\rate_N$, and the corresponding one-step ratio. The third column gives the optimum over the two outer quadratic examples, in squared units. In particular the best step for the latter two examples need not minimize the true worst case.
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$p$&$\ell$&Quadratic ratio&Optimal $s$&$\rate_1$ at optimum\\ \midrule
+$1/10$ & $-1$ & 0.88006436 & 1.63973963 & 0.88672580 \\
+$1/10$ & $0$ & 0.71282353 & 1.84617596 & 0.72876922 \\
+$1/2$ & $-1$ & 0.57502759 & 1.62269276 & 0.58344554 \\
+$1/2$ & $0$ & 0.31534156 & 1.43643250 & 0.34125691 \\
+$1/2$ & $9/20$ & 0.13125513 & 1.36916886 & 0.13669134 \\
+$2/3$ & $-1$ & 0.49584054 & 1.61988253 & 0.50149079 \\
+$2/3$ & $0$ & 0.25000000 & 1.42070826 & 0.26440641 \\
+$9/10$ & $-1$ & 0.41130271 & 1.61817937 & 0.41290194 \\
+$9/10$ & $0$ & 0.19026284 & 1.41462118 & 0.19356025 \\
+\bottomrule
+\end{tabular}
+\end{center}
+The numerical checker uses the power series of the two columns from the midpoint, independently of the calculator's transfer from one endpoint to the other. The scope of the formal and interval checks is detailed at the end.
+
+\begin{figure}[htb]
+\centering
+\begin{tabular}{@{}cc@{}}
+\textsf{\small Convex smooth term, $p=2/3$}&
+\textsf{\small General smooth term, $p=1/2$}\\[2pt]
+\pgConvex & \pgGeneral
+\end{tabular}
+\caption{Worst one-step ratio (solid) and worst ratio for quadratic decompositions (dashed). The shaded interval requires the two branches of Section~\ref{sec:scalar}. The dotted line marks their join and the black dot is the optimum. On each side of the shaded interval the two rates agree.}
+\label{fig:pgcurve}
+\end{figure}

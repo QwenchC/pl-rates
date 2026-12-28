@@ -1,0 +1,78 @@
+\section{The value and the optimal coefficients}\label{tq:curve}
+\subsection{Envelope identity}
+Along any open branch,
+\begin{equation}\label{tq:env}
+ \frac{\dd Q}{\dd a}=-\frac1{a(a+R^2)}\sum_i\int_V^{r_i}\omega_i,\qquad
+ \gr:=-\frac{\dd Q}{\dd p}=
+ \frac{(1+a)^2 u_*}{a(a+R^2)}
+ \sum_{\rm segments}\gamma_i\xi A .
+\end{equation}
+To prove this, freeze the reference weights and rescale paths from a nearby solution at $a'$ back to the reference radii. The squared speed bound in Lemma~\ref{tq:slacklem} is now $2\widetilde E_i/(a'r_i^2)$. Thus the right side acquires the term
+\[
+ (a/a'-1)\sum_i\widetilde E_i\int\omega_i/r_i^2 .
+\]
+The left side less this term is differentiable in $a'$, is nonpositive and vanishes at $a'=a$. Changes of $\bout,\delta$ do not affect the last support on the plane. The step perturbation contributes zero derivative by $v_0=u_1 x$. The derivative of the remaining value difference is $f_0 Q'(a)$. This proves \eqref{tq:env}.
+
+At each switch the vanishing segment has zero length or zero weight. Endpoint atoms have no length. Hence \eqref{tq:env} agrees on the two sides, proving that $Q$ is $C^1$. At $p_3$ an additional matching holds. Temporarily keep $t$ independent of $x,B,C,S,\beta$, allowing a signed endpoint atom $j=o^2-\gamma_1l\beta$. The two sides satisfy the same five equations with either $l=\beta$ or $j=0$ imposed as a sixth. At the common root the five equations and $\gr$ all have zero partial derivative in $t$. Indeed $N_1$ has zero length and the derivatives from its moving boundary cancel because direction and density agree at the join. On $A_1$, $\gamma_1t=xo$ is independent of $t$. Finally, the derivative of $u_*^{-1}=o^2+\gamma_1(1/C-l\beta)$ vanishes at $l=\beta$. Both eliminations of $t$ are regular, and the five-variable Jacobian after eliminating $t$ is invertible by the contraction test. The other five parameters therefore have the same first derivative. This proves that $Q$ is $C^2$ at $p_3$.
+
+The following strict open bounds use the derivatives of $\gr$ with respect to $e$, not $p$. They are rounded outwards from the interval tests.
+\begin{center}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+Point&Quantity&Left&Right\\\midrule
+$p_3$&$\gr_{ee}$&$(112,113)$&$(-257,-239)$\\
+$p_2$&$\gr_e$&$(-24.04,-23.98)$&$(-18.79,-18.56)$\\
+$p_1$&$\gr_e$&$(-10.72,-10.69)$&$(-10.62,-10.57)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Since $e(p)$ is regular, these bounds establish the claimed failures of higher differentiability. We check $\gr>0$ and $\dd\gr/\dd p<0$ on the open branches, yielding strict decrease and strict convexity.
+
+\subsection{Step ordering and the largest relative gain}
+For a direct expression let $P_{11}$ again denote coordinate 1 of $\PS_1(V)$ in the gradient basis. The last coordinate of $W_1$ on $N_1$ is $u_*\gamma_1/C$ before the optional atom. On $A_1$ it includes the factor $t\theta/C_w$. Hence
+\begin{align*}
+ h-\bout=d-u_2 P_{11}
+ -\frac{u_*\gamma_1}{aC}\bigg[
+    t\bigg(\frac{m_2(A_1)}B-\frac{x m_1(A_1)}{by}\bigg)
+    +\frac{m_1(N_1)}B-\frac{x t m_0(N_1)}{byl}\bigg].
+\end{align*}
+Near $p=1$ we test $(1-\ve)(h-\bout)/\ve^3$. For stable evaluation, with $n=m_0(A_1)+t m_0(N_1)/l$, use
+\begin{align*}
+ a(h-\bout)&=(R^2-r^2/B)/2+(1/B-1)V^2/2-ax\\
+ &\quad -x(r^2-V^2)/(2B)+(x^2/B-1+x/B)n/o+u_*\gamma_1 D_A/C,\\
+ D_A&=m_1(A_1)/B-xm_0(A_1)/(by)-t[m_2(A_1)/B-xm_1(A_1)/(by)].
+\end{align*}
+This follows from $\PS_0(V)-\PS_1(V)=(d,1,0)$ and $u_2+u_*\gamma_1/C=1$ in type 0.
+
+At $e=0$ the original difference is zero. Each type 3 slab gives either a negative value or a strictly negative derivative. This proves strict negativity for $e>0$ on that branch. The same reasoning with signs reversed and the scaled expression at $\ve=0$ proves positivity in the last chart. Types 2 and 1 have strictly negative difference. In the regular part of type 0 each box has a strict sign or a strictly positive derivative, so all zeros cross from negative to positive. Direct tests at $e=0.48858072,0.48858080$ give the two signs.
+
+For $D(p)=1-Q/z_*^4$, direct differentiation gives
+\begin{equation}\label{tq:gain}
+ z_*^4 D'(p)=\gr-4 Q\frac{1+z_*^2}{(1-p)(1+pz_*^2)} .
+\end{equation}
+The right side is positive in types 3 and 2, negative in type 0 up to $p=1/2$, and has either a strict sign or strictly negative $e$ derivative in each box of type 1. It has opposite signs at $e=0.2297195,0.2297201$. This proves uniqueness of the maximum up to $p=1/2$, with a value above $4\%$. In the last chart solve $\arctan(\ve u)+(1-\ve)u=c$ for $u=z_*/\ve$. This root increases with $\ve$. The inequality $Q/\ve^4>0.96u^4$ holds on every slab in this chart. Thus the maximum is global.
+
+\subsection{Expansion at the well-conditioned end}
+At $\ve=0$ the analytic system of \eqref{tq:high}, in the residual order specified there, has Jacobian
+\[
+ \begin{pmatrix}
+ 0&-1&0&0&0&0\\
+ 0&-c^3&0&0&0&c^2\\
+ 0&-c&1&c&c^2&0\\
+ 0&-2c&0&0&-c^2&0\\
+ 0&c&-1&0&0&0\\
+ 1&-3c/2&0&0&-c^2/2&0
+ \end{pmatrix},\qquad \det=-c^5.
+\]
+Successive coefficients follow by solving with this same matrix against the residual of the previous truncation. The calculation in \code{query_series.py} uses Laurent series over $\mathbb Q(c)$ and the original, unscaled arc integrals. Use $\arctan v=2c-\arctan(1/v)$ for a positive diverging argument. After determining six orders of the variables, the script propagates the first unknown exponent through the output formulas. It gives
+\begin{align*}
+ Q&=c^4\ve^4+\tfrac43 c^6\ve^7-\tfrac14c^6\ve^8-\tfrac45c^8\ve^9+
+       \tfrac14(13c^8-c^{10})\ve^{10}+O(\ve^{11}),\\
+ h-\bout&=\tfrac14c^2\ve^4+O(\ve^5),\qquad
+ \delta=\tfrac12c^4\ve^5+O(\ve^7).
+\end{align*}
+Substituting into $z_*=\ve(c+z_*-\arctan z_*)$ gives
+\[
+ 1-\frac Q{z_*^4}=\frac{c^2}4\ve^4-\frac{(5-c^2)c^4}4\ve^6+O(\ve^7).
+\]
+The absolute difference begins at order eight. This completes the proof of Theorem~\ref{tq:profile}, subject to the finite checks below.

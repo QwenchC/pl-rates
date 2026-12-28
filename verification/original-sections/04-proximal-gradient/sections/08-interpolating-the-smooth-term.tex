@@ -1,0 +1,123 @@
+\section{Interpolating the smooth term}\label{sec:interp}
+
+Use indices $i$ for the points of the arc, the origin $\oo$, and the start $x$ of the proximal step. Keep the convention that $e$ is the arc endpoint. Write $Z_x=x$, $P_i=P_{Z_i}$ and similarly for $Q_i,D_i$ as in Section~\ref{sec:ends}. At $\oo$ all four quantities vanish. Write $s_x=t_x=1,\ s_{\oo}=t_{\oo}=0$. The normalized interpolation inequalities are
+\begin{equation}\label{eq:edge}
+ D_j-D_i-\ip{Q_i}{P_j-P_i}\ge0,\qquad
+ D'=\ip Q {P'}\quad\text{along the path}.
+\end{equation}
+The inequality is $I(i,j)\ge0$ from \eqref{eq:inter}. In the derivative identity $P,Q$ without indices now mean the path variables. We will subtract nonnegative weighted sums of these inequalities from $\mathcal A/(2\Delta)$. A local weight $M$ means including $M(D'-\ip Q{P'})=0$ before integrating by parts. The scalar $M$ is distinct from the planar Hessian $\matM$.
+
+\subsection{Weights and endpoint terms}
+Choose $M>0$ on the arc. Write $E_M=K_e-M_e$ on the radial branch and choose
+\begin{equation}\label{eq:cd}
+ c=\frac{k_0+\rho(1-\rho)E_M}{k_0+(1-\rho)E_M},
+ \qquad \zeta=\frac{1-c}{1-\rho}.
+\end{equation}
+On the straight branch use $c=1,\zeta=0$. All the $G$-weights below split between destinations $x$ and $e$ in the proportions $1-\zeta,\zeta$. If $\zeta=0$ there is no edge to $e$. On the arc use densities
+\begin{equation}\label{eq:weights}
+ \mathsf J=\frac{Mt'-wt}{1-t},\qquad
+ \mathsf G=\frac{s\mathsf J-(Ms)'}c,\qquad
+ \mathsf D=\mathsf J-\mathsf G-w-M'.
+\end{equation}
+They go, respectively, from $x$ to the current point, from that point to the split destinations, and from that point to the origin. In particular
+\begin{equation}\label{eq:basicweights}
+ (c-s)\mathsf G=ws-Ms'+s\mathsf D,\quad
+ (Mt)'=\mathsf J-t(\mathsf G+\mathsf D),\quad
+ (Ms(1-t))'=-c\mathsf G(1-t)-wst.
+\end{equation}
+
+On the radial branch put
+\begin{align*}
+ B_-&=K_--M_-,\quad \mathsf G_0=\alpha B_-/c,\qquad
+ I_0=B_--\mathsf G_0,\\
+ \mathsf J_e&=E_M-\zeta(\mathsf G_0+\textstyle\int\mathsf G),\qquad
+ c_x=k_0-(1-\rho)\mathsf J_e-\textstyle\int(1-s)\mathsf J .
+\end{align*}
+From the initial endpoint use $\mathsf G_0$ to the split destinations and $I_0$ to $\oo$. Use $\mathsf J_e$ from $x$ to $e$ and $c_x$ from $x$ to $\oo$.
+
+On the straight branch use no initial atoms. At $e$ take atoms
+$\mathsf G_e=M_e\rho$ to $x$ and $\mathsf D_e=M_e(1-\rho)$ to $\oo$. Add $\lambda_0 a$ from $\oo$ to $x$, and
+$c_x=L_0-\int(1-s)\mathsf J$ from $x$ to $\oo$. There are no weights on the appended straight segment. In this case we will have $K-M=O(1)$ at the initial point.
+
+\begin{lem}[Sufficient signs]\label{lem:suff}
+It suffices to arrange $0<M_e<K_e$, $\mathsf G,\mathsf J,\mathsf D\ge0$, $c_x\ge0$, and, on the radial branch, $B_-\ge0$. The remaining interior condition is
+\begin{equation}\label{eq:ps}
+ \mathcal K\left(\mathsf G+\mathsf J-
+ \frac{t}{1-t}\mathsf D\right)\ge M^2s^2 .
+\end{equation}
+For the singular initial point require $K-M=O(1)$ and bounded densities.
+\end{lem}
+
+\subsection{Checking the balances}
+First, on the radial branch $c>\rho>\alpha$ and $0<\zeta<1$. Set
+\[
+ W_*=\mathsf G_0(1+\alpha)+\int(1-t)\mathsf G .
+\]
+Integrating the last equation of \eqref{eq:basicweights}, using $\int wst=0$ from \eqref{eq:K} and $k_0\alpha=1-\rho$, gives
+\[
+ c W_*=k_0+\rho(1-\rho)E_M,\quad
+ W_*=k_0+(1-\rho)E_M,\quad (1-\zeta)W_*=k_0 .
+\]
+Consequently
+$(1-\rho)\mathsf J_e=\zeta[\mathsf G_0(\rho+\alpha)+\int(\rho-t)\mathsf G]\ge0$.
+The straight counterpart is
+\[
+ \int(1-t)\mathsf G+\mathsf G_e(1-t_e)=k_0.
+\]
+Here the limit of $Ms$ on the left is $k_0$. We record further identities used for the signs.
+\begin{align}
+ c_x&=\alpha I_0-\int t\mathsf D,\qquad
+ I_0+c_x+\int \mathsf D=1+p\int Kl &&\text{(radial)},\label{eq:cxrad}\\
+ c_x&=\lambda_0 b-t_e\mathsf D_e-\int t\mathsf D &&\text{(straight)}.\label{eq:cxst}
+\end{align}
+For the first and third expressions, integrate $(Mt)'$ and $(Ms)'=s\mathsf J-c\mathsf G$ and subtract to compute $\int(1-s)\mathsf J$. For example on the straight branch this is $mk_0+t_e\mathsf D_e+\int t\mathsf D$, so \eqref{eq:L} gives \eqref{eq:cxst}. The second identity follows on integrating $M'=\mathsf J-\mathsf G-w-\mathsf D$ and $K'=-plK-w$.
+
+Here is the complete cancellation check. For each non-origin index take the following three sums over directed weights $\lambda_{ij}$, interpreting a local edge by differentiation.
+\[
+ B_i=\text{in}-\text{out},\qquad
+ S_i=\sum_j\lambda_{ij}(s_j-s_i),\qquad
+ T_i=\sum_j\lambda_{ji}(t_j-t_i).
+\]
+In the interior the local contributions are $-M',Ms',-Mt'$.
+At the initial and terminal endpoints include $-M_-,M_e$ in the balance only. The resulting values are
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Index&$B_i$&$S_i$&$T_i$\\\midrule
+Arc density&$w$&$ws$&$-wt$\\
+Radial initial point&$-K_-$&0&0\\
+Radial $e$&$\Gamma$&0&0\\
+Radial $x$&$-1$&$-k_0$&$-k_0$\\
+Straight $e$&0&0&0\\
+Straight $x$&0&$-L_0$&$-L_0$\\\bottomrule
+\end{tabular}
+\end{center}
+For example the radial $T_e$ is $(1-\rho)E_M-\zeta W_*=0$ and $T_x=-(1-\zeta)W_*$. At $x$ use the integrated $(Ms)'$ equation for $B_x$ and the definition of $c_x$ for $S_x$. At the singular left point the balance multiplies $D_i=O(s^2)$, so its limit contribution is zero. The differential identities in \eqref{eq:weights} give the density row.
+
+\subsection{Removing the two null modes}
+Multiply the edge residuals in \eqref{eq:edge} by twice their weights and subtract from $\mathcal A/\Delta$. The $B_i$ column cancels all $D_i$. To spell out the remaining polynomial, start with $\mathcal H_1/\Delta$ and add
+\begin{align}
+ &K_-(2\ip{Q_x}{Z_-}-\norm{Q_-}^2)
+  +\int w(\norm Q^2-2\ip Q Z)\notag\\
+ &\qquad+\begin{cases}
+ \Gamma\norm{Q_e}^2-\norm{Q_x}^2&\text{radial},\\
+ \lambda_0(2a\ip{x}{Q_x}-\Delta\norm{Q_x}^2)&\text{straight},
+ \end{cases}\label{eq:polyhigh}\\
+ &\qquad+2\sum_{ij}\lambda_{ij}\ip{Q_i}{P_j-P_i}
+       +2\int M\ip Q{P'}.\notag
+\end{align}
+The sum now excludes the local edge. This follows from $2\phi(Z)=\norm Z^2-\norm Q^2-2D_Z$. At $Z=sP_x,Q=0$ every first variation vanishes. Indeed the pure form is stationary, and the coefficients in the $Q$ directions cancel by the $S_i$ column and \eqref{eq:L}.
+
+Equally, start from $\mathcal H_\ell/\Delta$ and add the same last line together with
+\begin{align*}
+ & K_-(2\ip{P_-}{Z_-}-\norm{P_-}^2-2\ip{P_x}{Z_-})+\int w\norm P^2\\
+ &\qquad+\begin{cases}
+ 2\ip{P_x}{x}-\norm{P_x}^2-\Gamma(2\ip{P_e}{Z_e}-\norm{P_e}^2)&\text{radial},\\
+ \lambda_0(2b\ip x{P_x}-\Delta\norm{P_x}^2)&\text{straight}.
+ \end{cases}
+\end{align*}
+At $Z=tQ_x,P=0$ all variations vanish by $T_i+t_i B_i$ for the edge terms. For the local term this uses integration by parts, including the endpoint balance; at the singular end $Mt P\to0$. The initial $P_x$ coefficient is $mk_0$ before adding $\lambda_0 b$. Thus by linearity of the first variation of a quadratic form, we can work entirely with
+\[
+ \bar Z=Z-sP_x-tQ_x,\qquad \bar Q=Q-tQ_x,\qquad \bar P=\bar Z-\bar Q.
+\]
+At $x$ these variables vanish. This calculation uses the two independent null modes. Replacing $\phi(x)-\Gamma\phi(Z_e)$ at the outset by a bound using only $P_x$ would discard a terminal degree of freedom.

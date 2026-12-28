@@ -1,0 +1,335 @@
+{
+  "margins": [
+    "1111908855191312881/18446744073709551616",
+    "499516324590944707/9223372036854775808",
+    "1799417261011233715/36893488147419103232",
+    "408126961861884043/9223372036854775808",
+    "1503293819139285247/36893488147419103232",
+    "1419610257841034133/36893488147419103232",
+    "696024641161114935/18446744073709551616",
+    "1435412399104020035/36893488147419103232"
+  ],
+  "cells": [
+    {
+      "name": "A-/1/Omega",
+      "degree": [
+        3,
+        1,
+        6
+      ],
+      "positive": 56,
+      "checked": 56
+    },
+    {
+      "name": "A-/1/J",
+      "degree": [
+        3,
+        1,
+        7
+      ],
+      "positive": 64,
+      "checked": 64
+    },
+    {
+      "name": "A-/1/H",
+      "degree": [
+        4,
+        1,
+        8
+      ],
+      "positive": 90,
+      "checked": 90
+    },
+    {
+      "name": "A-/1/endpoint",
+      "degree": [
+        6,
+        2,
+        11
+      ],
+      "positive": 252,
+      "checked": 252
+    },
+    {
+      "name": "A-/q/J",
+      "degree": [
+        4,
+        1,
+        7
+      ],
+      "positive": 80,
+      "checked": 80
+    },
+    {
+      "name": "A-/q/H",
+      "degree": [
+        4,
+        1,
+        8
+      ],
+      "positive": 90,
+      "checked": 90
+    },
+    {
+      "name": "A-/q/endpoint",
+      "degree": [
+        5,
+        1,
+        10
+      ],
+      "positive": 132,
+      "checked": 132
+    },
+    {
+      "name": "A-/return",
+      "degree": [
+        2,
+        0,
+        3
+      ],
+      "positive": 6,
+      "checked": 12
+    },
+    {
+      "name": "A+/1/Omega",
+      "degree": [
+        3,
+        1,
+        6
+      ],
+      "positive": 56,
+      "checked": 56
+    },
+    {
+      "name": "A+/1/J",
+      "degree": [
+        3,
+        1,
+        7
+      ],
+      "positive": 64,
+      "checked": 64
+    },
+    {
+      "name": "A+/1/H",
+      "degree": [
+        4,
+        1,
+        8
+      ],
+      "positive": 90,
+      "checked": 90
+    },
+    {
+      "name": "A+/1/endpoint",
+      "degree": [
+        6,
+        2,
+        11
+      ],
+      "positive": 252,
+      "checked": 252
+    },
+    {
+      "name": "A+/q/J",
+      "degree": [
+        4,
+        1,
+        7
+      ],
+      "positive": 80,
+      "checked": 80
+    },
+    {
+      "name": "A+/q/H",
+      "degree": [
+        4,
+        1,
+        8
+      ],
+      "positive": 90,
+      "checked": 90
+    },
+    {
+      "name": "A+/q/endpoint",
+      "degree": [
+        5,
+        1,
+        10
+      ],
+      "positive": 132,
+      "checked": 132
+    },
+    {
+      "name": "A+/return",
+      "degree": [
+        3,
+        0,
+        3
+      ],
+      "positive": 9,
+      "checked": 16
+    },
+    {
+      "name": "B-/1/Omega",
+      "degree": [
+        5,
+        1,
+        6
+      ],
+      "positive": 72,
+      "checked": 84
+    },
+    {
+      "name": "B-/1/J",
+      "degree": [
+        5,
+        1,
+        7
+      ],
+      "positive": 84,
+      "checked": 96
+    },
+    {
+      "name": "B-/1/H",
+      "degree": [
+        6,
+        1,
+        8
+      ],
+      "positive": 112,
+      "checked": 126
+    },
+    {
+      "name": "B-/1/endpoint",
+      "degree": [
+        8,
+        2,
+        11
+      ],
+      "positive": 279,
+      "checked": 324
+    },
+    {
+      "name": "B-/q/J",
+      "degree": [
+        6,
+        1,
+        7
+      ],
+      "positive": 100,
+      "checked": 112
+    },
+    {
+      "name": "B-/q/H",
+      "degree": [
+        6,
+        1,
+        8
+      ],
+      "positive": 112,
+      "checked": 126
+    },
+    {
+      "name": "B-/q/endpoint",
+      "degree": [
+        7,
+        1,
+        10
+      ],
+      "positive": 156,
+      "checked": 176
+    },
+    {
+      "name": "B-/return",
+      "degree": [
+        2,
+        0,
+        3
+      ],
+      "positive": 8,
+      "checked": 12
+    },
+    {
+      "name": "B+/1/Omega",
+      "degree": [
+        5,
+        1,
+        6
+      ],
+      "positive": 79,
+      "checked": 84
+    },
+    {
+      "name": "B+/1/J",
+      "degree": [
+        5,
+        1,
+        7
+      ],
+      "positive": 90,
+      "checked": 96
+    },
+    {
+      "name": "B+/1/H",
+      "degree": [
+        6,
+        1,
+        8
+      ],
+      "positive": 120,
+      "checked": 126
+    },
+    {
+      "name": "B+/1/endpoint",
+      "degree": [
+        8,
+        2,
+        11
+      ],
+      "positive": 315,
+      "checked": 324
+    },
+    {
+      "name": "B+/q/J",
+      "degree": [
+        6,
+        1,
+        7
+      ],
+      "positive": 106,
+      "checked": 112
+    },
+    {
+      "name": "B+/q/H",
+      "degree": [
+        6,
+        1,
+        8
+      ],
+      "positive": 120,
+      "checked": 126
+    },
+    {
+      "name": "B+/q/endpoint",
+      "degree": [
+        7,
+        1,
+        10
+      ],
+      "positive": 170,
+      "checked": 176
+    },
+    {
+      "name": "B+/return",
+      "degree": [
+        3,
+        0,
+        3
+      ],
+      "positive": 12,
+      "checked": 16
+    }
+  ],
+  "result": "PASS"
+}

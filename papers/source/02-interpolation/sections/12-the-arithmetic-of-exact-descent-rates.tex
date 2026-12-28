@@ -1,0 +1,81 @@
+\section{The arithmetic of exact descent rates}\label{ip:arith}
+For negative curvature an independent source of obstructions is the sharp rate of gradient descent. We record the details since they also distinguish an algebraic function from a transcendental value at a fixed algebraic input.
+
+Let $0<p<1,\ -1\le\ell<p$, put $m=-\lambda$, $n=1-m$, $b=1+m/a$ and $K=\sqrt b$. Here $m$ is a curvature parameter, independent of sample count. Write $R(h)$ for the worst gap ratio for $x-hg(x)$, $r=\sqrt{R(h)}$, $h_*$ for its unique optimal step and $Q=R(h_*)$. The positive solution of $1-(1+a-m)d-(a+m)d^2=0$ is $h_1-1$.
+\begin{thm}\label{ip:ratealg}
+The graph of $R$ is semialgebraic exactly when $K$ is rational and different from one. The same holds for $R^N$ for each positive integer $N$. Suppose further that $p,\ell$ are algebraic.
+\begin{enumerate}[label=(\roman*)]
+\item If $K$ is rational and different from one, then $R(h)$ is algebraic for algebraic $h$, and $h_*,Q$ are algebraic.
+\item Otherwise $R(h)$ is transcendental at every algebraic $1<h<h_1$, and $h_*,Q$ are each transcendental.
+\end{enumerate}
+\end{thm}
+
+\head{Inputs from the sharp-rate formula}
+We use the exact formula, uniqueness of its inversions and planar attainment proved in \cite[Sections 2--6]{GD}. Outside $(1,h_1)$ the rate is $\max(|1-ph|,|1-h|)^2$. Inside write $d=h-1,\ k=1+md$. Just to the right of one, on the short branch there is an increasing coordinate $v>0$ with
+\begin{align}
+ \rho&=\sqrt{b/(b+v^2)},\qquad \alpha=K\arctan(v/K)\in(0,\pi/2),\nonumber\\
+ \frac{\dd r}{\dd d}&=-p\cos\alpha,\qquad k\sin\alpha=\rho v.\label{ip:short}
+\end{align}
+When $m=0$, with $M=\sqrt{1+v^2}$,
+\[
+ \arctan v=v(1-2ad),\qquad
+ 2(1+a)r=M^{-1}+(1-2ad)M .
+\]
+When $m\ne0$ we have $k\cos\alpha=b\rho-(m/p)r$.
+
+On the remaining critical branch there are $v>z\ge0$ such that
+\[
+ r^2=(b+z^2)/(b+v^2),\qquad \theta=\arctan(v/K)-\arctan(z/K).
+\]
+When $m\ne0$ the equations are
+\begin{align}
+ k^2(1+z^2)&=r^2[n^2+(v+mz)^2],\nonumber\\
+ K\theta&=\arctan((v+mz)/n)-\arctan z\in(0,\pi/2).\label{ip:crit}
+\end{align}
+For $m=0$ use
+\begin{align}
+ zv&=d(1+v^2)+1-(1/r^2-1)/(2a),\nonumber\\
+ \arctan v-\arctan z&=\frac{v}{1+v^2}-\frac{z}{1+z^2}
+                       +\frac{2a(v+z)}{1+v^2}.\label{ip:flat}
+\end{align}
+The branches meet at $z=0$ of the critical branch.
+
+\begin{proof}[Proof of Theorem~\ref{ip:ratealg}]
+If the graph is semialgebraic on any short interval immediately to the right of one, so is the derivative graph, by the quantified definition of the derivative. Recover $\sin\alpha$ from \eqref{ip:short} and then
+\[
+ v^2=\frac{b k^2\sin^2\alpha}{b-k^2\sin^2\alpha}.
+\]
+Inverting the monotone relation, obtain a semialgebraic graph on a nonempty open interval for $\arctan v$ if $m=0$, or for $\cos(K\arctan(v/K))$ otherwise. The polynomial argument of Theorem~\ref{ip:classification} applies with $(\tan t,t)$ or $(K\tan t,\cos(Kt))$, multiplying by a sufficient power of $\cos t$ to remove the poles. Use $t+j\pi$ to exclude $m=0$ and irrational $K$ respectively.
+
+For rational $K\ne1$ use the sector construction of Section~\ref{ip:alg} for the short angle and for the difference angle $\theta$ in \eqref{ip:crit}. When $K>1$ also impose $\theta<\pi/(2K)$ to prevent extra turns, and the analogous restriction for $\arctan(v/K)$ on the short branch. Sector rays have algebraic coefficients. Compare the resulting unit vectors for equality with positive angle on the right of \eqref{ip:crit}. Use the positive value of $k$ in unsquared equations. The short endpoint is the critical root with $z=0$. This proves semialgebraicity with coefficients algebraic over the parameter field and proves (i) by uniqueness. Taking integer powers and positive roots preserves semialgebraicity.
+
+For (ii) suppose $h,r$ both algebraic in the stated interval. On the short branch at $m=0$, the equation for $M$ makes $v$ algebraic. The positive algebraic angle $\arctan v=v(1-2ad)$ has algebraic tangent, contrary to Hermite--Lindemann. If $K$ is irrational, then
+\[
+ k^2=b(1-\rho^2)+(b\rho-(m/p)r)^2 .
+\]
+The quadratic coefficient $b^2-b$ is nonzero, so $\rho,v$ are algebraic. Both $\exp(2i\alpha)$ and $\exp(2i\arctan(v/K))$ would be algebraic. The second is different from zero and one. The former is a value of the latter raised to the irrational algebraic power $K$, contrary to Gelfond--Schneider.
+
+On the critical branch, $z^2=r^2v^2-b(1-r^2)$ and either \eqref{ip:crit} or \eqref{ip:flat} gives $zv$ affine in $v^2$. Squaring cannot give an identity because $w(r^2w-b(1-r^2))$ has two distinct roots and cannot be a squared affine polynomial. Thus $z,v$ are algebraic. Equation \eqref{ip:flat} would give a positive algebraic angle with algebraic tangent. Equation \eqref{ip:crit} would give algebraic values of $\exp(2i\theta)$ and $\exp(2iK\theta)$. These are the same two contradictions.
+
+Finally at the optimum $v=n/z-mz$ and $z>0$. An algebraic $Q$ would force algebraic $z$ by
+\[
+ Q=\frac{z^2(b+z^2)}{n^2+(b-2mn)z^2+m^2z^4}.
+\]
+An algebraic $h_*$ would do the same by $h_*=1+(1-z^2)/(2a(1+z^2))$ at $m=0$, and otherwise by
+\[
+ (1+m(h_*-1))^2=\frac{n^2(b+z^2)}{n^2+(b-2mn)z^2+m^2z^4}.
+\]
+This again contradicts the angle equations.
+\end{proof}
+
+\head{Implications for finite optimization}
+By planar attainment, imposing $x_0=0,\ f_0=1,\ x_1=-h g_0$ on two interpolable planar samples and maximizing $f_1$ gives $R(h)$. Thus for irrational $K$ the negative-curvature interpolation problem also cannot have a finite semialgebraic description. This remains true if the data may be embedded in a larger space. No converse for negative curvature follows from this observation. Moreover, a finite SDP with real algebraic coefficients and a finite optimum must have algebraic optimal value by real closed field elimination. Such a program cannot give the transcendental values in (ii), even at one specified algebraic step.
+
+\head{An algebraic example}
+For $\ell=-1,\ p=1/7$ we have $K=2$. On the short branch $k=(1+h)/2=1/\rho$, $h_0=\sqrt6-1$ and $r=2(k+2/k)/7$, giving $R(4/3)=14641/21609$. At the optimum, taking the tangent of half of \eqref{ip:crit} gives
+\[
+ \frac{1-z}{1+z}=\frac{2(v-z)}{4+vz},\quad v=\frac{1-z^2}{2z},\qquad
+ z^4+5z^3-3z^2+7z-2=0.
+\]
+The polynomial increases on $[0,1]$. Its unique root there gives $h_*\simeq1.66627735585$ and $Q\simeq0.65714073531$, satisfying
+$64Q^4-368Q^3+668Q^2-493Q+128=0$.

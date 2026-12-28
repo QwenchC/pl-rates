@@ -1,0 +1,91 @@
+\section{Attainment with two tied minimizers}\label{s:ties}
+We now prove part (iv) of Theorem~\ref{t:line}. The construction gives exactly two minimizing points on every line of the selected trajectory, both on its forward ray. The first is the trial point at $H$. The second is a distant point at which we can repeat the construction. To attain the bound we need exact local equality at the center of each ball, with strict inequalities available where the local model is modified.
+
+\subsection{A direction of strict improvement at PL contacts}
+Use the one-arc example of \eqref{e:saddle} with minimum at the origin. Write it as $F$, with $g=\nabla F$, starting point $v_0$, unit vector $e=-g(v_0)/\norm{g(v_0)}$ and $v_1=v_0-Hg(v_0)$. Thus $F(v_1)=QF(v_0)$. At both $v_j$ we have
+\[
+ \norm{g(v_j)}^2<2F(v_j)<\norm{v_j}^2 .
+\]
+The first inequality follows from the positive remaining weights. Equality in the upper bound from the origin would force $g(v_j)=v_j$ by touching, contradicting the first inequality.
+
+Consider any $v$ with $F(v)>0$ and $\norm{g(v)}^2=2pF(v)$. In the proof of Lemma~\ref{l:earliest}, $c_0^2>A/m$ strictly. The squared estimate in that proof forces $D=0$ and $P_c=-wT_c$ at equality. The proof applies to the truncated curve as well. Consequently $Y=v-g(v)$ is the point $Z(s_c)$ and $g(v)=-wT_c$. Since the remaining curve has length $w/a$ and ends at zero, $aY/w$ is the average of the negative unit tangents on that part. Its angle sector has width $\phi=\pi/2-2\arctan z$, $z=z_*$. It follows that
+\begin{equation}\label{e:tilt}
+ \norm{g(v)-pv}^2\le
+ 2(1-p)^2(1-\cos\phi)\norm{g(v)}^2 .
+\end{equation}
+In fact $2(1-p)(1-\cos\phi)<1$. Put $s=(1-p)/(1+p)$. By the quadratic benchmark $\sqrt Q\ge s$, so $z=n\sqrt Q/(1+md)\ge s/3$. Therefore $\cos\phi=2z/(1+z^2)\ge6s/(9+s^2)$. The desired inequality reduces to
+$-3s^3+25s^2-27s+9\ge22s^2-27s+9>0$.
+
+Choose $\lambda<1$ close enough to one to give
+\[
+ \lambda>p,\quad \lambda\norm{v_j}^2>2F(v_j),\quad
+ 2(1-p)^2(1-\cos\phi)<1-p/\lambda .
+\]
+Also require $q=1-\lambda$ to satisfy $q/(1-nq)<(1-\sqrt p)/2$. For every positive PL contact, \eqref{e:tilt} implies
+\begin{equation}\label{e:mixslack}
+ \lambda(\lambda-p)\norm v^2-\norm{g(v)-\lambda v}^2>0.
+\end{equation}
+Indeed $p$ times the left side equals $(\lambda-p)\norm{g(v)}^2-\lambda\norm{g(v)-pv}^2$.
+
+\subsection{Two objectives with a common quadratic tail}
+Let $J(v)=\lambda\norm v^2/2$. Write $M_nK$ for the Moreau envelope with penalty $\norm{v-u}^2/(2n)$. With $\psi$ as in \eqref{e:lift} and $K=\psi^*$ we have
+\[
+ F(v)=\norm v^2/2-M_nK(v).
+\]
+Indeed the term subtracted in \eqref{e:moreau} after expansion is $(\psi+n\norm{\cdot}^2/2)^*(v)$. The identity follows by taking the conjugate of the sum, or directly by testing the two minimizers using $v-nP_v\in\partial\psi(P_v)$. Here $K$ is convex, nonnegative, vanishes at zero and has a finite Lipschitz constant $B$ by compactness of the domain of $\psi$.
+
+For $C_0>0$ put
+\[
+ K_0(u)=\max\{K(u),q\norm u^2/(2(1-nq))-C_0\},\qquad
+ F_0(v)=\norm v^2/2-M_nK_0(v).
+\]
+This preserves curvatures in $[\ell,1]$ since $M_n K_0$ is convex with $1/n$-Lipschitz gradient. On any prescribed ball $F_0=F$ for $C_0$ large, since the proximal point for $K$ has norm at most $\norm v$. Far enough out, the quadratic strictly dominates at its own proximal point $(1-nq)v$, giving $F_0=J+C_0$ there.
+
+These modifications preserve PL and the unique line minimum. To see this first take the prescribed ball large enough to contain $v_0,v_1$. The proximal point for $K_0$ also has norm at most $\norm v$. By the subgradient rule for a maximum,
+\[
+ \norm{g_0(v)-v}\le\max\{B,q\norm v/(1-nq)\},
+ \qquad F_0(v)\le\norm v^2/2,\quad g_0=\nabla F_0 .
+\]
+Also $M_n K_0(v)\le K_0(v)\le\max\{B\norm v,q\norm v^2/(2(1-nq))\}$. Thus outside a sufficiently large prescribed ball we have $\norm{g_0(v)}>(1+\sqrt p)\norm v/2$ and $F_0(v)>F(v_0)$. Both estimates are independent of $C_0$.
+
+Choose a smooth $\chi$ taking values in $[0,1]$, zero on $[0,1]$ and one on $[2,\infty)$. Put $F_1(v)=J(v)+C_0\chi(\norm v/R)$ with $R$ so large that $F_1=J$ on the prescribed ball and both curvature bounds of $F_1$ lie strictly inside $(p,1)$. This is possible because the added Hessian has norm $O(C_0/R^2)$. The functions $F_0$ and $F_1$ agree outside a finite ball.
+
+\head{Short interpolations}
+Write $F_\epsilon=(1-\epsilon)F_0+\epsilon F_1$. There is a fixed $0<\epsilon_*<1$ such that for $0\le\epsilon\le\epsilon_*$ the following hold.
+\begin{enumerate}[label=(\alph*)]
+ \item The curvature bounds lie in $[\ell+\sigma\epsilon,1-\sigma\epsilon]$ for some $\sigma>0$ independent of $\epsilon$.
+ \item The PL parameter is at least $p$ and is strictly larger for every fixed positive $\epsilon$.
+ \item For $\epsilon>0$, $F_\epsilon(v_0)>F_0(v_0)$ and $F_\epsilon(v_0+se)>QF_0(v_0)$ for all $s\in\R$.
+\end{enumerate}
+The first assertion follows by interpolation. For the second, let $\mathcal D(F)=\norm{\nabla F}^2-2pF$. Then
+\[
+ \mathcal D(F_\epsilon)=(1-\epsilon)\mathcal D(F_0)+\epsilon\mathcal D(F_1)
+       -\epsilon(1-\epsilon)\norm{\nabla F_0-\nabla F_1}^2 .
+\]
+Near zero use Lemma~\ref{l:local} and the stronger local convexity of $F_1$. At infinity use the common tail. On the remaining compact annulus, every zero of $\mathcal D(F_0)$ lies in the prescribed ball and \eqref{e:mixslack} gives a strictly positive derivative in $\epsilon$ there. Compactness gives a uniform choice of $\epsilon_*$ and strict positivity on the annulus for fixed $\epsilon>0$. For (c) use $F_1>F_0$ near $v_0,v_1$, the strict inequality in \eqref{e:saddle} away from $v_1$ on compact segments, and the common quadratic tail.
+\subsection{An exact local model and the farther minimum}
+Take two orthogonal planes $U,V$ as in Section~\ref{s:remote}. Define
+\[
+ \mathcal F(u,v)=F_{\epsilon(u)}(v_0+v),\qquad
+ \epsilon(u)=\epsilon_*\zeta(\norm u^2/R_{\rm mix}^2).
+\]
+Take $\zeta$ smooth, zero at zero, positive elsewhere on the positive half-line, bounded by one, and one from argument one onward. Taking the square of such a cutoff gives
+\[
+ \norm{D\epsilon}\le C\sqrt\epsilon/R_{\rm mix},\qquad
+ \norm{D^2\epsilon}\le C/R_{\rm mix}^2 .
+\]
+The $V$ gradient alone proves PL. Since $F_1-F_0$ and its gradient are bounded, the mixed term in a second derivative in direction $(a,b)$ is bounded in magnitude by $C\sqrt\epsilon\norm a\norm b/R_{\rm mix}$ and the purely horizontal term by $C\norm a^2/R_{\rm mix}^2$. The mixed term can be absorbed by $(\sigma/2)\epsilon\norm b^2+C'\norm a^2/R_{\rm mix}^2$. Since $\ell<0<1$, taking $R_{\rm mix}$ large gives both curvature bounds $[\ell,1]$. These estimates hold almost everywhere on each line by the one-variable product rule. Integrating gives the two quadratic bounds. They imply a $1$-Lipschitz gradient, for instance by first mollifying. Outside a finite ball $\mathcal F(u,v)=F_{\rm out}(v):=F_{\epsilon_*}(v_0+v)$, since either $\epsilon=\epsilon_*$ or the two objectives agree. The outer objective has uniform slack in both curvatures and in PL.
+
+Use the centers and rotations of Section~\ref{s:remote} with $B_i=Q^{i/2}/2$. Fix an inner radius $R_{\rm in}$ larger than the threshold just described and $H\norm{g(v_0)}$. In $\norm w\le R_{\rm in}$ put
+\[
+ f(c_i+w)=B_i^2\mathcal F\big(O_i(\pi/2)w/B_i\big).
+\]
+Beyond this ball use \eqref{e:rotate} with $F_{\rm out}$, keeping $\chi_i=1$ on a neighborhood of $R_{\rm in}$, then decreasing slowly to zero in the variable $\log(1+\norm w^2)$. The expressions agree on a neighborhood of the join. The estimates \eqref{e:slow} hold with arbitrarily small constants. The same differentiation proof works for $C^{1,1}$ outer functions. Along a smooth path in $V$ the gradient is locally Lipschitz in the path parameter. At differentiability points its derivative paired with the path velocity lies between the two curvature bounds times the squared speed, by taking difference quotients. This supplies exactly the Hessian estimate used there. The strict margins of $F_{\rm out}$ allow the final multiplier to be one. Complete the construction with the same choice of $D_i$ and background $F_{\rm out}(Px)$, whose zero is attained away from the balls.
+
+At $c_i$ the value is $B_i^2F_0(v_0)$ and the negative gradient is $B_i\norm{g(v_0)}u_i$. Only two balls meet its search line.
+\begin{itemize}
+ \item In the current inner ball $s u_i$ is rotated entirely into $V$ along $e$. Here $\epsilon=0$. Exactly the point with $s=B_iH\norm{g(v_0)}$ attains the target value $QB_i^2F_0(v_0)$. In the surrounding annulus the projected argument is still a multiple of $e$, and $b\ge B_i$. Property (c) gives strict inequality.
+ \item In the next ball $u_i$ is unaffected by the rotation and the vertical argument is zero. In the inner part only the center has $\epsilon=0$. Its value is $B_{i+1}^2F_0(v_0)=QB_i^2F_0(v_0)$. Everywhere else, including the annulus, property (c) gives a larger value.
+ \item The background value on this line is $F_{\rm out}(0)>F_0(v_0)$.
+\end{itemize}
+The second minimizing point is strictly farther. Choosing it gives the next center and repeats the construction for all horizons. This completes the proof of Theorem~\ref{t:line}.\hfill$\square$

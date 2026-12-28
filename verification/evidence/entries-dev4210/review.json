@@ -1,0 +1,38 @@
+{
+  "Paper01": {
+    "count": 107,
+    "distinct_references": 107,
+    "log_sha256": "968d9296e5ac85deb44e5953f7233b53abaa4a403a62fc1e3700437bf17a2ede",
+    "source_sha256": "13754a9b734e1363863151480f74a09d3bf007c64bc94f250d3511acd7ce31c7"
+  },
+  "Paper02": {
+    "count": 122,
+    "distinct_references": 121,
+    "log_sha256": "fde2dacfc092c897ca8df833b7333eaa43b16382f6d4d7956824664b4b403c14",
+    "source_sha256": "6fe3101a2856c5edc6ce6d54f2baa08b327a788321a880dc77e942adfd2d39a0"
+  },
+  "Paper03": {
+    "count": 263,
+    "distinct_references": 263,
+    "log_sha256": "a1b64a03f99172b8336e16ac25694b12dc12861bc7d86ee7a934524246fbb659",
+    "source_sha256": "52ce43953f524f4fcb13596e30b7e843f17c726299504b5b71b344249a349764"
+  },
+  "Paper04": {
+    "count": 111,
+    "distinct_references": 79,
+    "log_sha256": "4463dc175a65b95201873b4e24af183ff32cba5fe4dd84a56a99331b5f38493c",
+    "source_sha256": "fc39b4bf17aa1f1f2c20a5b08fb7349d7ac861f28851921582c21ef710dc8d4a"
+  },
+  "Paper05": {
+    "count": 110,
+    "distinct_references": 110,
+    "log_sha256": "a1efb131cbe99b522ce8923a8ec7e2dde9ebf65ebcf6a2300ad58f1896aa2db5",
+    "source_sha256": "f5621e6a0f161ad21410a3e42ff96c2048ac0806c7201259e42fb9fb2fadb3cb"
+  },
+  "Paper06": {
+    "count": 359,
+    "distinct_references": 325,
+    "log_sha256": "6276c7c782f1a9eadeff05422579ab37b5c2d46672b55ea9dbef6a4fb3ad4a22",
+    "source_sha256": "54e47d25e767912ad097f758177e2b2814809201218123834bff866e83bbe20f"
+  }
+}

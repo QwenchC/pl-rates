@@ -1,0 +1,68 @@
+\section{Certifying the lower-curvature range}\label{sec:low}
+
+We now give a computer-assisted proof of Lemma~\ref{lem:suff}'s sign hypotheses. The two parts meet at $\ell=3/4$. The computational claims concern continuous boxes of parameters, including the whole arc. Details of the integer implementation and the reproduction commands appear in Appendix~\ref{app:code}.
+
+\subsection{A backward scalar equation}
+For $-1\le\ell\le3/4$ take $\tau(1)=2/(1+q)$ and solve \eqref{eq:ric} backwards. Since $\rho<1$ and $\rho<c$ in both open branches, the right side is regular in $\tau$ even at $s=0$. When $\mathsf D=0$ the endpoint signs follow directly. In the radial case \eqref{eq:cxrad} gives $I_0=(1+p\int Kl)/(1+\alpha)>0$ and $c_x=\alpha I_0$. In the straight case
+$\lambda_0 b=K_e A(1-t_e)\ge t_e M_e(1-\rho)$, giving $c_x\ge0$ by \eqref{eq:cxst}. A bounded $\tau$ implies $K-M=O(1)$ and bounded $\mathsf G,\mathsf J$ at the singular end.
+
+\begin{lem}[Interval certificate I]\label{lem:low}
+On both open branches, for $-1\le\ell\le3/4$, the backward solution exists on $[-1,1]$ and satisfies \eqref{eq:tauineq}.
+\end{lem}
+
+\begin{proof}
+We describe the finite verification. For $\ell\le0$ the lower bound on $G$ in Section~\ref{sec:scalar} gives $\Delta G\ge4/(3\sqrt{1-q})$. For $\ell\ge0$ let
+\[
+ \xi=\Delta q/(1-q),\qquad \gamma=(1+\xi)^{-1/2}.
+\]
+By \eqref{eq:matmin}, $1+q\ge\Delta qG\ge2\xi\gamma\Gamma_0$ with $\Gamma_0\ge2/3$ by $\sqrt{r_{zt}}\ge1-t^2$. Thus $\xi<3$. These bounds imply $q<15/16$ throughout the present range.
+
+\head{Enclosing the transfer}
+Use $y\in[-1,1]$ and set
+$\mathcal B=\sqrt r/\nu,\ \mathcal C=1/(\sqrt r\,\omega)$.
+For $m=1$ the coefficient matrix for $\sqrt\omega s,\sqrt\nu v$ has zero diagonal and off-diagonals $q\mathcal B,p\mathcal C$. The transfer has nonnegative entries which increase weakly along $y$. We keep the two explicit factors $q,p$ separate. For a slab of length $d_y$ let $\mathcal B,\mathcal C$ also denote their interval ranges. The averages are enclosed by the intersection of those ranges with the midpoint valuations plus $d_y^2/24$ times an interval for the second derivative. With $V=q/\omega,\ W=\ell q/\nu$, these second derivatives are
+\begin{align*}
+ \mathcal B'' &=\mathcal B\{y^2(3W-V)^2+
+ 3W(1+\ell qy^2)/\nu-V(1+qy^2)/\omega\},\\
+ \mathcal C'' &=\mathcal C\{y^2(3V-W)^2+
+ 3V(1+qy^2)/\omega-W(1+\ell qy^2)/\nu\}.
+\end{align*}
+Set $u=pq d_y^2\mathcal B\mathcal C$. If its upper endpoint is at least 1, subdivide. Otherwise the local increment matrix has each diagonal entry enclosed by
+\[
+ 1+u/2+[0,1]\,u^2/(24-u).
+\]
+Its upper right entry divided by $q$ is enclosed by
+$d_y[\operatorname{avg}\mathcal B+\mathcal B(u/6+[0,1]u^2/(120-3u))]$.
+For the other off-diagonal exchange the two coefficient functions and remove the factor $p$. These bounds follow by iterating the integral equation in time order. The simplex of order $j$ has volume $d_y^j/j!$ and the alternating products are positive. The geometric remainders use the ratios bounded by $u/24$ and $u/40$, respectively.
+
+Propagate by interval matrix multiplication. At the end undo the square-root scaling, intersect the two diagonals and use $A^2=1+pqGB$. Discard boxes with $\delta<0$ and enclose the branch parameters by the formulas of Section~\ref{sec:scalar}. For the arc interior the monotone transfers enclose both scaled variables between adjacent knots. For general $m$ the off-diagonal factors change from $q,p$ to $o,mp$, with product unchanged. Also $s\le\rho\sqrt{(1-q)/\omega}$. This describes the operations in \pgid{advance}, \pgid{cone} and \pgid{slab}.
+
+\head{Barrier on each slab}
+Let $F(y,t_*)$ denote the right side of \eqref{eq:ric} at $\tau=t_*$. Start at a right knot with an enclosing interval. From its lower endpoint $b_0$ use a lower affine barrier $b_0-d v_0$ at distance $d$ to the left. It is enough to have
+\[
+ v_0(\omega+d\,D_F)\ \ge\ F(y,b_0),\qquad
+ D_F=\frac{F(y,b_0-dv_0)-F(y,b_0)}{-dv_0}.
+\]
+Use the derivative at zero increment. The upper barrier reverses the inequality and starts at the upper endpoint. Scalar comparison in reversed time traps the solution, so it cannot blow up within the slab. In \pgid{verify} an interval for the secant is computed on a tentative range $\mathcal I$ from the exact quadratic formula. Writing $i=o/(c-s)$, $j=1/(1-t)$ and $B(y,b)=i(b-y)-j(1-qyb)$, it is
+\[
+ ms B(y,b_0)+(rv+ms\mathcal I)(i+qyj)+q(b_0+\mathcal I)-3qy\Delta/\nu .
+\]
+The factor $i+qyj$ is nonnegative since its numerator is $o[1+my(c-2s)]$ and $0\le s\le c\le1$.
+
+For a lower barrier take the upper endpoint of $F(y,b_0)$, called $G_*$. If $G_*>0$, divide by the lower bound on $\omega+dD_F$ using $d_y\min(0,D_F)$ for the correction. Otherwise divide by the upper bound using $d_y\max(0,D_F)$. Round the left value downward. For the upper barrier use the lower endpoint and the opposite denominator choices, rounding upward. Require positive divisors and check that the resulting entire line lies in $\mathcal I$. Since the rounded line has the required slope inequality this procedure includes endpoint rounding errors.
+
+Test the first two inequalities of \eqref{eq:tauineq} on the union of the barrier ranges. In the third one, both factors increase weakly with $\tau$ because $i-qyj$ has numerator $o(1-myc)\ge0$. Hence testing the lower value suffices.
+
+\head{Near the join}
+A separate option, \pgid{skipEnd}, uses the constant barriers $1$ and $B_*$ with $1\le B_*\le\min(12,1/q)$ and a right interval contained in that range. It is used only for $y>0$. The ratio of the small denominators satisfies
+\[
+ 1\le\frac{1-t}{c-s}\le R_*:=1+\frac{\omega}{qy}+
+ \begin{cases}(1-\rho)/\rho&\text{radial},\\
+ (1-q)/o&\text{straight}.
+ \end{cases}
+\]
+Indeed $\rho-s\ge(1-y)qys/\omega$, by the positive differential equation to the right of $y$. In the radial case use $(1-c)/(c-\rho)=(1-\rho)E_M/k_0$. In the straight case use $1-m=(1-q)(1-\rho)/o$. The program tests $F(y,1)(1-t)\le0$ using $R_*$, and $F(y,B_*)(c-s)\ge0$ using the lower ratio bound. It checks the last sign in \eqref{eq:tauineq} at 1 with just the $J_*$ term. These cleared tests remain effective even on boxes whose closure meets the join.
+
+\head{Coverage}
+The exact runs in Appendix~\ref{app:code} have zero unresolved boxes for both branches. All comparisons use outward bounds. A failed transfer enclosure, failed barrier or unsuccessful sign test triggers subdivision, never a positive result. This proves the lemma.
+\end{proof}

@@ -1,0 +1,13 @@
+\section{Discussion}\label{tq:discussion}
+\subsection{Two comparisons with different adversaries}
+Figure~\ref{tq:fig} and Table~\ref{tq:table} summarize the coefficients. Theorem~\ref{tq:profile} measures the gain from choosing the two updates jointly. Theorem~\ref{tq:coin} measures the additional benefit of hiding a choice from the adversary. These effects have different baselines. For instance, at $p=1/2$ the best constant step used twice gives $z_*^4=0.02627947\ldots$, while the optimal deterministic method has $Q=0.02610837\ldots$. The reduction of roughly $0.65\%$ is present before any private randomization is used.
+
+To see the role of the coin, denote the two output ratios on a fixed instance $f$ by $R_+(f)$ and $R_-(f)$. Separate worst cases give only
+\[
+ \sup_f\frac{R_+(f)+R_-(f)}2
+ \ \le\ \frac{\sup_f R_+(f)+\sup_f R_-(f)}2 .
+\]
+In dimensions covered by Theorem~\ref{tq:main}, each term on the right before averaging is at least $Q$. A proof that the left side is smaller than $Q$ must use information lost on passing to the right side. Section~\ref{tq:random} obtains that information from supports relating the two candidate runs.
+
+\subsection{Limits of the conclusion}
+The deterministic minimax statement permits arbitrary outputs, so the third coefficient is chosen against the same adversary as the two step lengths. The upper bound is independent of the dimension. The resisting construction uses additional directions, and the exact value in smaller dimensions need not follow. The strict randomized separation leaves the finite-$p$ randomized optimum undetermined. A separate analysis \cite{Budgets} computes its first correction at large condition numbers. Neither a two-query optimum nor a strict improvement after a single restart establishes an optimal rule at longer horizons.

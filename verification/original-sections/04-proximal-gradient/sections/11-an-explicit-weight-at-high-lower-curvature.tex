@@ -1,0 +1,134 @@
+\section{An explicit weight at high lower curvature}\label{sec:high}
+
+For $3/4\le\ell<p<1$ we allow a positive density $\mathsf D$ to the origin. This removes the need to follow a scalar solution into the corner $(\ell,q)=(1,1)$. Choose
+\begin{equation}\label{eq:explicit}
+ T=z\tau=\frac{\theta+z}{1+z\theta+(1-\theta^2)/8}
+       =\frac{\theta+U}{1+\theta U},\qquad U=\frac{8z-\theta}{9}.
+\end{equation}
+Then $T\ge0$, $1-\theta T>0$ and $T-\theta=U(1-\theta T)>0$.
+We have $M_-=K_-$ when $\alpha>0$, since $T_-=0$.
+In the straight case $K-M=O(1)$ at the singular end. Here $\mathsf G,\mathsf J,\mathsf D$ are bounded there as can also be seen from the following formulas.
+
+\subsection{The interior conditions}
+For this subsection use $\theta$ as independent variable. Rescale the three densities and $\mathcal K$ accordingly, so $\mathcal K=KS^2/(\Delta l)$ with $l$ from \eqref{eq:motion}. In particular the products in \eqref{eq:ps} are unchanged. Put $\kappa=m/z$, so $t=\kappa\theta S$, and set
+\[
+ R=r_\theta V/S,\quad M=KR/(R+T),\quad L=1-\theta T,\quad
+ A_*=\frac S{c-S},\quad B_*=\frac{\kappa S}{1-t}.
+\]
+With a dot denoting $\omega_\theta\partial_\theta$, set
+\[
+ \Omega=\dot T+p r_\theta+\frac{3\theta\Delta T}{\nu_\theta}-T^2,\qquad
+ g=A_*(T-\theta),\qquad j=B_* L,\qquad
+ d_*=\frac{\Omega/(R+T)+j-g}{1+A_*}.
+\]
+Substitution in \eqref{eq:weights} yields
+\begin{equation}\label{eq:scaled}
+ (\mathsf G,\mathsf J,\mathsf D)=\frac M{\omega_\theta}(g+A_*d_*,j,d_*).
+\end{equation}
+For example $\dot R=p r_\theta-R^2-3\theta\Delta R/\nu_\theta$ and $\mathsf D=\mathsf J-\mathsf G-w-M'$. The singular estimates follow since $M S$ stays bounded, $1/(R+T)=O(S)$ and $g,j=O(S)$ as $S\to0$.
+
+To make all three densities nonnegative it suffices to prove
+\begin{equation}\label{eq:Dsuff}
+ \Omega\ge0,\qquad (c-S)\kappa\ge(1-t)U .
+\end{equation}
+The latter gives $j\ge g$. By \eqref{eq:scaled} the remaining condition \eqref{eq:ps} reads
+\[
+ (R+T)\{g+j+(A_*-t/(1-t))d_*\}\ge\Delta r_\theta .
+\]
+Multiply the left side by $1-t$ and collect terms. The result is
+\[
+ (R+T)\left\{\frac S c(T-\theta)
+  +\kappa SL\left(1+\frac{S/c-t}{1-t}\right)\right\}
+    +(S/c-t)\Omega .
+\]
+Since $S/c\ge S\ge t$, it suffices to show
+\begin{equation}\label{eq:pshigh}
+ B_1 V+J_1 S\ge \Delta,\quad B_1=T-\theta+\kappa L,\quad
+ J_1=\frac{T B_1+(1-\kappa\theta)\Omega}{r_\theta}+\Delta\kappa\theta.
+\end{equation}
+The subscripted coefficients $B_1,J_1$ here are local to the sign calculation.
+
+\subsection{A compact parameter domain}
+Retain $\xi=\Delta q/(1-q)$, $\gamma=(1+\xi)^{-1/2}=\sqrt{r_z}$. In this range
+\begin{equation}\label{eq:xicut}
+ \xi\le7/4,\qquad 3/5\le\gamma\le1 .
+\end{equation}
+Otherwise $q>7/8$ and $\Delta qG\ge 2\xi\gamma\Gamma_0$. The quantity on the right increases with $\xi$ at fixed $q$, and with $q$ at fixed $\xi$. Indeed its integrand has the form $2\xi/\sqrt{(1+\xi)(1+c_t\xi)}$ where $c_t=(1-q)t^2/(1-qt^2)$ decreases in $q$. At $\xi=7/4$ one has $2\xi\gamma\Gamma_0>1+q$ for $7/8\le q<1$. For an integer check divide this interval into eight equal parts. For each part take the left endpoint on the left of the inequality and the right endpoint on the right. Bound $\Gamma_0$ below by eight equal trapezoids in $t$, using concavity of $\sqrt{r_{zt}}$. Rounding the square roots down to multiples of $2^{-32}$ still gives a margin greater than $3/100$ in all eight cases, as recorded in \pgid{xi_cutoff}. The needed concavity follows by differentiation, with first derivative
+$-\Delta q t/[(1-qt^2)^{1/2}(1-\ell qt^2)^{3/2}]$ on $[0,1]$. The function is even.
+
+\subsection{The return density}
+The radial initial ratio obeys
+\begin{equation}\label{eq:ratio}
+ \alpha/\rho\le(1-q)/(1+q).
+\end{equation}
+Indeed in the left side of \eqref{eq:rad} minus its right side, insert $h_0=(1-q)/\Delta$ and replace $pB,A,G$ by their lower bounds $\ell(1+A_0),A_0,G_0$ from \eqref{eq:matmin}. Decrease $G_0$ further to $2/(1-\ell q)$ in all three entries. The resulting expression is zero. Thus $h_0\le(1-q)/\Delta$ and $\rho/\alpha=A+qG/h_0\ge(1+q)/(1-q)$. The ratio bound holds trivially on the straight branch.
+
+Set $y=\theta/z,\ u_0=(8-y)/9$. The second test in \eqref{eq:Dsuff} is
+$S(1-qyu_0)\le c-o u_0$.
+We have $c-o u_0\ge\rho(1-q u_0)$. Indeed on the radial branch
+\[
+ \frac{1-c}{1-\rho}\le\frac{\alpha}{\rho+\alpha}\le\frac{1-q}{2},
+\]
+where the first estimate follows from \eqref{eq:cd} and $E_M\le1/\rho$. On the straight branch use $1-o=\rho(1-q)$.
+Because $P=V-\ell\theta S$ is positive and nondecreasing, integrating $(n_\theta S)'=P\sqrt{r_\theta}$ gives
+\[
+ \frac{S}{\rho}\le\frac{n_z}{n_\theta}
+ \left[\frac{\alpha}{\rho}+
+     (1-\alpha/\rho)\frac{\int_{-1}^y\sqrt{r_{zt}}\,\dd t}{2\Gamma_0}\right].
+\]
+On $[-1,0]$ the fractional integral is at most $(1+y)/2$ by monotonicity of the density there. On $[0,1]$ it is at most $1-3(1-y)/10$ by \eqref{eq:xicut}. Also
+\[
+ \frac{n_z}{n_\theta}\le\frac{1-K_*}{1-K_* y^2},\qquad
+ K_*=\max(7q,15q-7)/8\le(1+\ell)q/2 ,
+\]
+by the arithmetic-geometric mean inequality and concavity and monotonicity of $(1-x)/(1-xy^2)$. It therefore suffices to check
+\begin{equation}\label{eq:Dpoly}
+ (1-qu_0)(1+q)(1-K_* y^2)
+ \ \ge\ (1-qyu_0)(1+q-b_*q(1-y))(1-K_*)
+\end{equation}
+with $b_*=1$ on $[-1,0]$, $3/5$ on $[0,1]$.
+
+\subsection{Reducing the matrix condition to polynomials}
+We verify $\Omega\ge0$ and $J_1\ge0$ at $p=\ell$. This suffices to bound both coefficients for the actual $p$. With the initial data unchanged, the cooperative system bounds both $S,V$ from below by their values at $p=\ell$. In that system $P$ is constant and
+\[
+ n_\theta S=n_z\alpha+(V_-+\ell z\alpha)
+            \int_{-z}^{\theta}\sqrt{r_t}\,\dd t .
+\]
+Write $H_1=J_1+\ell\theta B_1$. We have
+$(z+\kappa)V_-+(1+\ell z\kappa)\alpha=\Delta$ on both branches. Using $\sqrt{r_t}\ge\gamma$ gives \eqref{eq:pshigh} provided that $H_1\ge0$ and
+\begin{align*}
+ A_1&=H_1\gamma(\theta+z)-n_\theta(z+\kappa-B_1)\ge0,\\
+ A_0'&=H_1 n_z-(1-\ell z^2)n_\theta+\ell z A_1\ge0,
+\end{align*}
+where the last line is needed only for $\alpha>0$. These are the coefficients of $V_-$ and $\alpha$ after multiplication by $n_\theta$.
+
+For fixed $q,\ell,y$, $J_1,H_1,A_1$ are affine in $m\in[q,1]$. Put
+\[
+ K_*=9+q y(8-y),\qquad
+ E_*=\frac{z+\kappa-B_1}{\theta+z}
+      =1-\frac{8(1-my)}{K_*},
+\]
+using the continuous endpoint value. This $K_*$ is the positive denominator of $T/z=8(1+y)/K_*$. Since $n_\theta/\gamma\le5\nu_\theta/3$, it suffices in addition to $H_1\ge0$ to verify
+\begin{equation}\label{eq:Hpoly}
+ 3H_1\ge5\nu_\theta
+ \begin{cases}
+ E_* & m=q,\\[2pt]
+ (1-\ell q+\ell q(1+y)E_*)/(1+\ell qy)&m=1 .
+ \end{cases}
+\end{equation}
+In fact the second rational expression is at least $E_*$ and is obtained from $A_0'$ using $n_z=\gamma(1-\ell q)$. A negative right side needs only $H_1\ge0$.
+
+\begin{lem}[Integer certificate II]\label{lem:poly}
+The four signs $\Omega\ge0,\ J_1\ge0,\ H_1\ge0$ and \eqref{eq:Hpoly} hold at the specified parameters. Inequality \eqref{eq:Dpoly} also holds.
+\end{lem}
+\begin{proof}
+Use $p=\ell$ and multiply the first three expressions by $\nu_\theta K_*^2,\ \omega_\theta K_*^2,\ \omega_\theta K_*^2$, respectively. Clear the positive denominator of the last one. Omit the duplicate $\Omega$ test at $m=q$. For the seven resulting polynomials take the two signs of $y$ separately and the following two boxes.
+\[
+ \begin{array}{c|c|c}
+ q&\ell&d'\\ \hline
+ [0,7/8]&1-d'&[0,1/4]\\
+ {[7/8,1]}&1-7d'(1-q)/(4q)&[0,1]
+ \end{array}
+\]
+In the second box multiply also by $16q^2$. This covers the parameters by \eqref{eq:xicut}. Add the four boxes of \eqref{eq:Dpoly}, using its own $K_*$. For each variable with interval $[a,b]$ substitute $(a+bT)/(1+T)$ and multiply by $(1+T)^n$ where $n$ is its degree. Clear the rational endpoint denominators by positive factors. All coefficients in the resulting 32 polynomials are nonnegative. The standalone integer calculation in \pgid{pg_signs.py} gives 3,478 positive coefficients in total. This proves the signs on each closed box by continuity.
+\end{proof}

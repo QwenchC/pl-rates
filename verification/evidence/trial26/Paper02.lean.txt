@@ -1,0 +1,49 @@
+import Family.IPMerge
+import Family.IPCaps
+import Family.IPUnit
+import Family.IPQuarter
+import Family.AProject
+import Papers.Attain
+import Papers.Anchored
+import Papers.ArcZero
+import Papers.PlanarArity
+import Papers.RateAlgebra
+import Papers.VariableData
+import Papers.DefinableMaximum
+import Papers.CountableRules
+import Papers.GramProgram
+import Papers.LocalInputs
+import Papers.RateTranscendental
+/-! Interpolation and finite optimization programs. Selected declarations, not a claim that the manuscript is complete. -/
+#print axioms PL01.Family.Interp.Table.maximum
+#print axioms PL01.Family.Interp.Table.two_sided
+#print axioms PL01.Family.Interp.Anchor.normalized
+#print axioms PL01.Family.Interp.Anchor.Ends.sharp
+#print axioms PL01.Family.Interp.Billiard.finiteall
+#print axioms PL01.Family.Interp.Billiard.Test.finite_test
+#print axioms PL01.Family.Interp.Billiard.StepArc.speed
+#print axioms PL01.Family.Interp.Billiard.Test.zero_time
+#print axioms PL01.Family.Interp.Flow.signed_path
+#print axioms PL01.Family.Interp.CurveHull.Trail.reconstruct
+#print axioms PL01.Family.Interp.PlaneTest.planar_arity
+#print axioms PL01.Family.RealSigns.project
+#print axioms PL01.Family.RealSigns.Sector.fold_good
+#print axioms PL01.Family.RealSigns.Rates.classification
+#print axioms PL01.Family.RealSigns.Rates.algebraic_values
+#print axioms PL01.Family.RealSigns.Rates.transcendental_values
+#print axioms PL01.Family.RealSigns.Charts.Room.trace
+#print axioms PL01.Family.RealSigns.Charts.classification
+#print axioms PL01.Family.RealSigns.Charts.subanalytic
+#print axioms PL01.Family.Interp.countable_witness
+#print axioms PL01.Family.Interp.Rules.original_inf
+#print axioms PL01.Family.Interp.FiniteGram.capped
+#print axioms PL01.Family.Interp.FiniteGram.uncapped
+#print axioms PL01.Family.RealSigns.Rates.angular_reduction
+#print axioms PL01.Family.RealSigns.Rates.angle_obstruction
+#print axioms PL01.Family.RealSigns.Rates.flat_only
+#print axioms PL01.Family.RealSigns.Rates.mixed_only
+#print axioms Complex.transcendental_exp
+#print axioms Setup.gelfondSchneider
+#print axioms PL01.Family.RealSigns.Rates.hermite
+#print axioms PL01.Family.RealSigns.Rates.power_exclusion
+#print axioms PL01.Family.RealSigns.Rates.transcendental_rate

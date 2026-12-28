@@ -1,0 +1,80 @@
+import Papers.ZephyrGlobal
+namespace PL01.Family.TwoQuery.Slate.Profit.Alpha
+open PL01.Family.TwoQuery.Slate.Alpha
+set_option maxRecDepth 64000
+set_option maxHeartbeats 300000000
+def formula : System :=
+  let e0 := Expr.arg 0
+  let e1 := Expr.arg 1
+  let e2 := Expr.arg 2
+  let e3 := Expr.arg 3
+  let e4 := Expr.arg 4
+  let e5 := Expr.arg 5
+  let e6 := Expr.arg 6
+  let e7 := Expr.mul e0 e0
+  let e8 := Expr.mul e1 e1
+  let e9 := Expr.sub e2 e8
+  let e10 := Expr.root 0 e9
+  let e11 := Expr.root 1 e2
+  let e12 := Expr.root 2 e3
+  let e13 := Expr.con 1 1
+  let e14 := Expr.sub e13 e1
+  let e15 := Expr.quot 3 e14 e10
+  let e16 := Expr.quot 4 e10 e11
+  let e20 := Expr.mul e1 e5
+  let e21 := Expr.mul e16 e16
+  let e22 := Expr.mul e20 e20
+  let e23 := Expr.sub e21 e22
+  let e24 := Expr.root 7 e23
+  let e25 := Expr.mul e12 e24
+  let e26 := Expr.quot 8 e20 e25
+  let e27 := Expr.quot 9 e13 e2
+  let e32 := Expr.mul e15 e15
+  let e36 := Expr.mul e5 e5
+  let e37 := Expr.add e27 e36
+  let e38 := Expr.quot 15 e13 e37
+  let e39 := Expr.con 2 1
+  let e40 := Expr.mul e7 e39
+  let e41 := Expr.mul e4 e40
+  let e42 := Expr.add e38 e41
+  let e43 := Expr.quot 16 e13 e42
+  let e44 := Expr.sub e43 e13
+  let e45 := Expr.root 17 e44
+  let e46 := Expr.mul e6 e6
+  let e47 := Expr.add e32 e46
+  let e48 := Expr.root 18 e47
+  let e190 := Expr.quot 46 e10 e15
+  let e191 := Expr.mul e1 e16
+  let e192 := Expr.quot 47 e191 e26
+  let e193 := Expr.mul e6 e190
+  let e194 := Expr.quot 48 e193 e12
+  let e195 := Expr.quot 49 e192 e3
+  let e196 := Expr.add e194 e195
+  let e197 := Expr.mul e48 e190
+  let e198 := Expr.mul e45 e197
+  let e252 := Expr.add e7 e42
+  let e268 := Expr.mul e10 e10
+  let e286 := Expr.add e7 e13
+  let e321 := Expr.arg 7
+  let e322 := Expr.mul e3 e196
+  let e323 := Expr.add e198 e322
+  let e324 := Expr.mul e39 e268
+  let e325 := Expr.add e323 e324
+  let e326 := Expr.mul e7 e321
+  let e327 := Expr.mul e321 e326
+  let e328 := Expr.add e286 e327
+  let e329 := Expr.mul e325 e328
+  let e330 := Expr.con 4 1
+  let e331 := Expr.mul e198 e330
+  let e332 := Expr.mul e321 e321
+  let e333 := Expr.add e13 e332
+  let e334 := Expr.mul e331 e333
+  let e335 := Expr.mul e252 e334
+  let e336 := Expr.sub e329 e335
+  fun i => match i with
+    | 0 => e336
+    | _ => Expr.con 0 1
+
+def indicator := formula 0
+lemma small : (solo cfg).Small := by constructor <;> decide +kernel
+end PL01.Family.TwoQuery.Slate.Profit.Alpha

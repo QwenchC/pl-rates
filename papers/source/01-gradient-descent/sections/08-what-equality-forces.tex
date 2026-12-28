@@ -1,0 +1,87 @@
+\section{What equality forces}\label{s:rigid}
+We now work in the main case $0<p<1,\ -1\le\ell<p$. Fix $h=1+D(z)$ with $z>0$, so $h_0<h<h_1$. Put
+\[
+ d=h-1,\quad r=r(z),\quad k=1+md,\quad j=z/v(z)>0,\quad
+ \theta=\alpha+\arctan z,\quad
+ \eta(z)=\frac{1+z^2}{1/p+z^2}.
+\]
+The angle $\theta$ belongs to $(0,\pi)$. In particular its sine is positive.
+
+\begin{thm}[Equality on the open critical branch]\label{t:rigid}
+Let $x$ have $f(x)>0$, take $G=g(x)$, $y=x-hG$, $U=g(y)$, and suppose $f(y)=r^2 f(x)$. Then
+\begin{equation}\label{e:peak}
+ \frac{\norm G^2}{2f(x)}=\frac{\norm U^2}{2f(y)}=\eta(z),
+ \qquad \ip GU=r\cos\theta\,\norm G^2 .
+\end{equation}
+If $f(y-hU)=r^2f(y)$ as well, then
+\begin{equation}\label{e:third}
+ g(y-hU)=r^2G .
+\end{equation}
+In particular any sequence attaining the sharp constant-step bound at horizon $N$ stays in an affine plane up to $N$. At $h=H$, consecutive gradients are orthogonal.
+\end{thm}
+
+\subsection{Keeping the unused part of the distance bound}
+For $x,G,y$ as above, set
+\[
+ E_1=r^2(2f(x)-\norm G^2),\quad
+ S(u)=E_1+\norm{u-o}^2-2f(u)-n\norm{g(u)-(u-o)}^2 .
+\]
+Here $o$ is an auxiliary center which can vary with a small parameter.
+\begin{lem}[A shared upper quadratic]\label{l:sharing}
+For any finite collection of test points $u$ there are centers $o$ such that, with errors tending to zero,
+\begin{equation}\label{e:sharing}
+ S(u)\ge-o(1),\qquad S(x)\ge-o(1),\qquad
+ \norm{y-o}^2+jS(x)\le r^2\norm G^2+o(1).
+\end{equation}
+No equality assumption is needed.
+\end{lem}
+\begin{proof}
+Under \eqref{e:scaling} take $o=Y(\tau)$ and $\varepsilon\downarrow0$. Then $E_1=r^2/a$ and $S(x)=D_\varepsilon(\tau)-\varepsilon\tau^2$. The last inequality is \eqref{e:distance}. Compare \eqref{e:cap} with the lower support at $u$, testing both at $u+n(g(u)-(u-o))$. This yields the bound on $S(u)$ because $n=1/(1-\ell)$. All test points remain bounded. Undoing the translation and scaling proves the lemma for $2f(x)>\norm G^2$. Otherwise take $o=x-G$ and use \eqref{e:taylor} and $d^2\le r^2$.
+\end{proof}
+
+If the step is tight, applying \eqref{e:sharing} to $y$ gives $n\norm{U-(y-o)}^2+jS(x)\le o(1)$. Thus $o\to y-U$. Both $S(x)$ and $S(y)$ vanish at the limiting center. Consequently
+\begin{align}
+ \norm U^2&=r^2\norm G^2,\label{e:energyA}\\
+ (C_d-nr^2)\norm G^2+2k\ip GU&=(1-r^2)2f(x),\qquad C_d=1+2d+md^2.\label{e:energyB}
+\end{align}
+The coefficient $C_d-nr^2$ is positive. Indeed $nr<k$ by $t>z$, and $k>0$, $C_d=1+d+dk>k$ since $m\le1/2$. At a tight step $f(x-hG)/f(x)$ touches the differentiable majorant $\amp(h)^2$, so
+\begin{equation}\label{e:envelope}
+ \ip GU/f(x)=-2r\amp'(h).
+\end{equation}
+Hence $\norm G^2/f(x)$ has the same value at every tight step. The example in \eqref{e:orbit} identifies it as $2\eta(z)$. Its initial and next gradients make angle $\theta$ by \eqref{e:flip}, giving \eqref{e:peak}. At $h=H$ we have $zt=1$, hence $\theta=\pi/2$.
+
+One further equality follows from $S(x)=0$. With $V=kG-nU$, we have $y+V=x+n(y-U-(x-G))$. This is the point at which the lower support at $x$ touches the upper quadratic centered at $y-U$. That quadratic is precisely the smoothness upper bound at $y$, so
+\begin{equation}\label{e:link}
+ 2f(y+V)=2f(y)+2\ip UV+\norm V^2 .
+\end{equation}
+
+\subsection{Recovering all the quadratics along the arc}
+Work in the normalization \eqref{e:scaling}. From \eqref{e:peak}, $\norm G=M(z)$, so the scale $c$ in Section~\ref{s:comparison} equals one. Choose the two axes of the comparison arc by
+\[
+ e=G/\norm G,\qquad
+ u=\frac{r\cos\theta\,G-U}{r\sin\theta\,\norm G}.
+\]
+They are orthonormal by \eqref{e:peak}, and \eqref{e:flip} gives $Z(\tau)=-dG-U$. We claim that for every $v$,
+\begin{equation}\label{e:sweep}
+ 2f(v)\le w(s)^2/a+\norm{v-Z(s)}^2\qquad(0\le s\le\tau).
+\end{equation}
+
+In fact $e_Y(\tau)=Y(\tau)-Z(\tau)\to0$ by \eqref{e:end}. Now fix $s>0$. By \eqref{e:integrated}, $\mathcal P(s)\le O(\varepsilon)$, while $\mathcal P(\tau)\to0$. Integrating \eqref{e:potential} on $[s,\tau]$ gives
+\[
+ \int_s^\tau\norm{e_Y'-q e_Y}^2/B\,\dd t\to0 .
+\]
+Since $(e_Y/X)'=(e_Y'-q e_Y)/X$ and $X$ is bounded away from zero on this interval, Cauchy--Schwarz implies $e_Y(s)\to0$. Passing to the limit in \eqref{e:cap} gives \eqref{e:sweep}. At $s=0$ use \eqref{e:taylor}. In particular this argument requires no compactness of bounded balls.
+
+Suppose $2f(x+v)=2f(x)+2\ip Gv+\norm v^2$. Then \eqref{e:sweep} at $x+v$ is tight at $s=0$. Taking its right derivative and using $\ip G{T(0)}=-1$ yields $\ip v{T(0)}\le0$. Substitute $T(0)=(-e+zu)/M(z)$ and undo the normalization. The result, writing $C=\cos\theta$ and $S=\sin\theta$, is
+\begin{equation}\label{e:tangent}
+ r(S-zC)\ip vG+z\ip vU\ge0 .
+\end{equation}
+
+\begin{proof}[Completion of Theorem~\ref{t:rigid}]
+Denote $g(y-hU)$ by $B_2$. Use \eqref{e:tangent} at the second step, with $v=V$ from \eqref{e:link}. This gives
+\[
+ 0\le r(S-zC)\left(krC\norm G^2-n\norm U^2\right)
+       +z\left(k\ip G{B_2}-nrC\norm U^2\right).
+\]
+The critical condition reads $k(C+zS)=kM(z)\cos\alpha=nr$. On substituting it and $\norm U^2=r^2\norm G^2$, the right side becomes $zk(\ip G{B_2}-r^2\norm G^2)$. As $zk>0$ and $\norm{B_2}=r^2\norm G$, equality in Cauchy--Schwarz gives \eqref{e:third}. Iterating proves the assertion for every horizon.
+\end{proof}

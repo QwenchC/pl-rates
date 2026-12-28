@@ -1,0 +1,40 @@
+\section{Compactness of gradient observations}\label{s:compact}
+Algorithms given by fixed finite linear combinations of gradients always have worst instances when the ambient Hilbert space may vary. We use this property to prove strict inequalities and differentiate worst-case ratios.
+
+\subsection{A compact set of observations}
+Translate and scale every starting point with positive value to zero with value one. Specifically, for $s=\sqrt{f(x_0)}$ replace $f$ by $F(u)=f(x_0+su)/s^2$. All assumptions persist, and gradient methods using fixed linear combinations are equivariant under this operation. We use models $(\HH,F)$ satisfying
+\[
+ F(0)=1,\qquad F\ge0,\qquad {\rm Lip}(\nabla F)\le1,\qquad
+ F-\ell\norm{\cdot}^2/2\text{ convex},\qquad 2pF\le\norm{\nabla F}^2 .
+\]
+These assumptions alone imply the existence of a zero by the finite-length argument of Theorem~\ref{t:limit}.
+
+A point expression is built from zero by finitely many additions, multiplications by fixed real scalars, and applications of $\nabla F$. An observation is a value of $F$ at such a point, or an inner product of two point expressions. The same expressions can be evaluated on any model.
+\begin{thm}[Compactness]\label{t:compact}
+For any fixed finite or countable list of observations, the set of all simultaneous results over real Hilbert spaces is compact in the product topology. In particular every single observation attains its worst value.
+\end{thm}
+\begin{proof}
+All point expressions have uniformly bounded norm by induction, using $\norm{\nabla F(0)}\le\sqrt2$ and the Lipschitz gradient. All observations are bounded as well. We prove closedness. Take a sequence of models $(\HH_i,F_i)$ whose observation vectors converge. Fix a nonprincipal ultrafilter $\mathcal U$ on the natural numbers. Every bounded real sequence has a limit along $\mathcal U$, by compactness of a closed bounded interval. This limit agrees with ordinary limits when they exist and commutes with continuous functions of a fixed finite number of bounded arguments.
+
+On the vector space of bounded sections $v=(v_i)$, $v_i\in\HH_i$, introduce the positive semidefinite form
+\[
+ [u,v]=\lim_{\mathcal U}\ip{u_i}{v_i}.
+\]
+Quotient by the zero seminorm and complete to a Hilbert space $\HH$. The norm of a class is $\lim_{\mathcal U}\norm{v_i}$. The section $(\nabla F_i(v_i))$ is bounded. Its class depends only on the class of $v$, giving a $1$-Lipschitz map $G$ on the dense subspace. Likewise $\lim_{\mathcal U}\sqrt{2F_i(v_i)}$ defines a nonnegative $1$-Lipschitz function by \eqref{e:taylor}. Extend both by continuity and let $F$ be half the square of the latter.
+
+The two Taylor inequalities and PL pass to the dense subspace and then to $\HH$, with $G$ in place of the gradient. The Taylor remainder is bounded by half the squared displacement. Thus $F$ is Fr\'echet differentiable and $\nabla F=G$. It has all the required properties. Every point expression on this model equals the class of its evaluations on the original models. Consequently all the chosen observations coincide with their limits. Closedness now follows by metrizability of a countable product, giving compactness.
+\end{proof}
+
+There is no dimension bound in this argument. One may restrict models to separable Hilbert spaces by starting with the origin and repeatedly adjoining gradients of a countable dense set in the current closed linear span. The closure of the increasing union is invariant under the gradient by continuity. All point expressions and scores are preserved. Compactness gives no assertion that a finite-dimensional maximum exists for every expression.
+
+\subsection{A common first variation}
+Let $v,u$ be point expressions, and set
+\[
+ W(t)=\max_{(\HH,F)} F(v+tu).
+\]
+\begin{lem}\label{l:common}
+If all maximizers at $t=0$ give the same value $D$ of $\ip{\nabla F(v)}u$, then $W'(0)=D$.
+\end{lem}
+\begin{proof}
+The values $F(v)$, slopes $\ip{\nabla F(v)}u$ and squared norms $\norm u^2$ form a compact set by Theorem~\ref{t:compact}. Along any sequence $t_i\to0$, maximizers at $t_i$ must have $F(v)\to W(0)$, since the linear terms are uniformly bounded and the Taylor errors are at most $t_i^2\norm u^2/2$. Every subsequential limit of their slopes must then be $D$ by the hypothesis and compactness. Thus their slopes tend to $D$. Use these maximizers for the upper estimate and any maximizer at zero for the lower estimate. Both give $W(0)+Dt_i+o(|t_i|)$, proving the assertion for either sign.
+\end{proof}

@@ -1,0 +1,45 @@
+\section{From a matching example to a resisting oracle}\label{tq:adv}
+
+\subsection{A lower bound on the whole output plane}
+There is a useful automatic feasibility condition for the third observation. Integrate equality at contact with plane 2 and interchange the order of integration. By \eqref{tq:shapeeq},
+\[
+ \sum_i\int\frac{\theta^2}{2}\,\dd W_{i2}
+ =q-\sum_i\int W_{i2}\ip{G_2}{T_i}\,\dd\theta
+ =q-u_*\Lau_{22}=q-aC .
+\]
+This measure has total mass one, is supported on $\theta\le z$, and gives positive mass to $0<V<z$. In particular $0<q-aC<C/2$. Choose $x_2$ in the first two coordinates with sufficiently negative inner products with both $G_0$ and $G_1$. Put
+\[
+ r_2=\sqrt{2(q-aC)},\qquad
+ X_2(\theta)=x_2-G_2+(\theta-r_2)G_2/(az).
+\]
+The first two planes have negative values on the path. The bound $r_2<z$ gives the required inequality on the last plane. Lemma~\ref{tq:path} now gives an actual function. Its ordinary convex support at $x_2$ proves $f\ge q/a-C/2$ everywhere on $G_2^\perp$. This also proves attainment of the upper bound for \eqref{tq:method}. The auxiliary observation used to build the function need not coincide with the output.
+
+\subsection{What has to be covered}
+Keep $G_0,R,C,q$ fixed. We will vary the second observation and the first two paths continuously so as to cover the scalar query $-h'G_0$ for every real $h'$. The third path can be added separately each time. Throughout, the first two gradients are independent or positive multiples of one another. The interior part, proved in Sections~\ref{tq:params}--\ref{tq:other}, connects the reference data to $x=0$ on one side and $x=B$ on the other, while retaining nonnegative slacks. We only need continuity of the induced steps along these deformations. No monotonicity of $h'$ is required.
+
+At $x=0$ we can increase $h'$ arbitrarily by translating path 1 in direction $-G_0$. The values on path 0 of support 1 are unaffected, the values on path 1 of support 0 decrease, and the third support is invariant under the translation. Here are the details at the other end.
+
+\begin{lem}\label{tq:prelude}
+Suppose one reaches $x=B<1$, $r\le\min(b,R)$ and $d=S-x$. Suppose also that the first two paths are feasible with $s=t=0$, using the common direction at $V$ for any path ending below $V$. Then every remaining step down to zero and every negative step can be covered with the same first response.
+\end{lem}
+\begin{proof}
+Here $k=\sqrt{1/B-1}$ and $\tau=0$. Path 0 first follows the common direction, then $(\theta,k\theta,C_b)$ up to $b$, then $(\theta,C_1,0)$, stopping at $R$. Put $P_0=P(1,k,\alpha)$ if $R>b$ and $P_0=0$ otherwise.
+
+For $r\le v\le\min(b,R)$ let
+\begin{align*}
+ S'&=(R^2-v^2)/(2a),\qquad U'=k(S'-P_0/a),\\
+ y'&=\min(y,U'),\qquad x'=1-ky',\qquad
+ G_1'=(x',y',0),\qquad h'=S'+ky'.
+\end{align*}
+At $v=r$ we have $U'\ge y$ by $M\ge0$. At the far end $U'\ge0$ since $k(m_1-P_0)=m_0$ on the upper segment if present. Use the same first path and move path 1 to end at the new $Y_1$ at radius $v$, keeping its directions on the shared lower segments. The two gradients have projection $\theta$ on the pair segment. Support 0 on path 1 touches at the endpoint. The minimum slack against plane 1 on path 0 is $y'(U'-y')\ge0$. The admissible upper bound on $q$ from path 1 is $v^2/2$ below $V$, and $V^2/2+z\int_V^v C_b$ above $V$. Both expressions are nondecreasing. If $R\le b$ this already reaches step zero.
+
+When $R>b$, continue with $b\le v\le R$. Set
+\[
+ U(v)=a^{-1}\int_v^R C_1,\quad k_v=\sqrt{1/v^2-1},\quad
+ G_1'=(1-k_v U(v),U(v),0),\quad h'=S'+k_vU(v).
+\]
+Use the first path up to $v$ as path 1. Its endpoint plus $G_1'$ is $-h'G_0$. On the upper segment the slack derivative for plane 1 is $\theta U(v)(k_v-k_\theta)/a$, so its minimum is at $v$. On the two lower segments the projection of $G_1'$ is at least $\theta$. Since $U(b)=U'|_{v=b}$, the new initial step is at least the previous final step. At $R$ the step is zero. Finally, if $h'\le0$ keep the first path for both observations, with $Y_1=Y_0$, $E_1=E_0$, $G_1'=(1-h')G_0$. The inner product of $G_0$ with $X_0-Y_0$ is nonpositive, which verifies the extra support.
+\end{proof}
+
+\subsection{Reduction of arbitrary queries}
+Once the scalar steps are covered, the deterministic lower bound follows. For a first query at $z_0$, pick $e_0$ perpendicular to $z_0$ and answer with the reference $f_0,G_0$. On observing the second query $z_1$, write its projection onto $e_0$ as $-h'G_0$. Choose $e_1$ perpendicular to $e_0,z_0,z_1$ and answer using the corresponding planar data. After seeing the output choose $e_2$ perpendicular to all these vectors and the output. Compose the three-dimensional interpolating function with orthogonal projection onto the selected subspace. This preserves the assumptions. It gives the two answers exactly and puts the output on the plane of the lower bound. In particular, for each deterministic algorithm a single function produces its whole transcript. A common scaling of space and the square root of function value permits any prescribed positive initial gap. The stated dimension counts follow by omitting the vectors constrained by the algorithm model.

@@ -1,0 +1,49 @@
+\section{Verification guide}\label{a:formal}
+\ArchiveNote
+The accompanying source has two roots, \texttt{formal/PL01.lean} for the original full PL problem and \texttt{formal/Family.lean} for the curvature family and extensions. The following list uses the namespace \texttt{PL01.Family} unless otherwise indicated. The parameter \texttt{critical} is $D$ in \eqref{e:D}. The formal ratio is a squared amplitude.
+
+\begin{center}\small
+\renewcommand{\arraystretch}{1.14}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Statement & Lean declaration or entry point\\
+\midrule
+Sharp ratio and optimum & \texttt{worst\_case}, \texttt{optimal\_N}, \texttt{gap\_iff}\\
+Convex formula and steps & \texttt{convex\_best}, \texttt{Check.nonmonotone}\\
+Global construction & \texttt{Trace.objective\_pl}, \texttt{Pattern.exact\_rate}\\
+Short elementary bound & \texttt{PL01.strict\_improvement}, \texttt{elementary\_strict}\\
+Rational example & \texttt{PL01.Box.counterexample}\\
+One dimension and asymptotics & \texttt{PL01.line\_rate}, \texttt{PL01.asymptotic\_global}\\
+Full PL regularity & \texttt{PL01.forced\_irregular}, \texttt{PL01.smooth\_supremum}\\
+Equality on critical steps & \texttt{Peak.gradient\_energy}, \texttt{Peak.rigidity}\\
+Global line search & \texttt{global\_saddle}, \texttt{exact\_line}, \texttt{strict\_line}\\
+Nearest and unique line minima & \texttt{selection}, \texttt{nearest\_strict}, \texttt{choice\_sharp}\\
+Observation compactness & \texttt{Ultra.compact\_observations}\\
+Schedules & \texttt{Schedule.product\_iff}, \texttt{Schedule.short\_sharp}\\
+First variation at $H$ & \texttt{Ultra.sensitivity}, \texttt{Ultra.pair\_slope}\\
+Finite gain and certificates & \texttt{restart\_gain}, \texttt{Coeff.certified}\\
+Explicit parameters & \texttt{Check.general\_pair}, \texttt{Check.convex\_pair}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The kernel checks the translated statements. It does not check the prose, graphics, novelty or bibliographic interpretation. Some arguments here are deliberately shorter than the implementations. For example, the first-variation proof of strict gain uses compactness, while \texttt{restart\_gain} gives a direct quantitative estimate. The implementation for the lifted hull uses compactness of the original generating set and affine bounds on each contact face.
+
+The claims on strict convexity of the step response, the extension of the regularity analysis to every lower curvature, real analytic smoothing, the smooth approximation with unique searches, the two-tie construction, and the general-step derivative beyond $H$ are justified by the mathematical arguments in the text. The formal regularity results include smooth approximation for $\ell=-1$ using compactly supported kernels. The formal four-dimensional example approaches the supremum with unique searches and is $C^{1,1}$. The formal result at $H$ proves the first variation for arbitrary coefficients and horizon.
+
+The numerical certificates use rational enclosures and endpoint signs. In the independent integer implementation, half-angle reductions and alternating series enclose inverse tangents. The Lean calculations for the principal $p=1/2$ samples instead verify signs with small-angle inequalities and repeated tangent doubling. Formula plots and high-precision numerical evaluation serve as illustrations.
+
+\subsection*{How to reproduce the checks}
+The plain Python entry point \texttt{python -B check.py} validates the archived evidence and repeats the numerical enclosures. To rebuild the Lean files with the pinned toolchain and a local copy of the dependencies, use the instructions in \texttt{formal/README.md}. With the family option, this compiles both roots, audits the listed theorems for axioms, and can invoke the independent kernel replay. A fresh build directory is required so that no project object from a previous run is reused.
+
+For a numerical illustration using arbitrary-precision arithmetic, the command
+\begin{center}
+\texttt{python -B src/curvature.py --p 1/2 --h 4/3 --ell=-1 -N 5}
+\end{center}
+returns the branch, the ratio and the best constant step. For a directed certificate distinguishing the two line-search tests in Section~\ref{s:selection}, use
+\begin{center}
+\texttt{python -B src/selection.py --p 1/2 --ell=-3/5}
+\end{center}
+The reported line-search displacement uses the normalization $\norm U=1$. In general the upper bound on the difference of function values scales by $\norm U^2$.
+
+\clearpage

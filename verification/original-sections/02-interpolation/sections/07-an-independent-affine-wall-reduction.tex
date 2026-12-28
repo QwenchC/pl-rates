@@ -1,0 +1,69 @@
+\section{An independent affine-wall reduction}\label{ip:affine}
+We give the proof underlying the formal finite interpolation result at $\ell=0$. This argument avoids differentiating measure-valued multipliers. Project the displacements onto the finite-dimensional gradient span. For sample $i$ set $b=\sqrt{2aE_i}$, $H_j=aB_j(Y_i)$. Seek
+\begin{equation}\label{ip:finiteD}
+ D(b)=0,\qquad\lip D\le1,\qquad W_j(t)=t^2/2+\ip{g_j}{D(t)}\ge H_j,\qquad 0\le t\le b.
+\end{equation}
+This is \eqref{ip:walk} in the coordinates of \eqref{ip:two}. At $b=0$ only the endpoint tests remain.
+
+For each subset $I$ for which the equations $\ip{g_j}q=1$ for $j\in I$ are consistent, let $q_I$ be the minimum-norm solution. It is unique in the span of those gradients. For the empty set use $q=0$.
+\begin{prop}\label{ip:finiteformal}
+If \eqref{ip:finiteD} is feasible it has a solution with at most $2^{2^m}-1$ pieces of the form
+\[
+ -D'(t)=tq+A\sqrt{1-t^2\norm q^2},\qquad
+ q=q_I,\quad A\perp q,\quad \norm A\le1 .
+\]
+The square root must remain real. The resulting finite test allows a vector $A$ of norm less than one.
+\end{prop}
+\begin{proof}
+\emph{Finite grids.} Fix $\ve>0$ and a finite grid $S$ containing $0,b$. Write $d_s$ for the gap to the next point and $d_b=0$. For nonnegative $x_{sj}$ define
+\[
+ \beta_j(t)=\sum_{s\le t}x_{sj},\qquad U(t)=\sum_j g_j\beta_j(t),\qquad
+ L(u)=\sqrt{1+\norm u^2},\qquad v(u)=u/L(u).
+\]
+Minimize
+\[
+ \sum_{s,j}x_{sj}(s^2/2-H_j+\ve)+\sum_{s\in S}d_s L(U(s)).
+\]
+Insert a feasible $D$ at the grid points, sum by parts and use its speed bound. The objective is at least $\ve\sum x_{sj}$, and its value at zero is $b$. A minimizer exists with total mass at most $b/\ve$. Set $D_S(t)=\sum_{s\ge t}d_s v(U(s))$. By testing the partial derivatives in each admissible direction we get on the grid
+\[
+ W_{Sj}(t)=t^2/2+\ip{g_j}{D_S(t)}\ge H_j-\ve,\qquad
+ x_{tj}>0\ \Longrightarrow\ W_{Sj}(t)=H_j-\ve .
+\]
+
+\emph{Limit.} Direct the finite subsets by inclusion and take a cluster point in the compact product of all pointwise bounds. Any finitely many times eventually belong to the grid. Denote the limits by $\beta_j,U,D$. Then $D$ is 1-Lipschitz with $D(b)=0$, and $W_j(t)\ge H_j-\ve$. The functions $\beta_j$ are nondecreasing. A strict inequality at $t$ makes $\beta_j$ locally constant, by the uniform grid Lipschitz bound $b+\norm{g_j}$ for $W_{Sj}$. More precisely, an increase between $s$ and $r$ requires a grid contact there and hence
+$W_j(s)\le H_j-\ve+(b+\norm{g_j})(r-s)$.
+For $s<r$ and $u=s$ or $u=r$, the 1-Lipschitz property of $v$ yields
+\[
+ \norm{D(s)-D(r)-(r-s)v(U(u))}
+ \le(r-s)\sum_j\norm{g_j}(\beta_j(r)-\beta_j(s)).
+\]
+First shrink the interval and then pass to the one-sided limits to obtain the same comparison with the interior limits at its endpoints. The one-sided derivatives of $D$ are therefore $-v(U(t\pm))$.
+
+\emph{Continuity.} At a jump of $\beta_j$ in the interior, contact gives
+$\ip{g_j}{v(U(t-))}\ge t\ge\ip{g_j}{v(U(t+))}$.
+Multiply by the jump sizes and sum. The map $v$ is strictly monotone since
+\[
+ 2\ip{v(x)-v(y)}{x-y}
+ =(L(x)^{-1}+L(y)^{-1})\big(\norm{x-y}^2-(L(x)-L(y))^2\big)
+\]
+and $|L(x)-L(y)|<\norm{x-y}$ if $x\ne y$. It follows that $U(t-)=U(t+)$. Taking the inner product of the total jump with $v(U(t))$ shows that $t$ times the sum of the jumps is zero. Thus all are zero. Use the interior limits at the endpoints. Now $U$ is continuous, $D'=-v(U)$, and at an interior point $\beta_j$ is locally constant unless
+\[
+ \ip{g_j}{U(t)}=Z(t),\qquad Z(t)=t L(U(t)).
+\]
+For every sufficiently nearby $r>t$ the finitely many indices changing between $t$ and $r$ satisfy these equalities at $t$. Thus
+\[
+ \ip{U(t)}{U(r)-U(t)}=Z(t)\sum_j(\beta_j(r)-\beta_j(t))\ge0 .
+\]
+Consequently $L(U(t))$ is nondecreasing globally, as is seen by taking the last maximizer on any interval where a decrease is claimed. The time $Z$ is strictly increasing.
+
+\emph{A largest normal.} Write $I(t)=\{j:\ip{g_j}{U(t)}=Z(t)\}$. On any nondegenerate interval count only the $k$ different sets occurring at interior times. We show inductively that $U$ as a function of $Z$ is piecewise affine with at most $2^k-1$ pieces and every secant slope has norm bounded by the largest $\norm{q_I}$ in the list. At positive time all the defining systems for these sets are consistent since $U/Z$ is a solution.
+
+Choose a largest normal $q_I$, breaking ties by largest cardinality. Whenever all equations of $I$ hold in the interior, $I(t)=I$, since adding equations cannot decrease the minimum norm. Let $C$ be the closed set where those equations hold. If it has a gap $(u,v)$ with both endpoints in $C$, split that gap at any interior point. On each side induction bounds the secant slope by $\norm{q_I}$. But
+\[
+ \ip{q_I}{U(v)-U(u)}=(Z(v)-Z(u))\norm{q_I}^2 .
+\]
+Equality in the two estimates forces both slopes to equal $q_I$, including when it is zero. The splitting point belongs to $C$, a contradiction. Thus $C$ is an interval or a point. On its interior only the gradients in $I$ can contribute to the increments of $U$, so the equations force $U=w+Zq_I$ with $w\perp q_I$. On either side at least one set has disappeared. The induction gives the piece bound, and secants are convex combinations of slopes. The case of no interior set is a degenerate interval.
+
+On an affine piece use $A=w/\sqrt{1+\norm w^2}$ and $U=w+t L(U)q_I$ to get the claimed formula. Let $\ve\downarrow0$. The normals form a finite list, times are bounded, and $A$ stays in a finite-dimensional compact ball. Extract limits, delete zero-length pieces and pass to the limit in the integrals by dominated convergence. This gives \eqref{ip:finiteD}.
+\end{proof}
+As in Section~\ref{ip:finite}, each wall needs at most one interior comparison per piece. The primitive of the square root also covers the case $q=0$ by continuity, where the velocity is constant.

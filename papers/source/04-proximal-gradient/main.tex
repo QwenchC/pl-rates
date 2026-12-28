@@ -1,0 +1,93 @@
+% !TeX program = pdflatex
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[a4paper,top=25mm,bottom=25mm,left=27mm,right=27mm,headheight=15pt,headsep=8mm]{geometry}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{lmodern,amssymb}
+\usepackage{microtype,booktabs,graphicx,enumitem,fancyhdr,titlesec}
+\DisableLigatures[-]{encoding = T1, family = lmtt}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage[pdfencoding=auto,colorlinks,bookmarksnumbered=true]{hyperref}
+\definecolor{ink}{HTML}{172F46}
+\definecolor{jade}{HTML}{006D67}
+\definecolor{slate}{HTML}{4C6575}
+\definecolor{redclay}{HTML}{B44924}
+\definecolor{grid}{HTML}{CBD8DE}
+\definecolor{mint}{HTML}{E7F4F0}
+\input{metadata}
+\input{article-style}
+\theoremstyle{plain}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{definition}
+\newtheorem{rem}[thm]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Ccal}{\mathcal C}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\hh}{\tfrac12}
+\newcommand{\rate}{\mathcal R}
+\newcommand{\amp}{\mathcal A}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Nrm}{\mathsf N}
+\newcommand{\PL}{\mathrm{PL}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv\kern.17em#1}}
+\newcommand{\head}[1]{\par\smallskip\noindent\textbf{\color{ink}#1.}\enspace}
+\numberwithin{equation}{section}
+\newcommand{\DG}{\mathsf D}
+\newcommand{\tr}{\mathsf T}
+\newcommand{\rr}{\mathsf r}
+\newcommand{\jj}{\mathsf j}
+\newcommand{\wt}{\mathsf w}
+\newcommand{\ww}{\omega}
+\newcommand{\vv}{\nu}
+\newcommand{\fo}{F_\star}
+\newcommand{\del}{\partial}
+\newcommand{\e}{\mathrm e}
+\newcommand{\ds}{\displaystyle}
+\newcommand{\sS}{\mathsf S}
+\newcommand{\sV}{\mathsf V}
+\newcommand{\hs}{\widehat s}
+\newcommand{\YY}{\mathcal Y}
+\newcommand{\xx}{\mathbf x}
+\newcommand{\oo}{\mathbf o}
+\newcommand{\matM}{\mathsf M}
+\newcommand{\mS}{\mathcal S}
+\newcommand{\mJ}{\mathcal J}
+\newcommand{\gpl}{\mathcal G}
+\newcommand{\Kc}{\mathcal K}
+\newcommand{\dx}{\,\dd x}
+\newcommand{\dy}{\,\dd y}
+\newcommand{\dt}{\,\dd t}
+\newcommand{\pgid}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\fref}[1]{\textup{(\ref{#1})}}
+\newcommand{\pp}{\mathsf p}
+\input{pgfig}
+
+\begin{document}
+\PaperOpening
+\input{sections/01-introduction}
+\input{sections/02-a-scalar-parametrization}
+\input{sections/03-outer-steps-and-quadratic-comparisons}
+\input{sections/04-a-contact-arc-and-its-endpoints}
+\input{sections/05-one-instance-for-all-horizons}
+\input{sections/06-global-pl-at-every-supporting-slope}
+\input{sections/07-the-upper-bound-as-a-path-inequality}
+\input{sections/08-interpolating-the-smooth-term}
+\input{sections/09-completing-the-path-square}
+\input{sections/10-certifying-the-lower-curvature-range}
+\input{sections/11-an-explicit-weight-at-high-lower-curvature}
+\input{sections/12-the-final-weight-and-the-sharp-upper-bound}
+\input{sections/13-optimality-and-strictness}
+\input{sections/14-discussion}
+\input{sections/15-controlled-paths-in-a-hilbert-space}
+\input{sections/16-verification-and-numerical-evaluation}
+
+\input{disclosure}
+\input{references}
+\end{document}

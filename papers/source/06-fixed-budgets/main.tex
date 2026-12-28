@@ -1,0 +1,80 @@
+% !TeX program = pdflatex
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[a4paper,top=25mm,bottom=25mm,left=27mm,right=27mm,headheight=15pt,headsep=8mm]{geometry}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{lmodern,amssymb}
+\usepackage{microtype,booktabs,graphicx,enumitem,fancyhdr,titlesec}
+\DisableLigatures[-]{encoding = T1, family = lmtt}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage[pdfencoding=auto,colorlinks,bookmarksnumbered=true]{hyperref}
+\definecolor{ink}{HTML}{172F46}
+\definecolor{jade}{HTML}{006D67}
+\definecolor{slate}{HTML}{4C6575}
+\definecolor{redclay}{HTML}{B44924}
+\definecolor{grid}{HTML}{CBD8DE}
+\definecolor{mint}{HTML}{E7F4F0}
+\input{metadata}
+\input{article-style}
+\theoremstyle{plain}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{definition}
+\newtheorem{rem}[thm]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Ccal}{\mathcal C}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\hh}{\tfrac12}
+\newcommand{\rate}{\mathcal R}
+\newcommand{\amp}{\mathcal A}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Nrm}{\mathsf N}
+\newcommand{\PL}{\mathrm{PL}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv\kern.17em#1}}
+\newcommand{\head}[1]{\par\smallskip\noindent\textbf{\color{ink}#1.}\enspace}
+\numberwithin{equation}{section}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ds}{\displaystyle}
+\newcommand{\eqq}[1]{\textup{(\ref{#1})}}
+\newcommand{\ve}{\varepsilon}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\tb}{\textbf}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\ran}{V^{\mathrm{ran}}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\slk}{\mathcal S}
+\newcommand{\xx}{\mathcal A}
+\newcommand{\ddp}{\mathcal D}
+\newcommand{\sch}{\mathcal C}
+\newcommand{\tr}{^{\mathsf T}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\calE}{\mathcal E}
+\newcommand{\calJ}{\mathcal J}
+\newcommand{\calC}{\mathcal C}
+\newcommand{\vx}{\vphantom{1^1}}
+\newcommand{\calL}{\mathcal L}
+\newcommand{\HHH}{\mathcal H}
+\numberwithin{thm}{section}
+\setcounter{secnumdepth}{3}
+
+\begin{document}
+\PaperOpening
+\input{sections/01-introduction}
+\input{sections/02-optimal-tables-at-a-fixed-query-budget}
+\input{sections/03-the-sharp-randomized-correction-at-two-queries}
+\input{sections/04-two-queries-with-relative-gradient-error}
+\input{sections/05-discussion}
+\input{sections/06-reproducibility-and-scope-of-the-certificates}
+
+\input{disclosure}
+\input{references}
+\end{document}

@@ -1,0 +1,28 @@
+Sharp rates under the global Polyak–Łojasiewicz inequality
+Qinqi Sun
+
+Licensing by material
+
+The Lean formalizations, generated Lean certificate modules, verification
+scripts and other original program code are licensed under the Apache
+License, Version 2.0 (LICENSE). This includes the executable code in the
+offline index, verify.py and code in verification/tools and verification/numerics.
+
+The six manuscripts, their PDF and LaTeX versions, original illustrations,
+manuscript excerpts, reports, explanatory documentation, corrections and
+research disclosures are licensed under Creative Commons Attribution 4.0
+International (LICENSE-PAPERS). The same terms cover original written
+material embedded in the offline index and in the claim mappings.
+Attribution name: Qinqi Sun
+Source: https://github.com/QwenchC/pl-rates
+License: https://creativecommons.org/licenses/by/4.0/
+
+These grants cover only the rights the licensor is entitled to grant.
+Third-party materials retain their own licenses and notices. In particular,
+Paper II incorporates adaptations of mathlib sources under Apache-2.0.
+See verification/third_party/README.md, LICENSE-mathlib, sources.json and
+adaptations.json in that directory for upstream credits, versions and
+changes. The notices in the original and adapted files are preserved.
+
+The manuscript disclosures and DISCLOSURE.md describe the contributions
+of Qinqi Sun and OpenAI Codex. No institutional endorsement is implied.

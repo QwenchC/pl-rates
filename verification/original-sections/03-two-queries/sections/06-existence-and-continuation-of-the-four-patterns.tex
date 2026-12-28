@@ -1,0 +1,82 @@
+\section{Existence and continuation of the four patterns}\label{tq:params}
+
+The remaining analytic reductions specify explicit functions of a single compact parameter and a small number of unknowns. All claims of a uniform sign or a nonsingular branch in these reductions are certified by the interval tests described in Appendix~\ref{tq:verify}. We give the formulas because several sign tests involve cancellations at an endpoint or a changing contact.
+
+\subsection{Regular variables}
+For types 2, 1 and 0 with $e\le1$ use $(x,B,C,S,\beta,s)$, recovering $r,R,t$ from the definitions and $j=0$. The six residuals are
+\begin{equation}\label{tq:res}
+ M,\quad H\ \text{or }s,\quad (a+R^2)q_U-(2q-aC)/u_*,
+ \quad \Lau_{11}-2ay^2,\quad \Lau_{22}-aC/u_*,
+ \quad \Lau_{01}/y-a(d+x),
+\end{equation}
+where $q_U$ is the piecewise expression for $Q/u_*$ in \eqref{tq:shapeeq}. In type 2 take $F_0=0$ and test the truncated $H$ separately. To evaluate the last residual we use
+\begin{align*}
+ \Lau_{01}^{(0)}/y&=s m_2(A_0)+m_1(N_0),\\
+ \Lau_{01}^{(1)}/y&=x\Lau_{11}^{(1)}/y^2+(x/y)\int_V^r (T_1)_1 .
+\end{align*}
+The first expression is replaced by zero for endpoint weights only. Superscripts indicate the path. The second identity follows from $W_{10}=xu_*$. Direction components are in orthonormal coordinates.
+
+\subsection{The end near zero}
+In type 3 use $(X,B,C,d,D_0)$ where $X=x/e$ and $D_0=(\tau-t)/e$. Here
+\[
+ S=B+dx,\quad r^2=(1/B+1/C+t^2)^{-1},\quad R^2=r^2+2aS,\qquad
+ u_*^{-1}=o^2-xot=1-x+xoeD_0 .
+\]
+Define, for $m=0,1,2$,
+\[
+ \phi_m(y)=\int_0^1\frac{v^{2m+2}}{(1+yv^2)^{m+1}}\,\dd v,\qquad
+ Z_0=\frac{wD_0}{1+w^2\tau t}.
+\]
+Using $\arctan u=u-u^3\phi_0(u^2)$, divide the first moment and the angle of $A_1$ by $e$, and its deficit by $e^2$. The resulting regular expressions are
+\begin{align*}
+ \widehat A&=wZ_0(1-e^2Z_0^2\phi_0(e^2Z_0^2)),&
+ \widehat m_1&=D_0(\tau+t)r^2 V^2/2,\\
+ \widehat I&=(ewZ_0^3\phi_0(e^2Z_0^2)+D_0Z_0wtr^2)/2,&
+ \widehat m_0&=\tau\widehat m_1-e\widehat I,\qquad
+ \widehat m_2=w^2(\widehat A-\widehat m_0).
+\end{align*}
+The equation for $d$, the value identity and the three matrix equations reduce to
+\begin{align}
+ d+x-S&=o\widehat I,\notag\\
+ (1-x)(1+2S+C)&=(r^2-aC)XoD_0,\notag\\
+ X\widehat m_2&=C^2(o-xt),\label{tq:low}\\
+ Xo\big[(y/B)^2\widehat m_2-2ox\widehat m_1/B+x^2\widehat m_0/B\big]&=2y^2,\notag\\
+ d-x&=X(\widehat m_1/B-x\widehat m_0/(by)).\notag
+\end{align}
+At $e=0$ substitution gives the exact limiting root
+\[
+ (D_0/\sqrt2,1/\sqrt2,1,\sqrt2,D_0),\qquad D_0=2^{1/4}(2+\sqrt2).
+\]
+The first contraction tube contains this root.
+
+\subsection{The end near one}
+For type 0 and $p\ge1/2$ put $\ve=1-p$. Use the six variables
+\begin{equation}\label{tq:high}
+ (X,\mathfrak b,Z_0,U,K,V_0)=
+ (x/\ve^3,b/\ve,z/\ve^2,\alpha/\ve,\beta,s/\ve^2).
+\end{equation}
+Then $t/\ve=XK/(Z_0\sqrt{o^2-\ve^6X^2K^2})$. Write $P_i=\int_V^{r_i} T_i$ in orthonormal coordinates. Replace the first two residuals by
+\[
+ (P_0-P_1)_1-ay,\qquad (P_0-P_1)_2/\ve^3.
+\]
+Indeed, $a(d+x)=(P_0-P_1)_0$, so $M$ equals the first expression times $y/a$ and $H$ equals the second times $z\ve^3$. Divide the next three residuals by $\ve$ and the last by $\ve^2$, using $a(d+x)=m_1(A_0)+m_1(N_0)-(P_1)_0$.
+
+For regular evaluation put $c=\pi/4$ and $\nu(v)=(\arctan v+v/(1+v^2))/2$. Then
+\[
+ \nu(v)=v-v^3\psi_+(v),\qquad \nu(1/v)=c-v^3\psi_-(v),\qquad
+ \psi_\pm(v)=\tfrac12\big((1+v^2)^{-1}\pm\phi_0(v^2)\big).
+\]
+For example, expand
+\[
+ (P_0-P_1)_2=m_0(A_0)+(s/L_0)m_0(N_0)-m_1(A_1)/z-m_0(N_1)/(zl)
+\]
+with $m_0(v,H,K)=v(\nu(vH)-\nu(vK))$ and rationalize the coefficients of $c$ using $W^{-2}-b^{-2}=\tau^2$. The resulting analytic expression after division by $\ve^3$ is implemented as \code{HighArc.balance}. The exact root at $\ve=0$ is $(c^2/2,c,c^2,c,1,c^2/2)$.
+
+\subsection{Joining the branches}
+For the changes $3\to2$, $2\to1$, $1\to0$ use parameter windows of half-width $4\cdot10^{-8}$ in $e$, centered at
+\[
+ 0.110895679,\qquad 0.225537633,\qquad 0.389907433 .
+\]
+On each window both systems have certified analytic branches. In order, the quantities on the left branch that decrease to zero are $j,\alpha-L_0,H$. Those on the right branch that rise from zero are $l-\beta,L_0-\alpha,s$. The decreasing quantities have opposite signs at the ends. The indicated derivatives have strict signs on the whole window.
+
+At the left branch's zero the right equations hold as well. At the first switch the atom disappears and the variables are identified by $x=eX$, $S=B+dx$, $\beta=\sqrt{t^2+1/C}$, $s=0$. At the second, $L_0=k=\alpha$ implies $P(N_0)=0$, $\gamma_0 L_0\alpha=1-x$ and zero matrix contribution from path 0. At the third, $s=H=0$. The Jacobian test in Appendix~\ref{tq:verify} gives injectivity of the right equations on the convex hull of the two enclosures. Thus the roots coincide. We apply the same injectivity test to successive enclosures in a fixed system and convert \eqref{tq:high} back to regular variables at $p=1/2$. This constructs one analytic branch on each open interval and identifies the exact switches without rounding their positions.

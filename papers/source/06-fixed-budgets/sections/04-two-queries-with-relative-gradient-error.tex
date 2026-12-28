@@ -1,0 +1,917 @@
+\section{Two queries with relative gradient error}\label{part:noise}
+\subsection{The adversary and the joint expansion}
+
+We retain the two-query budget and now permit adversarial errors in the gradient readings. Normalize the initial point to zero and the function to satisfy
+\begin{equation}\label{class}
+ f(0)=1,\quad \min f=0,\qquad
+ f\text{ convex},\quad \Lip(\nabla f)\le1,\qquad
+ \|\nabla f(x)\|^2\ge 2p f(x)\quad(x\in\R^D).
+\end{equation}
+All parameters are known. For general smoothness $L_f$, positive initial gap $F_0$ and PL constant $\mu$, subtract the minimum and divide by $F_0$, use coordinates $(x-x_0)\sqrt{L_f/F_0}$ and set $p=\mu/L_f$. An algorithm makes at most two calls. A call at $x$ returns $f(x)$ and a reading of $-\nabla f(x)$ with error of norm at most $\ve\|\nabla f(x)\|$. The function is fixed before private randomization. Reading errors may use all previous queries and replies and the current position. The strategies are measurable. We write
+\[
+ V(p,\ve)=\sup_{D<\infty}\ \inf_{\rm algorithms}\ 
+             \sup_{f,\ \rm errors}\ \E f(x_{\rm out}).
+\]
+In particular the first call can be randomized away from the initial point.
+
+Write
+\[
+ \begin{gathered}
+ a=1/\sqrt2,\quad W=1+2a,\quad M=2W,\quad K=2W^2,\quad
+ \kappa=1/M=a-\hh,\quad \beta=(1+a)/2,\\
+ X=\sqrt{M/a},\quad Y=\sqrt M,\quad m=WXY,\quad n=X^2,\quad
+ L=4W^2\sqrt{a/W},\\
+ d_0=[W(1+a)L]^{2/3},\qquad
+ \calC=3L\sqrt{d_0}/4,\quad \calB=m+\sqrt{m^2+n^2}.
+ \end{gathered}
+\]
+
+\begin{thm}\label{theorem}
+For $p\downarrow0,\ \ve\to0$ with $\ve\ge0$,
+\begin{equation}\label{joint}
+ \boxed{V(p,\ve)=1-Kp+p^{5/3}\HH(\ve/p^{2/3})+
+                          o(p^{5/3}+p\ve).}
+\end{equation}
+The function $\HH$ of Section~\ref{model} is computable, increasing and concave. With $\calL$ defined in Section~\ref{tail},
+\[
+ \calC+c\calL\le\HH(c)\le\calC+c\calB,\qquad
+ \HH(c)/c\longrightarrow\calL\quad(c\to\infty).
+\]
+Equality on the right holds precisely on $[0,c_*]$, where
+\[
+ 16.4286686389<c_*<16.4286763941 .
+\]
+Here $\calC=35.3206007421\ldots$, $\calB=29.3153729273\ldots$ and
+$29.02763561<\calL<29.02763987$.
+\end{thm}
+The proof of an initial straight interval extending beyond $14$ uses only analysis. Integer certificates provide the narrower enclosures. For example, $\HH(1)=64.63597366958\ldots$ and $\HH(10)=328.47433001609\ldots$. No particular finite $p$ is certified by dropping the remainder.
+
+\begin{cor}\label{compare}
+Let $V_{\rm det}(p)$ use two exact calls and deterministic algorithms. If $\ve/\sqrt p\to b<\infty$, then
+\[
+ \frac{V_{\rm det}(p)-V(p,\ve)}{p^{3/2}}\longrightarrow 2m-b\calL ,
+ \qquad
+ 0.95511823049<2m/\calL<0.95511837037 .
+\]
+\end{cor}
+Indeed $V_{\rm det}(p)=1-Kp+2m p^{3/2}+O(p^2)$ by Theorem~\ref{dt:det}. The comparison is strict eventually on either side of the indicated critical limit. The sign at that limit itself is left open. The smaller scale $p^{2/3}$ in \eqq{joint} measures change relative to the randomized optimum with exact readings (Theorem~\ref{ra:main}).
+
+\head{Scope}
+Related work treats specific steps with relative error \cite{vg,zhao}, sensitivity to noise over many calls \cite{vasin} and lower bounds for families of methods \cite{potential}. We analyze two unrestricted calls with known initial and optimal values. Our adversary is allowed bias. Results for unbiased calls or for a single dimension need separate arguments. We use path interpolation \cite{ip}. The separation argument below is also a special case of the finite-query framework in \cite{games}. Section~\ref{bits} gives a method with fully explicit constants on a fixed parameter range.
+
+\subsection{Two families of constraints}\label{model}
+
+Let $c\ge0$. Take $d,\ell,\alpha\ge0$ and $u^2+x^2\le1$. Define $\HH(c)$ as the supremum of
+\begin{equation}\label{obj}
+ L\sqrt d-\ell-2a\alpha+c[m(u+1)+nx]
+\end{equation}
+subject to the conditions below. In the proof $d$ measures how much slack the PL paths have at the bend of a limiting curve of oracle replies.
+
+\head{Ordinary indices}
+For every positive rational $i$ set $t_i=1/(1+i)$, and take $L_i,R_i,E_i\ge0$ and $P_i\in\R$. Require
+\begin{equation}\label{target}
+ G_i:=P_i+\beta R_i^2,\qquad
+ G_i+i\alpha\ge D(i):=caX\big(Y+ixX-\sqrt{Y^2+i^2X^2}\big).
+\end{equation}
+There is a far index $B$ with coordinate zero and $L_B=\ell,\ R_B=P_B=0$. For every ordinary target $j$ and ordinary or far source $i$, impose
+\begin{equation}\label{cross}
+ L_i-L_j\ge t_j(P_j-P_i+R_j^2-R_iR_j)+(j-i)E_j.
+\end{equation}
+
+\head{Indices at the bend}
+If $d>0$, take $0<h<d$ with $h/d$ rational. Require
+\begin{equation}\label{bend}
+ \begin{aligned}
+ r_h&\ge0,\quad \lambda_h\ge\kappa(d-h),\quad k_h\ge h\lambda_h+r_h^2/2,\\
+ k_g+(r_g-r_h)^2/2&\le k_h+\lambda_h(g-h)\qquad (0<g<d).
+ \end{aligned}
+\end{equation}
+Use these as additional sources in \eqq{cross}, with coordinate zero and
+\begin{equation}\label{source}
+ R_{[h]}=r_h,\qquad P_{[h]}=-\beta r_h^2,\qquad
+ L_{[h]}=\ell-k_h+a r_h^2/2\ge0 .
+\end{equation}
+When $d=0$ omit \eqq{bend} and \eqq{source}.
+
+\head{Finite problems}
+Use $T=d^2$, $y=h/d$, $b_y=d\lambda_h$, $G_i$ and $Z_i=R_i^2$ for all scalar indices, including $Z_{[h]}=r_h^2$. Fix the rational $y$'s. All occurrences of $R_iR_j=\sqrt{Z_iZ_j}$ are helped by a larger value. Use a variable below this geometric mean and a rotated second-order cone. Bound $T^{1/4}$ by two successive square root constraints. The result for any finite sets of indices is a second-order cone problem. Using $cu,cx$ as variables makes the constraints jointly convex with $c$, and the objective affine after introducing the root variables. If $T=0$, all bend variables can be replaced with zeros.
+
+By \eqq{bend}, $k$ is increasing and concave and $k_h\ge\kappa(dh-h^2/2)$. Sum the slope bounds from left to right using right endpoints. Also
+\[
+ k_h-k_g\ge (r_h-r_g)^2/2\quad(g<h).
+\]
+Thus $k,r$ extend continuously to the interior and have right limits at zero. One can select limiting slopes at every interior point. It follows that
+\begin{equation}\label{geocost}
+ \ell\ge (1-a)k_h+a h\lambda_h\ge\kappa(dh-\beta h^2),
+ \qquad \ell\ge g_0d^2,\quad g_0=\kappa/(4\beta).
+\end{equation}
+The single index $y=1/2$ already bounds $d^2$ by a constant times $\ell$. At points with the objective bounded below this bounds $d,\ell,\alpha$. Moreover $k_h\le\ell/(1-a)$, and the ordinary variables are bounded at each fixed $j$ by \eqq{target} and
+\begin{equation}\label{far}
+ \ell\ge L_j+t_j(G_j+(1-\beta)R_j^2)+j E_j .
+\end{equation}
+Taking a diagonal limit in nested finite problems exhausting all rational indices proves attainment and convergence from above. Concavity in $c$ follows. Maximizing with \eqq{geocost} proves $\HH(c)\le\calC+c\calB$.
+
+\subsection{The slope at large arguments}\label{tail}
+
+Define $\calL$ by taking $c=1$, $d=\alpha=0$ and only $0<i\le1$ in \eqq{obj}--\eqq{cross}. This reduction preserves the optimum with $d=0$. First, on these indices, increasing every ordinary $P_i$ and $\ell$ by $\alpha$ allows removal of the term $i\alpha$ in \eqq{target}. This costs at most $2a\alpha$. In particular, for \emph{any} feasible data in the full problem,
+\begin{equation}\label{loss}
+ c[m(u+1)+nx]-\ell-2a\alpha\le c\calL.
+\end{equation}
+We give details for extending an optimizer to $i>1$. Use $u=\sqrt{1-x^2}$. The constant choice $x=0.35,\ P_i=\ell=aXY(1-u)$, $R_i=L_i=E_i=0$ proves $\calL>28.98$. Thus $\ell<0.34$. The bounds
+\[
+ 0.24<x<0.55
+\]
+follow by excluding the left interval with $m(1+\sqrt{1-x^2})+nx$, and the right one with this expression minus $t_{0.3}D(0.3)$. Each bound is largest on the excluded interval at the displayed endpoint. In particular $D(1)>-1.10$, $D'(1)<-1$ and $R_1^2/8<1.53$ by \eqq{far}.
+
+Take the compact closure of the source tuples $(i,L_i,P_i,R_i)$, including $B$. For $z>1$, $b=1/(1+z)$, minimize over probabilities on this compact set
+\[
+ \bar L+b\bar P+b\bar R^2/2.
+\]
+Bars denote integration. Use the three means as $L_z,P_z,R_z$ and set $E_z=0$. First-order comparisons with single labels give \eqq{cross} for these targets, also after averaging over any new source. As sources for old targets these distributions satisfy \eqq{cross} since their mean coordinate is at most $z$. With $b_0=1/2$, compare both ways with index 1 to get
+\[
+ b_0(P_1-\bar P+R_1^2-\bar R R_1)
+ \le\bar L-L_1\le b(P_1-\bar P+R_1\bar R-\bar R^2).
+\]
+Complete the square in $\bar R-R_1$. The resulting bound is
+\[
+ \bar P+\beta\bar R^2\ge D(1)-
+ \frac{(2\beta-1)^2 R_1^2}{4(\beta+b/(b_0-b))}
+ \ge D(1)-R_1^2(z-1)/16\ge D(z).
+\]
+This proves the extension.
+
+The data attaining $\calC$ at $c=0$ will be given in Section~\ref{affine}. They can be added to $c$ times the above optimizer in the conic variables, since the constraint system before taking fourth roots is homogeneous. Consequently $\HH(c)\ge\calC+c\calL$. Hence optimizers have $d>0$. By \eqq{geocost} and \eqq{loss}, $d=O(\sqrt c)$ for large $c$ and $\HH(c)=c\calL+O(c^{1/4})$. Concavity gives every chord slope at least $\calL$. This proves continuity, including at zero by the upper bound. In fact, setting $\Delta=\calB-\calL$ yields
+\[
+ \HH(c)-c\calL\le
+ \max_{d\ge0}\{L\sqrt d-(g_0d^2-\Delta c)_+\}
+ =\begin{cases}
+ \calC+\Delta c&\Delta c\le g_0d_0^2,\\
+ L(\Delta c/g_0)^{1/4}&\Delta c\ge g_0d_0^2 .
+ \end{cases}
+\]
+
+\subsection{Shared readings and support inequalities}\label{common}
+
+Write $\delta^2=p/(1-p)$ and $\eta=\delta^{2/3}$. In scaled coordinates put
+\begin{equation}\label{scaled}
+ G(s)=\frac{f(\delta s)-1}{\delta^2},\quad U_s=-\nabla G(s),\quad
+ Y_s=s+U_s,\quad H_s=G(s)-U_s^2/2 .
+\end{equation}
+A product of vectors denotes their inner product. We work with $J=(1-V(p,\ve))/\delta^2$. The superscript-free letter $G$ with an argument in \eqq{scaled} is a function of position, distinct from the scalar cone coordinates $G_i$.
+
+\head{Shared function}
+For upper bounds on $V$ we may assume one function and one reading per tested position such that $G\ge-J$ on the output span for every tested second call. Precisely, use a first call at zero. Test countably many scalar multiples of its reading for the second call. At each second call include a countable dense set of final combinations of the two readings. A reading can depend on the past.
+
+For a finite list of tables the vectors of output values over all functions and consistent readings form a convex set after allowing orthogonal sums. The function $\sum\lambda_i f_i(x_i/\sqrt{\lambda_i})$ on orthogonal blocks with positive weights summing to one preserves the class. The readings are concatenated with factors $\sqrt{\lambda_i}$, so the squared error constraints are preserved. If no vector approximated simultaneous lower bounds $V$ from below, separation from the upper orthant would give a lottery beating $V$. It is implementable by sampling a step after the first answer and the output coefficients only after the second answer. For fixed parameters, bound $\|\nabla f(0)\|\le\sqrt2$ by the descent lemma. All data and their interpolating paths at each fixed table are then bounded. Take diagonal Gram limits, including path points at rational parameters, and use continuity and path interpolation \cite{ip}. This gives a common function on a separable Hilbert space with the asserted inequalities, as in \cite{games}. No continuity of the readings is used.
+
+\head{Supports}
+Let $B_s(y)=H_s-U_s(y-Y_s)$. By smooth convex interpolation these planes support every lifted point $(Y_i,H_i)$ from below. Under PL, there are paths from the points, with relative height $r^2(1+\delta^2 H_i)$ and actual speed at most $\sqrt{2(1+\delta^2 H_i)}/\delta$ in the parameter $r\in[0,1]$, respecting all supports \cite{ip}. Use paths supporting all points of the function, by applying the same assertion to a dense set including all sample positions. For $X$ an input increment and $P$ the corresponding change of $U$,
+\begin{equation}\label{local}
+ 0\le e_+=H_{s+X}-B_s(Y_{s+X})\le-P(X+P),\qquad
+ B_{s+X}(y)-B_s(y)=e_++P(Y_{s+X}-y).
+\end{equation}
+
+If $G\ge-J$ on a finite-dimensional subspace $S$, there is a vector $C_S\perp S$ such that
+\begin{equation}\label{support}
+ B_{C_S}(y)=-J+C_S^2/2-C_S y
+\end{equation}
+also supports the data and their paths, and
+$\|C_S-U_s\|^2\le2(G(s)+J)$ for $s\in S$. Minimize $G(s)+\|s\|^2/(2k)$ on $S$. At a minimizer $s_k$, $\operatorname{proj}_S U_{s_k}=s_k/k$ and $\|s_k\|^2\le2kJ$. Its support dominates \eqq{support} with $U_{s_k}$ in place of $C_S$. Testing at one fixed point bounds these vectors. Pass to a weak limit using lower semicontinuity of squared norm. Substituting at $Y_s$ proves the last estimate.
+
+\head{Path estimate}
+For nonnegative weights totaling $W$ let $Z$ be the weighted sum of negative slopes and $D_Z$ the weighted slack at an input $s$. Testing the path at $r=1-\delta b$, $0<\delta b\le1$, gives in scaled position coordinates
+\[
+ Z\Delta Y\ge W(1+\delta^2 H_s)(2b/\delta-b^2)-D_Z,\qquad
+ \|\Delta Y\|\le\sqrt{2(1+\delta^2 H_s)}\,b/\delta.
+\]
+Young's inequality gives
+\begin{equation}\label{path}
+ Z^2\ge K(1+\delta^2 H_s)(1-\delta b)-(2W\delta/b)D_Z .
+\end{equation}
+All subsequent positions with bounded coefficients have bounded scaled data. Indeed $0\le J\le K$ by the exact-reading lower bound of \cite{ob} (the two-call box construction gives $V(p,0)\ge1-K\delta^2$). A unit step on the first reading gives $(1-\ve^2)U_0^2/2\le J$.
+
+\subsection{Quantitative control near the bend}\label{scale}
+
+Take the true negative gradients and readings
+\[
+ A,\ A'=A+e\quad\text{at zero},\qquad
+ B,\ B'=B+f_B\quad\text{at } s_B=WA'.
+\]
+Set $D_0=aA+B,\ D'=D_0+(1+a)e$, and take
+$s_2=(1+W)A'+WB'$, $C^0=U_{s_2}$. Write $A,B$ as subscripts for the corresponding inputs. Put $s_*=(1+a)A'$, $l=H_A-B_B(Y_A)$ and $l_2^0=H_B-B_{s_2}(Y_B)$. Telescoping gives
+\begin{equation}\label{tel0}
+ J\ge -G(s_2)=\|D_0+aC^0\|^2+l+l_2^0+
+ WBe+C^0 e+W C^0 f_B .
+\end{equation}
+
+Let $\chi=\eta^2+\ve$ and $\rho=\chi+\eta D_*$, where $D_*$ is the maximum slack of the three reference supports at $Y_{s_*}$. Initially $\rho=o(1)$. By \eqq{path} with $b=\sqrt\eta$ all combinations of total weight $W$ at this test have squared norm at least $K-O(\rho)$. This remains true after $O(\sqrt\rho)$ changes to the reference coefficients, since the positions, true gradients and supports change by $O(\sqrt\rho)$ even with reading jumps. Thus $J=K+O(\rho)$ and $l,l_2^0,G(s_2)+J=O(\rho)$.
+
+To see the Gram estimates, write the two positions as
+\[
+ (1+d_{10})A',\quad (1+d_{10}+d_{20})A'+(1+d_{21})B',
+ \qquad (d_{10},d_{20},d_{21})=(2a,1,2a).
+\]
+Change one increment by a signed amount of magnitude between $\sqrt\rho$ and $2\sqrt\rho$. Use both signs and a preselected dense list, since $\rho$ need not be known beforehand. At the changed points telescoping adds the signed amount times the associated inner product of true gradients, up to $O(\ve)$. Apply the same path estimate and $J\le K$. Thus all three off-diagonal Gram entries are $O(\sqrt\rho)$. Varying two weights oppositely by $\sqrt\rho$ in the reference square also bounds its inner products with differences of slopes. Hence
+\begin{equation}\label{gram}
+ \operatorname{Gram}(A,B,C^0)=\operatorname{diag}(X^2,Y^2,X^2)+O(\sqrt\rho).
+\end{equation}
+
+Write $P=U_{s_*}-B$. Comparing at $Y_A$ gives $D'P\le l-P^2$. At $s_2+W(P+f_*-f_B)$, where $f_*$ here denotes the reading error at $s_*$, smoothness and the output lower bound give
+\[
+ C^0P\le WP^2/2+O(\rho).
+\]
+Use $D_0+aC^0+\theta P$ in \eqq{path} for fixed small $\theta>0$. Since $2-aW>0$, expansion gives $\theta(2-aW-\theta)P^2\le O(\rho)$. Now $D_*=O(\sqrt\rho)$. Indeed $Y_{s_*}=A+D_0+O(\sqrt\rho)$, the $B$ slack is $O(\sqrt\rho)$ by \eqq{local}, the $A$ slack follows from $(A-B)D_0=O(\sqrt\rho)$, and the $C^0$ slack follows by comparing at $Y_B$ and using \eqq{gram}. This proves $\rho=O(\chi)$.
+
+We henceforth take $C=C_{\spn(A',B')}$, $z=D_0+aC$ and $l_2=H_B-B_C(Y_B)$. We have $C-C^0=O(\sqrt\chi)$, and the exact identity
+\begin{equation}\label{tel}
+ J=z^2+l+l_2+W Be+Ce+W C f_B
+\end{equation}
+by $CA=-Ce,\ CB=-C f_B$. The new support in \eqq{path} at $s_*$ gives $z^2\ge K-O(\chi)$, so $l_2=O(\chi)$.
+
+\subsection{Information from additional queries}\label{more}
+
+At ordinary point $s_i=t_i s_*$, write the negative gradient as
+$(1-t_i)A+t_i(B+P)$. At a bend point
+\[
+ s(t)=s_*-\eta t\,aA'
+\]
+write it as $B+P$. In both cases $P$ is a vector local to that point.
+
+Use $f_i,f_t$ for reading errors and write the output support as $C+Q$. Put
+\[
+ b_i=f_i/t_i-i e-f_B,\qquad b_t=f_t-f_B .
+\]
+Thus $C+Q$ is orthogonal to $A'$ and to $B'+P+b_i$ or $B'+P+b_t$.
+
+\begin{lem}\label{growth}
+For each fixed ordinary index or uniformly on bounded $t$,
+\begin{equation}\label{size}
+ P,Q=O(\sqrt\chi),\qquad D_0P,CP,AQ,BQ,CQ=O(\chi).
+\end{equation}
+\end{lem}
+\begin{proof}
+For the ordinary point let $\widehat L_i$ be its support slack at $Y_A$ divided by $t_i$, and $\widehat E_i=H_i-B_A(Y_i)$. Since $Y_i-Y_A=t_i(D'+P)$,
+\begin{equation}\label{ordinary}
+ l\ge\widehat L_i+t_i(D'P+P^2)+i\widehat E_i.
+\end{equation}
+The difference is the $B$ slack at $Y_i$. For a bend point put $e_t=H_{s(t)}-B_B(Y_{s(t)})$. The slack of that support at $Y_A$ is
+\begin{equation}\label{bend-slack}
+ l-D'P+\eta t a A'P-P^2-e_t\ge0 .
+\end{equation}
+For bend points $P=O(\sqrt\chi)$ follows at once from Section~\ref{scale}. For ordinary points use smoothness at the changed output as before,
+$CP\le WP^2/2+O(\sqrt\chi\|P\|+\chi)$. The combination $z+\theta P$ is allowed if $\theta i<a,\ \theta<1$. By \eqq{ordinary} its slack at $s_*$ is $O(\sqrt\chi+\|P\|)$. Apply \eqq{path} with $b=\sqrt\eta$ and expand to obtain
+\[
+ \theta(2-aW-\theta)P^2\le O(\chi+\sqrt\chi\|P\|).
+\]
+Thus $P=O(\sqrt\chi)$ even when $i$ is a large fixed number. In either case $CP,D_0P\le O(\chi)$, and the same combination gives lower bounds. In particular all specified slacks in \eqq{ordinary} and \eqq{bend-slack} are $O(\chi)$.
+
+The changed output has value $-J+O(\chi)$ and the true negative gradient there differs from $C$ by $O(\sqrt\chi)$. Thus $Q=O(\sqrt\chi)$. Orthogonality and evaluation at $Y_B$ give
+\begin{equation}\label{Q}
+ AQ=-eQ,\quad BQ=-CP-QP-C b_i+O(\chi^{3/2}),\qquad
+ CQ\le BQ+l_2-Q^2/2,
+\end{equation}
+with $b_t$ for bend points. Test $z+aQ$ at $s_*$ by \eqq{path} for the lower bound on $CQ$.
+\end{proof}
+
+\subsection{Resolving the bend}\label{resolve}
+
+Assume first $\ve/\eta^2\to c\in(0,\infty)$. Pass to subsequences for bounded scalars and Gram entries. Limits of vectors mean joint Gram realizations. Write
+\[
+ \begin{gathered}
+ \sigma=\lim z(A-B)/\eta,\quad m_0=\lim a AB/\eta,\quad
+ \tau=t-\sigma/M,\\
+ H(\tau)=\lim a AP(t)/\eta,\quad F(\tau)=\lim(e_t+P(t)^2/2)/\eta^2 .
+ \end{gathered}
+\]
+The last two limits exist along a subsequence uniformly on compact intervals. Indeed $H$ has monotone Lipschitz approximants and $F'=H$, since the numerator for $F$ is $G(s(t))-G(s_B)+B(s(t)-s_B)$. Monotonicity gives $H\ge0$ and $F\ge0$ implies $H(-\infty)=0$.
+
+\head{Eliminating a tilt}
+Use an additional input $s_B+b a A'$ with small fixed $b>0$ and write $P$ for its change in negative gradient. Now $P^2\le-baAP+O(\eta^2)$. At $s_*$, \eqq{path} with $z+P$ gives $zP\ge-O(\eta^2+P^2)$, since the changed support differs there by $O(\|P\|)$. Smoothness at the changed output gives $CP\le O(\eta^2+P^2)$. All constants are uniform for $0<b\le1$. Compare the new lifted point with $B_C$ and use \eqq{local} at $s_B$. This gives
+\[
+ baAB\le l_2-(B-C)P-ba AP-P^2+O(\eta^2)
+       \le(1-b)aAP+O(\eta^2+P^2).
+\]
+Taking $b$ small absorbs the last squared term and gives $m_0\le0$. On the other hand, at $Y_{s(t)}$ the slacks of $A,B,C$ divided by $\eta$ tend respectively to
+\begin{equation}\label{slopes}
+ WH(\tau)-M\tau,\qquad 0,\qquad m_0+H(\tau).
+\end{equation}
+Substitute $Y_{s(t)}-Y_A=D'-\eta t aA'+P$ and use Lemma~\ref{growth}. Sending $\tau\to-\infty$ proves $m_0=0$.
+
+\head{Bend data}
+Put $d=\inf_\tau\{(W+1)H(\tau)-M\tau\}\ge0$. Since $W+1=aM$, the range of $H$ contains every positive number. At any $\tau$ with $H(\tau)=h$ take
+\[
+ \lambda_h=h/2-\tau,\qquad k_h=F(\tau)-\tau h+h^2/4 .
+\]
+For either type of point set $N=(A-B)/M$ and
+\begin{equation}\label{project}
+ h_i=\lim a AP/\eta,\quad p_i=\lim D_0P/\eta^2-\sigma h_i/M,
+ \qquad P/\eta=h_iN+\rho_i+o(1).
+\end{equation}
+Here $N^2\to1/2$ and $\rho_i$ is orthogonal to the limiting $A,B,C$ by \eqq{size}.
+
+For bend points $h_i=h$ and $r_h=\|\rho_i\|$. We have $\lambda_h\ge\kappa(d-h)$, and $e_t\ge0$ gives $k_h\ge h\lambda_h+r_h^2/2$. At ordinary points $h_i=-\sigma/W$, because $(A-B)(D'+P)=O(\eta^2)$ by the two ordinary slacks. Take $R_i=\|\rho_i\|$.
+
+Let $\ell_0=\lim l/\eta^2$. Take $L_i,E_i$ as limits of the hatted variables divided by $\eta^2$ for ordinary points. Initially take $L_{[h]}$ as the limit of \eqq{bend-slack} divided by $\eta^2$. Then
+\begin{equation}\label{costbend}
+ \ell_0-L_{[h]}=p_{[h]}+k_h+r_h^2/2.
+\end{equation}
+Indeed $e_t/\eta^2\to F-h^2/4-r_h^2/2$. Comparing the two supports at bend points gives
+$k_g+\|\rho_g-\rho_h\|^2/2\le k_h+\lambda_h(g-h)$. Taking a difference of norms yields \eqq{bend}.
+
+For \eqq{cross} compare a source with ordinary target $j$. Before passing to the limit the slack divided by $t_i$ is exactly
+\[
+ \widehat L_i-\widehat L_j-
+ t_j(P^{\rm vec}_j-P^{\rm vec}_i)(D'+P^{\rm vec}_j)-(j-i)\widehat E_j ,
+\]
+where $P^{\rm vec}$ denotes the vector in Lemma~\ref{growth}. For a bend source take $t_i=1$ and coordinate zero, using \eqq{bend-slack} for $\widehat L_i$. Divide by $\eta^2$. The additional longitudinal term in the inner product vanishes since
+\[
+ (h_j-h_i)(\sigma/M+h_j/2)=0 .
+\]
+Using $R_iR_j$ in place of the limiting transverse inner product only relaxes the constraint. Thus \eqq{cross} holds with $p_i$ as scalar $P_i$ and $\ell_0$ in place of $\ell$.
+
+\subsection{A single projection for all tested supports}\label{projection}
+
+Use a finite list of indices together with $A,B,C$. Take the true input supports and each associated output support \eqq{support}. Let $Z$ be the least-norm point of $W$ times the convex hull of these negative slopes. By \eqq{path} at $s_*$, $Z^2\ge K-O(\eta^2)$, so $Z=z+\eta w$ with bounded $w$. Write
+\[
+ s_A=\lim(ZA-Z^2/W)/\eta^2
+\]
+and similarly $s_B,s_C$, using these three letters locally for scalars. Projection makes them nonnegative. They are bounded since $z^2-Z^2=O(\eta^2)$. In particular $wN\to-\sigma/M$.
+
+Test this same $Z$ at any $Y_{s(t)}$. In the limit, express each negative slope using $A,B,C$ and aggregate weights. They sum separately to $a,1,a$ by linear independence and $Z-z\to0$. The first-order slacks aggregate in the same way. An ordinary support differs from $(1-t_i)B_A+t_i B_B$ there by $O(\eta^2)$, using \eqq{ordinary}, \eqq{size} and its slack at $Y_A$. Every output support differs from $B_C$ by $O(\eta^2)$ there by \eqq{Q}. Two bend points have mutual slack $O(\eta^2)$ by \eqq{local}. Apply \eqq{path} with $b=\sqrt\eta\,v$ for each fixed $v>0$. Optimize the bound from \eqq{slopes} over $v$ and then take the infimum over $\tau$. This gives
+\begin{equation}\label{jointpath}
+ \limsup (K-Z^2)/\eta^2\le L\sqrt d .
+\end{equation}
+The order matters. The same combination is tested along different paths.
+
+Denote $l_{20}=\lim l_2/\eta^2$ and let $w_\perp$ be the limiting component of $w$ orthogonal to $A,B,C$. Write
+\[
+ u=\lim\frac{-Be}{\ve XY},\qquad x=\lim\frac{-Ce}{\ve X^2},\qquad
+ y=\lim\frac{-C f_B}{\ve XY}.
+\]
+Then $u^2+x^2\le1,\ |y|\le1$. Let $q$ be the limit of $Q/\eta$, orthogonal to the three vectors by \eqq{size}. Projection gives
+\[
+ \lim ZP/\eta^2\ge-i s_A-s_B,\qquad
+ \lim ZQ/\eta^2\ge-s_C
+\]
+with coordinate zero at the bend. Use \eqq{Q} and
+$ZP/\eta^2=p_i+aCP/\eta^2+w_\perp\rho_i+o(1)$. Eliminating $CP$ gives
+\begin{align*}
+ &p_i+i s_A+s_B+(s_C+a l_{20})/W\\
+ &\qquad+w_\perp\rho_i+w_\perp q/W-a q\rho_i-a q^2/(2W)\\
+ &\hspace{24mm}\ge \lim a C b_i/\eta^2\ge D(i)-caXY(1-y).
+\end{align*}
+For the second inequality use the reading error bound and the limit
+$\|U_{s_i}\|/t_i\to\sqrt{Y^2+i^2 X^2}$. Maximizing the four terms on the second line over $q$ gives
+$\beta R_i^2+\|w_\perp\|^2/(2aW)$. Put
+\[
+ S=s_B+(s_C+a l_{20})/W+\|w_\perp\|^2/(2aW)+caXY(1-y).
+\]
+Take $\alpha=s_A,\ \ell=\ell_0+S$. Increase each $p_i$ except the far one by $S$ to give $P_i$. This proves \eqq{target}. The far source only needs $t_j S\le S$ more in \eqq{cross}, and \eqq{costbend} is preserved. For a bend source, decrease $P_i$ to $-\beta r_h^2$ and increase $L_i$ by the same amount. This can only relax \eqq{cross} and gives \eqq{source}.
+
+Finally \eqq{tel}, \eqq{jointpath} and the projection identity give
+\[
+ \lim(K-J)/\eta^2\le L\sqrt d+c[m(u+y)+nx]-\ell_0-l_{20}
+            -2(a s_A+s_B+a s_C)-\|w\|^2.
+\]
+This is at most \eqq{obj}. A real $t$ selected after taking limits can always be approximated using the dense tested set, with position error $o(\eta^2)$ at the actual parameters. True gradient estimates are uniform on compact intervals. Take subsequences for the readings. Every finite cone problem therefore gives an upper bound, proving this direction at finite positive $c$.
+
+\head{Larger errors}
+If $\eta^2=o(\ve)$, use only ordinary indices $0<i\le1$ in the projection. Replace $\eta$ in the normalizations of \eqq{project} and the projection argument by $\sqrt\ve$, also in the definition of $\sigma$. All estimates hold by \eqq{size}, since $\chi=O(\ve)$. Testing at $s_*$ with $b=\ve^{1/4}$ in \eqq{path} costs $O(\delta\ve^{1/4})=o(\ve)$. This replaces the right side of \eqq{jointpath} by zero on the new scale. The same projection then gives
+\[
+ \limsup(K-J)/\ve\le\calL
+\]
+by \eqq{loss}. The case $\ve=o(\eta^2)$ will follow by monotonicity and continuity.
+
+\subsection{Preparing a converse construction}\label{prepare}
+
+Fix feasible data at $c>0$ with $d>0$. We attain \eqq{obj} up to arbitrarily small losses with error allowance $(c+\xi)\eta^2$ for arbitrary $\xi>0$. We write $\ell$ for a cost that we may increase by an arbitrarily small amount during preparation. Keep the bend data on $[0,d_1]$ with $0<d_1<d$. At zero use the limits of $k,r$.
+
+Take a cluster point of the ordinary tuples at $i\downarrow0$ and call it the star. It is an additional source of coordinate zero with $P_*+\beta R_*^2\ge0$. Put
+$k_*=\ell-L_*-P_*-R_*^2/2$. By discarding $jE_j$ in \eqq{cross} from coordinate zero sources and taking limits,
+\begin{equation}\label{star}
+ k_*\ge R_*^2/2,\qquad k_*\ge k_h+(r_h-R_*)^2/2 .
+\end{equation}
+Also for $i<j$, adding \eqq{cross} to $t_j/t_i$ times its reverse gives
+\begin{equation}\label{telescope}
+ (1-t_j/t_i)(A_i-A_j)\ge t_j(R_i-R_j)^2,\qquad A_i=L_i+(1+i)E_i.
+\end{equation}
+$A_i$ decreases to a nonnegative limit. Fix large $i$, then let $j\to\infty$ to see that $t_j R_j^2\to0$. In particular $\sup_{0<i\le J_1}R_i^2=o(J_1)$.
+
+\head{Strict inequalities}
+Increase $k_h$ by a small positive multiple of $1+h-h^2/(4d)$, and $\lambda_h$ by its derivative. This makes the comparison with the far source strict, and adds a positive multiple of $(g-h)^2$ to the slack in \eqq{bend}. Increase ordinary $L_i,E_i$ by $\nu t_i,\nu t_i^2$ with small $\nu>0$. Increase $L_*$ by the limiting amount. Ordinary pairs gain $\nu(i-j)^2t_i t_j^2$ in \eqq{cross}. Increase $\ell$ enough to give the far and bend sources uniform strict slack towards ordinary targets and in \eqq{star}. Recalculate \eqq{source}. This is possible since the added $j\nu t_j^2\le\nu$. All changes can be arbitrarily small.
+
+\subsubsection{Joining the star}
+
+Extend the curve to a final coordinate $G_1>d_1$ with end data $k_*,R_*$. Write $k_1=k_{d_1},r_1=r_{d_1},\ \Delta=R_*-r_1$. For $0\le v\le1$ take
+\begin{equation}\label{bridge}
+ r(v)=r_1+v\Delta,\quad
+ k(v)=(1-v)k_1+v k_*-\tfrac a2\Delta^2v(1-v),\quad
+ h=d_1+Q(e^{Nv}-1).
+\end{equation}
+Choose $N$ large and then $Q$ large. We retain strict increase and strict comparisons in the second line of \eqq{bend}, using a positive supporting slope. Beyond $d_1$ the specific bound $\kappa(d-h)$ is no longer needed. Also $k_h>r_h^2/2$ uniformly. Indeed $k'(v)>0$ by \eqq{star}, and $k-r^2/2$ dominates its endpoint interpolation. The value $L_{[h]}$ in \eqq{source} is the linear interpolation of the two endpoint values computed by that formula. At the right endpoint, lowering $P_*$ to $-\beta R_*^2$ and raising $L_*$ correspondingly relaxes all source inequalities. Concavity of $-\beta r(v)^2$ therefore preserves them along the entire join. Keep the original star as well, at the same $G_1$.
+
+\head{Checking the slopes}
+Use $\lambda_h=k'(v)/(QN e^{Nv})$ at new points. Between two such points we need
+\[
+ k'(v)\left[\frac{e^{N(w-v)}-1}{N}-(w-v)\right]>
+            \beta\Delta^2(w-v)^2\qquad(w\ne v).
+\]
+For $w>v$ use the quadratic lower bound for the exponential. For $y=v-w>0$ use $y-(1-e^{-Ny})/N\ge C y\min(1,Ny)$ for an absolute $C>0$. This covers small $y$. Away from zero use
+$k'(v)-\beta\Delta^2 y\ge k_*-k_1-\Delta^2/2>0$, since $y\le v$.
+
+Old tangents dominate new points for large $Q$, since old slopes are at least $\kappa(d-d_1)$ and changes from $v=0$ cost $O(v)$. In reverse, for old $g\le d_1$ let
+\[
+ T(v,g)=k(v)-k_g-(r(v)-r_g)^2/2.
+\]
+For $v$ away from zero this has a uniform positive lower bound by endpoint interpolation and \eqq{star}. Meanwhile
+$\lambda_h(h-g)\le(\max k')(1+d_1/Q)/N$. For small $v$ use $|r_1-r_g|\le C_1\sqrt{d_1-g}$, since $d_1$ is interior to the original interval, and the old slope bound to obtain
+\[
+ T(v,g)\ge\kappa(d-d_1)(d_1-g)/2+T(v,d_1)-C_2v^2.
+\]
+The small-$y$ argument with $w=0$ above permits adding $C_2+1$ to the coefficient of $v^2$ on the right side of that slope test. First restrict $v$ to a sufficiently small interval and then increase $N$. This proves $T(v,g)>\lambda_h(h-g)$. At $d_1$ we may use the old slope. Finally $h\lambda_h\le(\max k')(1+d_1/Q)/N$ on the join, so $k_h>h\lambda_h+r_h^2/2$ there as well.
+
+\subsubsection{Joining the far index}
+
+Set $K_h=k_h+r_h^2/2$. In particular $K_0>r_0^2$ at the limiting left endpoint. Choose an integer $q>2$ with $K_0(1-2/q)>r_0^2$. For small positive $\theta,\lambda_0$ shift the actual longitudinal coordinates of the full curve to $\widetilde h=h+\theta$, including the star. Add labels
+\begin{equation}\label{farbridge}
+ \lambda\in\{0\}\cup[\lambda_0,1],\quad
+ \widetilde h=\theta\lambda^q,\quad R=\lambda r_0,\quad
+ P=-\beta R^2,\quad L_i=\ell-\lambda^2 K_0-P .
+\end{equation}
+Here $\lambda=0$ is $B$, and 1 is the original $h=0$ label. These are sources of coordinate zero in \eqq{cross}. Their $L_i,P_i$ interpolate with weight $\lambda^2$, and $\lambda r_0\ge\lambda^2r_0$, so all source inequalities hold. The same comparison applies to \eqq{star}.
+
+\subsection{Minimization at fixed mean}\label{fixedmean}
+
+Cut the ordinary labels to $0<i\le J_1$ for a large integer $J_1$. Keep an increasing finite list exhausting this rational set. Combine each list with all the labels of coordinate zero. This gives compact label sets. For $z\ge0,\ b=1/(1+z)$ minimize over probabilities on the current set
+\begin{equation}\label{mean}
+ \min_{\bar i\le z} \ \bar L+b\bar P+b\bar R^2/2.
+\end{equation}
+
+\begin{lem}\label{average}
+All minimizers satisfy
+\[
+ b(\bar P+\beta\bar R^2+\alpha\bar i)\ge bD(z)-o(1)
+\]
+uniformly in $z$. First choose a large cutoff to make the error small, then refine the finite list up to that cutoff.
+\end{lem}
+\begin{proof}
+If $x=1$ first decrease $x$ slightly, relaxing \eqq{target} for arbitrarily small loss. For $z\ge J_1$ we have $\min_{[0,z]}D=D(z)$ by concavity and $D(z)\to-\infty$. All labels satisfy \eqq{target}, including coordinate zero with $D(0)=0$. Average it. The variance loss is at most $\beta b\sup R^2=o(1)$ by \eqq{telescope}.
+
+If the assertion fails on $[0,J_1]$, pass to a convergent sequence of $z$ and a limiting distribution of the bounded tuples $(i,L_i,P_i,R_i)$. Only finitely many moments matter. If the limit of $z$ is positive, take ordinary targets $j\le z$ approaching it. Average \eqq{cross}, complete the square and compare with that single label. We obtain
+\[
+ 0\ge (j-\bar i)E_j+t_j(\bar R-R_j)^2/2+
+             \text{mean slack}-o(1).
+\]
+As $E_j$ is locally bounded, strictness forces the index distribution to concentrate at the limiting $z$. By \eqq{telescope} the corresponding $R$ has just one limit.
+
+If the limit is zero, the limiting distribution is on coordinate zero. For ordinary labels approaching zero, write $f_i=P_i+R_i^2/2,\ \Phi_i=L_i+t_i f_i$. Then
+\[
+ \Phi_i-\Phi_j\ge (t_i-t_j)f_i+t_j(R_i-R_j)^2/2+(j-i)E_j.
+\]
+For $i<j$ this gives $\Phi_i\ge\Phi_j-C(j-i)$. Thus $\Phi$ has a right limit at zero and so does $R$. These are the star values. Compare the limiting cost with the star. After linearizing at $R_*$, the excess for a curve label is
+$k_*-k_h-(r_h-R_*)^2/2$, strictly positive off the endpoint by the construction. For \eqq{farbridge} use endpoint interpolation. Hence the variance of $R$ tends to zero in both cases. Averaging \eqq{target} gives the contradiction.
+\end{proof}
+
+\subsection{A four-dimensional family of planes}\label{four}
+
+Fix $0<d_2<d_1$ and $0<\gamma<\sqrt{a d_2/W}$. In an orthonormal basis $e_0,\ldots,e_3$, put
+\[
+ A_0=Xe_0,\quad B_0=Ye_1,\quad C_0=Xe_2,\quad
+ v_0=e_0/X+e_1/Y+e_2/X,\qquad v=(1+\gamma\eta^2)v_0.
+\]
+
+Define $A,B,C$ by the following expressions, with the diagonal corrections determined by three linear conditions.
+\begin{equation}\label{abc}
+ \begin{aligned}
+ A&=A_0+\eta^2X[c(u e_1+x e_2)+a_0 e_0],\\
+ B&=B_0+\eta^2Y[c e_2+b_0 e_1],\qquad C=(1+c_0\eta^2)C_0,\\
+ v_0 A&=1+\eta^2(\alpha/M-\gamma),\qquad v_0 B=v_0 C=1-\gamma\eta^2 .
+ \end{aligned}
+\end{equation}
+These are negative slopes of supporting planes. The first reading will point along $e_0$.
+
+For label $i$ write $t=t_i$. Set $\widetilde h=0$ at ordinary labels. At coordinate zero use $t=1$ and the shifted coordinates of Section~\ref{prepare}. Define
+\begin{equation}\label{plane}
+ \begin{aligned}
+ \widetilde t&=t-\eta\widetilde h/M,\qquad
+ V_i=tP_i e_1/Y-[tP_i+(1-t)\alpha]e_2/(aX),\\
+ T_i&=(1-\widetilde t)A+\widetilde t B+\eta tR_i e_3+\eta^2 V_i .
+ \end{aligned}
+\end{equation}
+Add a first label $A$ with $t=\widetilde t=0$, $R=P=L_i=0,\ V_i=0,\ T_i=A$. Set
+\[
+ E_A=-A^2/2,\qquad
+ B_i(y)=E_A-\eta^2 tL_i-T_i(y-A),\qquad \phi(y)=\max_i B_i(y).
+\]
+We have $T_B=B$ and $vT_i=1+O(\eta^3)$, with an extra nonnegative $\eta^2\alpha/M$ for the first label.
+
+For input $s e_0$, let $Y_s$ minimize $\phi(y)+\|y-se_0\|^2/2$ and let $U=Y_s-s e_0$. At zero $Y_0=A$. For $s\ge s_++1$, $s_+=(1+a)X$, the slope is $U=B$. Indeed at $s e_0+B$ the excess of $B_B$ over another plane is
+\[
+ (1-\widetilde t)[s(Ae_0)-(A-B)^2]+O(\eta^2).
+\]
+The remainder is uniform in $s$ because $V_i e_0=0$. Away from $B$ the factor $1-\widetilde t$ is at least a fixed positive multiple of $\eta$ after the finite list and $\theta,\lambda_0$ have been fixed. Thus collect just $0\le s\le s_++1$.
+
+The minimizing condition makes $U$ a convex combination of active $T_i$. Equivalently its distribution $\pi$ minimizes
+\begin{equation}\label{dual}
+ \eta^2\E_\pi(tL_i)+\E_\pi(T_i)(s e_0-A)+\tfrac12\|\E_\pi T_i\|^2 .
+\end{equation}
+This follows by linearization on the simplex.
+
+Write
+\[
+ b=\E t,\quad \widetilde b=\E\widetilde t,\quad R^\circ=\E(tR_i),\qquad
+ P^\circ=\E[tP_i+(1-t)\alpha\,{\bf1}_{i\ne A}].
+\]
+Our main requirement for the readings is the following bound for arbitrary small $\omega>0$, with continuous interpretation at $b=0$.
+\begin{equation}\label{reading}
+ P^\circ+\beta(R^\circ)^2/b\ge
+ caX[(1-b)xX+bY-\sqrt{(1-b)^2X^2+b^2Y^2}]-\omega.
+\end{equation}
+
+\subsection{All first-direction queries}\label{line}
+
+After subtracting a constant independent of the distribution, \eqq{dual} is
+\begin{equation}\label{mean2}
+ \frac{\|A-B\|^2}{2}(\widetilde b-b_s)^2+
+ \eta^2[\E(tL_i)+\widetilde b\,\E(tP_i)+(R^\circ)^2/2]+O(\eta^3),
+ \qquad b_s=\frac{s(Ae_0)}{\|A-B\|^2}.
+\end{equation}
+Here $b_s=s/s_++O(\eta^2)$, $V_i e_0=0$ and $(B_0-A_0)V_i=tP_i$. In particular $\widetilde b=\min(b_s,1)+O(\eta)$ and $b-\widetilde b=O(\eta)$.
+
+\subsubsection{Before the bend}
+Suppose $s<s_+$ and $(s_+-s)/\eta\to\infty$. If $b$ has limit in $(0,1]$, every limiting distribution minimizes the bracket at the same limiting mean. A competing distribution can have its $\widetilde b$ adjusted exactly to $b_s$. In the interior add vanishing first or far mass. At limit 1 the competitor uses only $t=1$, and $1-b_s\gg\eta$ so vanishing first mass suffices.
+
+Weight the non-first labels by $t/b$. The new distributions are precisely those with $\bar i\le z=1/b-1$, since the mass needed before reweighting is $b(1+\bar i)$. Put remaining mass at $A$. The limiting bracket divided by $b$ is now \eqq{mean}, and $P^\circ/b=\bar P+\alpha\bar i$. Lemma~\ref{average} proves \eqq{reading}. At $b\to0$ the left side tends to zero and the expression on the right is strictly negative.
+
+\subsubsection{At the bend}
+Take $s=s_+-\eta\tau aX$ with $\tau$ bounded. The quantity $H=M(1-\widetilde b)/\eta$ is bounded. The limiting distribution is on $t=1$. Divide \eqq{mean2} by $\eta^2$ and use $\|A_0-B_0\|^2=M^2/2$. Equivalently one must solve
+\begin{equation}\label{limit}
+ \max_{H\ge\E\widetilde h}
+ \big\{\E(\ell-L_i-P_i)-(\E R_i)^2/2-(H-2\tau)^2/4\big\}.
+\end{equation}
+An excess $H-\E\widetilde h$ can always be realized by $O(\eta)$ first mass.
+
+Now send $\theta$ down to zero. The labels in \eqq{farbridge} have limiting longitudinal coordinate zero. Linearize at the optimal mean of $R_i$. The score on these labels is strictly convex in $\lambda$, so only the two endpoints can be optimal. At fixed $H$ put $h_*=\min(H,G_1)$. For $h_*>0$ apply the extended tangents of \eqq{bend}, including the strict comparison to $B$, to obtain
+\[
+ \E(\ell-L_i-P_i)-(\E R_i)^2/2\le
+ k_{h_*}+\lambda_{h_*}(\E\widetilde h-h_*)-(\E R_i-r_{h_*})^2/2
+ \le k_{h_*}.
+\]
+For $h_*=0$ the optimum is all at $\lambda=1$ since $K_0>r_0^2$. In each case the bound is attained and $R$ has zero variance at every optimizer. The two labels for the star have the same $R$. Since $P_i+\beta R_i^2\ge0$, we get \eqq{reading} in this region.
+
+It follows from \eqq{limit} that $H$ maximizes $k_{\min(H,G_1)}-(H-2\tau)^2/4$. We have
+\begin{equation}\label{total}
+ H\ge2\tau,\qquad (W+1)H-M\tau\ge d_1 .
+\end{equation}
+Monotonicity gives the first inequality, which suffices for the second if $H\ge d_1$. Otherwise the right derivative of $k$ is at least $\kappa(d-H)$, so $H/2-\tau\ge\kappa(d-H)$ by the right optimality condition. This derivative bound applies also at zero by a right limit.
+
+\subsubsection{Past the bend}
+If $s>s_+$ and $(s-s_+)/\eta\to\infty$, first-order comparison with $B$ excludes all labels with $t<1$. Indeed these have $1-t$ bounded away from zero. The first term of \eqq{mean2} gives a derivative advantage much larger than $O(\eta^2)$, and the remainder has the same uniform derivative expansion along a simplex edge. With $\theta$ fixed, only $B$ survives in the limit.
+
+For uniformity as $\theta\to0$ we must also consider escaping $\tau$ in \eqq{limit}. If $\tau\to+\infty$, take $H=2\tau$ and use the strict comparison with the star. If $\tau\to-\infty$, then $H=\E\widetilde h$. Curve labels away from $h=0$ cannot be active. If $-\tau\theta\to q_0<\infty$, limiting distributions maximize
+\begin{equation}\label{farobj}
+ K_0\E\lambda^2-q_0\E\lambda^q-r_0^2(\E\lambda)^2/2 .
+\end{equation}
+Represent original labels approaching $h=0$ by $\lambda=1$. Any additional $(-\tau)h$ is a nonnegative cost and these labels can be compared with $h=0$. If $-\tau\theta\to\infty$, only $B$ remains.
+
+Linearize \eqq{farobj} at its optimal mean. The second derivative of the score is nonincreasing, so there is at most one maximizer in $(\lambda_0,1]$. If the largest active parameter is $l>\lambda_0$, the derivative is nonnegative there, so $q_0l^q\le2K_0 l^2/q$. Its score is at least $[K_0(1-2/q)-r_0^2]l^2>0$. A tie with zero is impossible, and a tie with $\lambda_0$ forces $l=O(\lambda_0)$. Thus the variance of $\lambda$ is $O(\lambda_0^2)$ in all cases. This suffices for \eqq{reading}.
+
+In these arguments first fix the ordinary list and sufficiently small $\lambda_0$, then choose $\theta$ sufficiently small, and lastly take $\eta$ small. Failure of uniformity gives the limits above by first taking $\eta\to0$ with $\theta$ fixed, then letting $\theta\to0$ and allowing $\tau$ in \eqq{limit} to escape. In particular \eqq{total} applies to bounded $\tau$ in this sequence of limits.
+
+\subsection{Output directions and global PL}\label{global}
+
+For small $\omega_1>0$, set
+\begin{equation}\label{out}
+ \begin{aligned}
+ J_0&=A^2/2+B^2+C^2/2-AB-BC+\eta^2(\ell+\omega_1),\\
+ C'&=C+\eta q_1 e_3+\eta^2 b_1(e_1/Y-e_2/(aX)),\qquad
+ b_1=q_1^2/(2W)+r,\quad r\ge0,\\
+ B_{C'}(y)&=-J_0+(C')^2/2-C'y.
+ \end{aligned}
+\end{equation}
+Allow $q_1,r$ in a fixed bounded closed rectangle. The reading projection has expansion
+\[
+ C'U/\eta^2=cX[(1-b)xX+bY]-P^\circ/a+q_1R^\circ+b b_1+O(\eta).
+\]
+Take $q_1=-WR^\circ/b$ and $r=0$, using zero at $b=0$. By \eqq{reading} and $aW/2=\beta$, this is at most
+$cX\sqrt{(1-b)^2X^2+b^2Y^2}+\omega/a+O(\eta)$. If too negative, increase $r$. The rectangle can be fixed uniformly, since $P^\circ,R^\circ=O(b)$ and at $b\to0$ the uncorrected projection divided by $\eta^2$ has limiting magnitude at most $cX^2$. For sufficiently small $\omega$ every input therefore has some $C'$ satisfying
+\begin{equation}\label{angular}
+ |C'U|<(c+\xi)\eta^2\|C'\|\|U\|
+\end{equation}
+with uniform strict margin. Also $C'e_0=0$.
+
+\subsubsection{Every output support}
+Let $Q'=C'-C$. Comparing with the $B$ plane gives
+\[
+ B_B(Y_s)-B_{C'}(Y_s)=
+ \eta^2\omega_1+Q'(B-C)-(Q')^2/2+(C'-B)(U-B).
+\]
+The two middle terms sum to at least $-O(\eta^3)$ by $W=1+1/a$. The last term equals $M(1-\widetilde b)$ plus $O(\eta^2)$ times the mass away from $B$. For each non-$B$ label $1-\widetilde t$ is at least a positive multiple of $\eta$ at fixed $\theta,\lambda_0$. Hence the entire rectangle gives lower supports.
+
+Write $D_A=\phi(Y_s)-B_A(Y_s)$, $D_C=\min_{C'}[\phi(Y_s)-B_{C'}(Y_s)]$. We claim
+\begin{equation}\label{combinedslack}
+ D_A+D_C\ge d_2\eta .
+\end{equation}
+If the sum is $O(\eta)$, then $1-\widetilde b=O(\eta)$ and $B_B(Y_s)-B_A(Y_s)=O(\eta)$, so $s=s_++O(\eta)$. The $B$ slack is now $O(\eta^2)$. To see this, compare with any active label with $t=1$ using \eqq{plane}. Such a label exists because $1-\widetilde b=O(\eta)$ and the ordinary list is finite. In the notation of \eqq{limit}, the two slacks divided by $\eta$ are then
+\[
+ WH-M\tau+O(\eta),\qquad H+O(\eta).
+\]
+If their sum is at most $d_2$, the bounds on $H,\tau$ can be independent of $\theta$. This contradicts \eqq{total} in successive limits. We may also increase $d_2$ slightly in \eqq{combinedslack}.
+
+\subsubsection{Building paths}
+Use actual lifted position $\delta Y_s$ and height $\calE=1+\delta^2\phi(Y_s)$. For small $\zeta>0$ allocate
+\[
+ H_A=\min\{(D_A-\zeta\eta)_+,d_2\eta\},\qquad H_C=d_2\eta-H_A.
+\]
+These symbols now denote allocated slacks. We have $0\le H_C\le D_C$. Each ordinary support has slack at least $(1-t)H_A$ in the scaled variables. Indeed for $H_A>0$ the difference between the ordinary plane and $(1-t)B_A+tB_B$ at $Y_s$ is $O(\eta^2)$ by $V_i e_0=0$ and the $O(\eta)$ fourth coordinate. The finite ordinary list has $1-t$ bounded below. The labels with $t=1$ require no allocation.
+
+Let
+\[
+ \begin{gathered}
+ B^\dagger=H_A e_0/X+H_C e_2/X,\quad
+ D_v=v B^\dagger=(1+\gamma\eta^2)a d_2\eta/M,\\
+ b_v=\sqrt{2D_v},\quad \psi(x)=(b_v-x)_+/D_v.
+ \end{gathered}
+\]
+For $0\le x\le1/\delta$ prescribe the path
+\begin{equation}\label{pathactual}
+ \begin{aligned}
+ &\text{height }\calE(1-\delta x)^2,\qquad P(0)=\delta Y_s,\\
+ &P'=2\calE(1-\delta x)v-\delta\psi(x)B^\dagger+K'\eta^3 v .
+ \end{aligned}
+\end{equation}
+For each negative slope $T$, including the whole output rectangle, $Tv\ge1-O(\eta^3)$ and $TB^\dagger$ equals $H_A,(1-t)H_A,0,H_C$ up to $O(\eta^2)$ in the first, ordinary, coordinate-zero and output cases respectively. For the bend labels the contribution of $\widetilde t-t=O(\eta)$ is indeed $O(\eta^2)$. Since $\delta\psi=O(\eta)$, one fixed large $K'$ gives
+\[
+ TP'\ge2\calE(1-\delta x)-\delta\psi(x)H_T ,
+\]
+where $H_T$ is the allocation. The integral of $\psi$ is one. Hence all actual supports, of the form $1+\delta^2 b_T-\delta T P$ for scaled intercept $b_T$, hold along every path.
+
+For $x\le b_v$ subtract $2\calE$ from the squared speed to obtain
+\[
+ 4(\gamma\eta^2-\delta x-\delta\psi D_v)+O(\eta^3)
+ =4\eta^2(\gamma-\sqrt{a d_2/W})+O(\eta^3)<0 .
+\]
+The speed is nonincreasing thereafter. The first coordinate is nondecreasing.
+
+\head{Realization}
+Take the convex hull of the paths in position and height and add a positive horizontal ray along $e_0$. Before adding the ray the hull is compact, by continuity in $s$ and compactness of the rectangle. The ray preserves all supports. Minimize height plus half the squared distance to the input over this closed convex set. The result $f$ is convex, 1-smooth and has minimum zero. At a proximal minimizer the common supporting plane is tight at every path point in its representation. Select a participating point of greatest height. Moving forward there in \eqq{pathactual} and using the speed bound gives $\|\nabla f\|^2$ at least $2\delta^2$ times its height, trivially true at height zero. This implies $\|\nabla f\|^2\ge2p f$ since the proximal squared distance is $\|\nabla f\|^2$ and $p=\delta^2/(1+\delta^2)$.
+
+The collected inputs $\delta s e_0$ retain their proximal points $\delta Y_s$ and negative gradients $\delta U$, in particular $f(0)=1$. On $s<0$ all path first coordinates are at least $\delta A e_0$ by proximal monotonicity and the path directions. Thus the fixed point $\delta A$ is proximal there, and the negative gradient is $\delta(A-s e_0)$. The ratio in \eqq{angular} cannot increase. To the right extend horizontally with the $B$ plane. Completing the square using \eqq{out} gives
+\begin{equation}\label{outlower}
+ f(w)\ge1-\delta^2J_0-\delta C'w \qquad(w\in\R^4).
+\end{equation}
+
+\subsection{Removing the span restriction}\label{rotation}
+
+For fixed positive parameters, embed this four-dimensional function by a uniform random isometry into a large Euclidean space, adding half the squared norm on its orthogonal complement. Write $P$ for projection onto the hidden block $S$. The true negative gradient at $x$ is $-x+D(Px)$, where $D(w)=w-\nabla f(w)$ is at most 2-Lipschitz. Use exact values. Project the first $D(Px)$ onto the first axis. For the second input $y=s e_0+v'$ project $D(Py)$ onto $S\cap(C'_s)^\perp$, using the direction in \eqq{angular} at $s e_0$ in actual coordinates. A measurable choice uses the first qualifying point in a countable dense set with slightly reduced strict margin. In both rules return the exact answer if the proposed reading violates the error bound.
+
+To justify the choice of $s$ and the information available, condition first on the algorithm's seed. Use $u_0$ along the first position. Resolve the second position first along $u_0,e_0$, and the remaining component along a new unit direction $u_1$. This gives $s$ as the coefficient of $e_0$ in this representation, using least-norm coefficients in a degeneracy. Resolve the final output along $u_0,u_1,e_0$ and the returned vectors after adding back the positions, with residual direction $u_2$. Complete missing directions measurably. In this probabilistic argument one may reveal extra images of the first axis and of the relevant vectors when needed.
+
+Reveal the preimage of each new direction and the images of the required replies in order. The remaining orthogonal map is conditionally uniform between the complements, as in \cite{games}. Given a position preimage and past information, the value, reply preimage and fallback decision are already determined. One can expose $u_0$ before the first axis. Each fresh preimage is uniform on a sphere in bounded codimension. Consequently $\E\|Pu_i\|^2=O(1/D)$ in ambient dimension $D$. With probability tending to one all three projections have length at most $\zeta=D^{-1/4}$.
+
+For either input, write $s e_0+v'$, using $s=0$ initially, and put $r=\|v'\|$. On this event $\|Pv'\|\le2\zeta r$. Along the first axis the proposed errors obey a common relative bound $\ve'<\ve$ by \eqq{abc} or \eqq{angular}. If the true gradient norm at the actual position is $g$, the proposed error is at most
+\[
+ \ve'\|\nabla f(s e_0)\|+4\zeta r,\qquad
+ g\ge(1-2\zeta)r,\qquad \|\nabla f(s e_0)\|\le g+2\zeta r.
+\]
+For sufficiently large dimension this always passes. The argument puts no bound on either position.
+
+The output thus has the form $w+v'$ with $w\in S\cap(C'_s)^\perp$ and $v'$ in the span of the three fresh directions. If the value is at most one, the complementary component has length at most $\sqrt2$ and $\|Pv'\|=O(\zeta)$. By \eqq{outlower} the value is at least $1-\delta^2J_0-O(\delta\zeta)$. Average over both sources of randomness, then fix an orientation and take the dimension limit. The bounds were uniform in the algorithm and the reading rules depend only on the realized history. This yields $V(p,\ve)\ge 1-\delta^2J_0$.
+
+\subsection{Finishing the joint expansion}
+
+Expand \eqq{abc} and \eqq{out}, using $aA_0+B_0+aC_0=Mv_0$,
+\begin{equation}\label{endvalue}
+ J_0=K+\eta^2\{2a\alpha-4W^2\gamma-c[m(u+1)+nx]+\ell+\omega_1\}
+            +O(\eta^4).
+\end{equation}
+Send the positive cost increments and $\omega_1$ to zero, let $\gamma\uparrow\sqrt{a d_2/W}$ and $d_2,d_1\uparrow d$. This gives \eqq{obj} in the lower-bound direction. For a sequence with $\ve/\eta^2\to c>0$ finite, start with a slightly smaller $c$ and use the strict margin and continuity. For limit zero, use the exact-reading value (Theorem~\ref{ra:main}) and monotonicity.
+
+\head{When $\ve/\eta^2\to\infty$}
+Use the $d=0,\alpha=0$ optimizer at unit noise from Section~\ref{tail}. We give details of why no speed gain from \eqq{pathactual} is needed here. Choose $0<\xi<1$ and use $\eta'=\sqrt{(1-\xi)\ve}$ instead of $\eta$ in the wall and direction formulas, keeping the actual $\delta$ for scaling the function. Use $c=1,\gamma=0$. Thus $v=v_0$ and $vA=vB=vC=1$.
+
+To have a bend family available for the construction, add any small positive multiple of the data at $c=0$ from Section~\ref{affine} in the conic coordinates. This makes $d>0$, keeps $\alpha=0$ and increases $\ell$ by arbitrarily little. No step through \eqq{angular} or the check of the output supports used the relation between $\eta'$ and $\delta$. In this case every $T$ has $vT=1$ exactly, including $C'$. Use
+\[
+ P(x)=\delta Y_s+2\calE(x-\delta x^2/2)v,\qquad
+ \text{height }\calE(1-\delta x)^2,\quad 0\le x\le1/\delta.
+\]
+Indeed $\calE\le1$ for small parameters. Uniformly on the collected segment the limiting lifted points are $A_0+b(aA_0+B_0)$ with $0\le b\le1$, and the limiting heights before normalization satisfy $\phi\le-X^2/2$. Thus $\|P'\|^2\le2\calE$ and all supports hold. Realization and rotation are unchanged. In \eqq{endvalue} use $\eta'$ and $\gamma=0$. Send the cost increments and $\xi$ to zero to conclude $\liminf(K-J)/\ve\ge\calL$.
+
+Finally $\delta^2=p+O(p^2)$ and $\delta^2\eta^2=p^{5/3}+O(p^{8/3})$. These three regimes prove \eqq{joint} by subsequences.
+
+\subsubsection{Computability}
+
+For algebraic $c>0$ Section~\ref{model} supplies upper approximations by finite problems. For the lower direction one can enumerate finite rational label data in \eqq{abc}--\eqq{out} and test the construction over real closed fields. We spell out why strict lower bounds will be found.
+
+The ordinary list is already finite. At fixed sufficiently small $\theta,\lambda_0$, sufficiently fine finite subsets of the coordinate-zero labels work too. Retain $A,B$ and both ends of each join. The limiting tests \eqq{mean}, \eqq{limit}, \eqq{farobj} depend only on compact sets of finitely many moments. For \eqq{mean} restore a boundary mean using the star, and in \eqq{limit} increase $H$ slightly if needed. For fixed $\theta,\lambda_0$, sufficiently negative $\tau$ selects only $B$ by the positive lower bound on the remaining longitudinal coordinates. For sufficiently positive $\tau$ the mean constraint is slack. The strict tolerances therefore persist by compactness. With fixed finite cardinality the same limiting tests prove stability under small perturbations of the data. Keep the zero $L_i$ values exactly zero, keep $t=1$ at the ends and $\widetilde h=0$ for ordinary indices, and preserve the formulas in \eqq{abc}, \eqq{plane}. Approximate the other free data rationally. Output directions can still use the full rectangle with rational endpoints.
+
+For each candidate one can test every $s$ in the segment and every minimizing distribution of \eqq{dual} for existence of a qualifying direction. Check the velocity, first coordinate and support inequalities for the entire rectangle and all paths, the proximal endpoint conditions and ray extensions. The path is a piecewise quadratic integral. Allocations use minima with compact algebraic descriptions. All tests can be quantified over every sufficiently small $\eta>0$. Use an internal $c$ slightly below the desired argument for strict reading margins and compare the limiting \eqq{endvalue} with a rational target. Thus every strict lower bound is eventually certified. Interlace with upper approximations. The chord bounds give the extension to computable real $c$. This is a computability statement. The next certificates are much smaller.
+
+\subsection{The initial affine interval}\label{affine}
+
+Take $d=d_0,\ \ell=g_0 d_0^2,\ \alpha=0$ and
+\[
+ (u,x)=(m,n)/\sqrt{m^2+n^2}.
+\]
+Divide $k,L_i,P_i,E_i,\ell$ by $S=\kappa d_0^2$ and $r,R_i$ by $\sqrt S$. Write $v=h/d_0$. In these units $\ell=1-a$ and a feasible bend family is
+\begin{equation}\label{ideal}
+ k=v-v^2/2,\quad r=v,\quad P=-\beta v^2,\quad
+ L_{[h]}=1-a-v+\beta v^2,\quad 0\le v\le1 .
+\end{equation}
+The tangents in \eqq{bend} are exact. Take constant ordinary data
+\[
+ R=1,\qquad L_i=E_i=0,\qquad P=caXY(1-u)/S-\beta .
+\]
+Cauchy's inequality proves \eqq{target} with $D(i)/S$ on the right. For \eqq{cross} multiply by $1+j$. It is enough that
+\[
+ caXY(1-u)/S+1-\beta\le 1-a+j(1-a-v+\beta v^2).
+\]
+The bracket is nonnegative, and $v=0$ includes the far source. We have proved equality in the upper bound for
+\[
+ 0\le c\le (1-a)S/[2aXY(1-u)]=14.08621668\ldots .
+\]
+In particular this supplies the $c=0$ data used earlier.
+
+Conversely equality forces the displayed $d,\ell,\alpha,u,x$ by uniqueness in the disk maximization and in the scalar problem \eqq{geocost}. At $v_0=1/(2\beta)$ all inequalities in \eqq{geocost} are equalities. Hence $k(v_0)=v_0-v_0^2/2$ and $r(v_0)=v_0$. The derivative bound forces the minimal $k$ on $[0,v_0]$. By \eqq{bend}, $r(v)\le v$ and $|r(v)-r(v_0)|\le|v-v_0|$. Thus \eqq{ideal} is mandatory on that subinterval. Continuity, concavity and the limiting slope imply that the equality set is a closed bounded interval $[0,c_*]$.
+
+\subsection{Integer certificates for two thresholds}\label{numbers}
+
+We describe the finite searches only through the data needed to verify the answers. All checks use integer arithmetic and intervals of unit $2^{-288}$. The normalized $S,\ell$ of Section~\ref{affine} are used for $c_*$. For $\calL$ use $S=c=1$, $d=\alpha=0$, and optimize the angle as in Section~\ref{tail}.
+
+\subsubsection{Feasible curves}
+
+For $z$ in $[0,r_{\rm end}]$, put $s(z)=(1+z)E_z$ and
+\[
+ f'(z)=L_z-s(z),\qquad
+ G_z=f(z)-(1+z)L_z+aR_z^2/2 .
+\]
+Here $f$ is a scalar primitive local to this certificate. With $w=z/r_{\rm end}$ use Chebyshev coefficients in $2w-1$ for $R,L/(1-w),s/(1-w)$. Inputs are integers in units of $10^{-17}$. Beyond the endpoint take $f,R$ constant and $L=s=0$. Check nonnegativity of the three polynomials and $G_z\ge D(z)/S$, the latter by squaring a sufficient absolute value bound after isolating the square root. Require $G_{r_{\rm end}}\ge c aXY(1-u)/S$ separately.
+
+For the initial interval we need, for every $v\in[0,1]$,
+\[
+ (1+z)(\ell-v)+\beta z v^2
+ \ge f(z)+zs(z)+R_z^2/2-vR_z .
+\]
+These are exactly \eqq{cross} from bend and far sources after multiplication by $1+z$. The slope on the tail is $\ell-v+\beta v^2\ge0$. For $\calL$ only $v=0$ is required. Ordinary pairs amount to
+\[
+ f(i)-f(j)-(i-j)[L_i-s(j)]-(R_i-R_j)^2/2\ge0 .
+\]
+At the diagonal divide out $(w_i-w_j)^2$. In powers of $w$, with coefficients $f_k,L_k,R_k$ and missing coefficients taken as zero, the quotient is
+\[
+ \sum_{k,l\ge0}\!\big[(l+1)f_{k+l+2}-r_{\rm end}L_{k+l+1}\big]w_i^kw_j^l
+ -\hh\left(\sum_{k,l\ge0}R_{k+l+1}w_i^kw_j^l\right)^2.
+\]
+Past the endpoint the derivative in a new source coordinate is $s(j)$ and in a new target coordinate is $L_i$, both nonnegative.
+
+Convert lower power coefficients to lower Bernstein coefficients by the positive map
+$b_i=\sum_{j=0}^i \binom ij a_j/\binom nj$ for degree $n$, in each variable. Subdivide by de Casteljau bisection with downward rounding until every coefficient is nonnegative. These are tests of whole rectangles, including the diagonal.
+
+\subsubsection{Prices giving the converse}
+
+For the bound on $c_*$ use price $c_{ij}$ on ordinary comparisons multiplied by $1+j$ for $i\ne j$. Use $w_j=c_{jj}$ on the comparison from $h_j\in[0,1/(2\beta)]$, a normalized $v$ in \eqq{ideal}. Sum to obtain
+\begin{align*}
+ &\sum_j w_j[(1+j)(\ell-h_j)+\beta j h_j^2]\ge
+   \sum_j(g_j G_j+l_j L_j+e_j E_j)\\
+ &\qquad+\sum_{i\ne j}c_{ij}[\beta R_i^2+(1-\beta)R_j^2-R_iR_j]
+      +\sum_j w_j[(1-\beta)R_j^2-h_jR_j],
+\end{align*}
+where all prices are nonnegative and
+\[
+ \begin{aligned}
+ g_j&=w_j+\sum_{i\ne j}(c_{ij}-c_{ji}),\\
+ l_j&=(1+j)w_j+\sum_{i\ne j}[(1+j)c_{ij}-(1+i)c_{ji}],\\
+ e_j&=j(1+j)w_j+(1+j)\sum_{i\ne j}(j-i)c_{ij}
+ \end{aligned}
+\]
+are nonnegative. Use test numbers $V_j>0$ to bound
+$2R_iR_j\le R_i^2 V_j/V_i+R_j^2 V_i/V_j$. The remaining quadratic coefficient $b_j$ satisfies
+\begin{align*}
+ 2b_j V_j&=(1-a)w_j V_j\\
+ &\quad+\sum_{i\ne j}\{c_{ij}[(1-a)V_j-V_i]+c_{ji}[(1+a)V_j-V_i]\}
+ \ge w_j h_j.
+\end{align*}
+Thus $b_jR_j^2-w_jh_jR_j\ge-w_jh_j V_j/2$. Use $G_j\ge D(j)/S$, and check that the weighted coefficient of $c$ is positive. Division now gives the upper bound on $c_*$.
+
+For $\calL$ take $h_j=0$ with the far source in place of the diagonal. Put $M_0=\sum_j(1+j)w_j$ and $\lambda_j=g_j/M_0$. Maximizing over $u^2+x^2\le1$ gives
+\[
+ \calL\le m+\sqrt{m^2+n^2(1-a\sum j\lambda_j)^2}
+       +aX\sum\lambda_j\big(\sqrt{Y^2+j^2X^2}-Y\big).
+\]
+The two archives use different integer units for their price arrays, as specified by the checkers. The normalization of the positive vector $V$ is immaterial.
+
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Coefficient & Terms per polynomial & Nodes & Prices & Pair rectangles\\
+\midrule
+$\calL$ & 20 & 800 & 3,035 & 157\\
+$c_*$ & 25 & 300 & 636 & 78\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $c_*$ the comparisons from \eqq{ideal} take another 97 rectangles. The resulting brackets are
+\begin{align*}
+ 16.42866863899999999999 &\le c_*\le16.42867639408085974251,\\
+ 29.02763561506242030037 &\le\calL\le29.02763986590997842255,\\
+ 0.95511823049217606477 &\le 2m/\calL\le0.95511837036102558619 .
+\end{align*}
+Finite-precision search produced some curves with negative slack between sample points. The archived data pass the full interval tests.
+
+\subsection{Two fair bits at finite parameters}\label{bits}
+
+A more conservative guarantee has explicit constants without any limiting operation. We include it because the leading terms of Theorem~\ref{theorem} alone cannot guarantee a strict inequality at an individual parameter. This subsection resets the notation except for $a,W,K,\delta$. Put
+\[
+ D=\delta^2=\frac p{1-p},\quad t=D^{1/3},\quad
+ S=W-5t^2/2,\quad k=2S^2-4S^3 t^2,\quad \epsilon_0=\delta/3000 .
+\]
+
+\begin{thm}\label{finite}
+Suppose $0<p\le1/1000001$. In dimension at least six, every deterministic two-call algorithm with exact readings has worst error at least $B=1-K(1-\delta)D$. Five dimensions suffice with a first call at zero. The following algorithm has worst expected error at most $1-kD$ with exact arithmetic and readings. With the specified test, reading and coefficient errors up to $\epsilon_0$ raise the bound to $1-kD+\delta D$. These two bounds are respectively at least $3p^{3/2}$ and $2p^{3/2}$ below $B$. The upper bounds hold on real Hilbert spaces.
+\end{thm}
+
+Set
+\[
+ \begin{aligned}
+ u&=a-at/2-2t^2,& v&=1+at/2-t^2/2,& b&=1+2av,\\
+ \theta&=ab/4-t/2,&\lambda&=2v\theta-t(u+a),&
+ d_0&=u(2\theta+t)/\lambda,\\
+ h&=\frac{2uv+t[u(1-d_0)-ad_0]}{1-ta},&
+ r&=2ua-ta(h-d_0),& c&=1+h+r.
+ \end{aligned}
+\]
+Read $U_0$ at zero. In the inexact version, if $\|U_0\|^2\ge25D$, output $U_0$. Otherwise toss two independent fair coins after the first reply. Take $\alpha=1+d_0$ for two heads and $\alpha=1+h$ otherwise.
+
+Read $U_1$ at $y=\alpha U_0$ and output $cU_0+bU_1$. Allow the actual query and output to deviate from these combinations, evaluated on the readings, by at most $\epsilon_0\|U_0\|$ and $\epsilon_0(\|U_0\|+\|U_1\|)$. This includes absolute coefficient errors of at most $\epsilon_0$. Use the test and early return exactly on the reading.
+
+\subsubsection{Deterministic lower bound}
+
+Use height $H=1/D$ first. A sample consists of a position $X$, a lifted point $Y$ and a loss $l$, giving negative gradient $U=Y-X$, value $H-l+U^2/2$ and plane $H-l-U(Y'-Y)$. Put
+\[
+ w=(4+4a)(1-\delta),\qquad m=(2+4a)(1-\delta).
+\]
+Take three orthogonal vectors $A,B,C$ with squared lengths $w,b_2,w$. Choose $A$ perpendicular to the first position $X$. At zero and $X$ use lifted point $A$, loss $w/2$. After seeing the second position $Y$, put $h_0=YA/w$, choose $B$ orthogonal to $X,Y,A$, and use lift $iA+jB$, loss $w/2+r_0$. After the output choose $C$ orthogonal to the preceding four vectors and the output. Add a point at $10A+10B$ with lift $10A+10B+C$, loss $w/2+m+w$. Its supporting plane gives output value at least $H-w-m$. The choices are in causal order.
+
+Write $q=0.81w+3.94$ and $j_0=0.9 h_0 w/q$. Terminating decimals in the table denote rationals.
+\begin{center}\small
+\begin{tabular}{lcccccc}
+\toprule
+Case&$b_2$&$i$&$j$&$r_0$&$\beta$&$\chi$\\
+\midrule
+$h_0\le0$&3.94&1&0&0&0.9&1\\
+$h_0>0,\ j_0\le1$&3.94&$h_0+1-0.9j_0$&$j_0$&$3.94j_0/0.9$&0.9&1\\
+$j_0\ge1,\ h_0\le2.16$&3.94&$h_0+0.1$&1&$(h_0-0.9)w/10+3.94$&0.9&1\\
+$h_0\ge2.16$&$m$&$h_0$&1&$m$&1&$1-7\delta/4$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the first two samples use $v=A/w+\beta B/b_2+\chi C/w$ and for the last two interchange $A,C$. Direct substitution gives $v^2\le1/2$. From lift $T$ use position $T+2(1-s)(H-l)v$ at height $(H-l)s^2$. The speed bound follows from $HD=1$. For each test plane with negative slope $U'$ and initial slack $G$, the table gives either
+\[
+ G\ge0,\ U'v\ge1,\qquad\text{or}\qquad G\ge49/16,\ U'v\ge1-7\delta/4 .
+\]
+
+Completing the square costs at most $(7\delta/4)^2(H-l)\le49/16$ in the second case. This checks every plane. Apply path interpolation and rescale by $f(x)\mapsto D f(x/\delta)$, simulating the algorithm with the same scaling. The interval cases and scalar checks are included in the Lean files \code{RSheet}, \code{RFrame}, \code{RTrail} in \code{formal/Family}.
+
+\subsubsection{Expected improvement}
+
+Work with the original normalization. Write $U_i=-\nabla f(x_i)$, $y_i=x_i+U_i$, $E_i=f_i-U_i^2/2$, $H_{ij}=E_i-E_j+U_j(y_i-y_j)\ge0$. For exact readings let $A,B,B+P$ denote the negative gradients at $0,(1+h)A,(1+d_0)A$, with labels $A,B,T$. Write $C_0,C_1$ for the two output negative gradients and $C=(3C_0+C_1)/4$. Put
+\[
+ \begin{aligned}
+ l&=H_{AB},\quad e=H_{TB},\quad l'=(3H_{B0}+H_{B1})/4,\\
+ Z&=uA+vB+aC+\theta P,\quad
+ D_T=uH_{TA}+(v-\theta)H_{TB}+a(3H_{T0}+H_{T1})/4.
+ \end{aligned}
+\]
+At relative parameter $1-2St^2$ on the path of $T$, displacement $V$ satisfies $D\|V\|^2\le2(2St^2)^2 E_T$. Use the five supports, with $T$ itself receiving mass $\theta$. Total mass is $S$. Eliminate $ZV$ by completing the square to get
+\[
+ t D_T+Z^2\ge k D E_T.
+\]
+For expected decrease $\calJ$ one has the identity
+\begin{align*}
+ \calJ-tD_T-Z^2={}&\lambda H_{AT}+(1+tu-\lambda)l+(1-ta)l'
+       +(\lambda-t(S-\theta))e\\
+ &+(\lambda-\theta^2-3b^2/32)P^2+
+       (1/2-u^2-tu d_0)A^2\\
+ &+(1-v^2+tu)B^2+\tfrac3{32}\|C_1-C_0+bP\|^2 .
+\end{align*}
+Expand using $H_{AT}=l-e-P(B+d_0A+P)$. For $0<t\le0.01$ all coefficients are nonnegative and that of $A^2$ is at least $t^2$. Useful bounds are $0.70\le u\le a$, $1\le v\le1.004$, $0.8\le\lambda\le0.9$, $d_0\le a+2t$. The arithmetic is in \code{RPlan}. Convexity and smoothness give $E_T\ge1-7A^2$. Since $0<k\le12$ and $7kt\le1$, we obtain $\calJ\ge kD$. Finally $k\ge K-82t^2$ and $t^2\le\delta/10$, so $k-K(1-\delta)\ge3\delta$.
+
+\subsubsection{Allowing errors}
+
+For $1.5\le h'\le2.5$, summing the two convex smooth support inequalities gives
+$\|\nabla f(x-h'\nabla f(x))\|\le1.5\|\nabla f(x)\|$. Both tables have $1.5\le\alpha\le2.5$, $2\le b\le2.5$, $2.5\le c\le3.6$. Thus the ideal second and output gradients have norms at most $1.5\|A\|,4.5\|A\|$, respectively, comparing the output with a step of length $b$ on the second gradient.
+
+If the test fires, $\|A\|\ge4.99\delta$. Smoothness gives
+$2 f(U_0)\le2-\|A\|^2+\|U_0-A\|^2$, so the decrease is at least $12D$. Otherwise $\|A\|\le5.1\delta$. From the triangle inequality and $\epsilon_0\le1/1000$, deviations from an ideal branch in the second position, second reading and output are at most $4,6,22$ times $\epsilon_0\|A\|$. Thus the increase in output value on either branch is at most
+\[
+ (4.5\cdot22+22^2\epsilon_0/2)\epsilon_0\|A\|^2
+ \le100\epsilon_0\|A\|^2\le\delta D .
+\]
+This proves Theorem~\ref{finite}.
+
+\head{Example}
+For $p=1/1000001$ one can use the seven-place coefficients
+\[
+ \alpha_{\rm long}=2.4185375,\quad\alpha_{\rm short}=1.7212127,\quad
+ c=3.4083238,\quad b=2.4191429 .
+\]
+With relative error $10^{-7}$ the expected residual is at most $0.999988352186517847662$, versus the deterministic lower bound $0.999988354802604757112$. The point here is a uniform strict inequality. The numerical difference is small.

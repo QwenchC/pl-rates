@@ -1,0 +1,53 @@
+\section{Unit PL constant}\label{sec:unit}
+When $p=1$ the norm of the initial gradient is known. As a result, the effect of the exact value returned by the oracle depends sharply on dimension. Put $\epsilon=\min(e,1)$. Let $U$ have the law of the first coordinate of a uniform unit vector in $\R^d$, and define
+\[
+ L_1=0,\qquad L_2=\frac{\arcsin\epsilon-\epsilon\sqrt{1-\epsilon^2}}{\pi},\qquad
+ L_d=\E\min\{\epsilon^2,1-U^2\}\quad(d\ge3).
+\]
+\begin{thm}\label{thm:unit}
+For $p=1$ one has $W_{d,1}=L_d$. For all $N\ge1$ and $d\ge2N$,
+\begin{equation}\label{eq:produnit}
+ \prod_{j=0}^{N-1}L_{d-2j}\ \le\ W_{d,N}\ \le\
+ \min\{L_d\epsilon^{2N-2},\,1-N/d\}.
+\end{equation}
+For fixed $N$, $\sup_d W_{d,N}=\epsilon^{2N}$, and if $0<\epsilon<1$ then
+\[
+ \epsilon^{2N}-W_{d,N}=\Theta_{\epsilon,N}(\epsilon^d d^{-3/2}).
+\]
+For all $d,N$, $W_{d,N}=0$ if $N\ge d$, and $W_{d,N}=\max(0,1-N/d)$ if $e\ge1$.
+\end{thm}
+
+\subsection{Estimating the gradient}
+Write $G=g(0)$. By smoothness and PL, $\norm G^2=2$ and $2F(y)\le\norm{y+G}^2$. Query at distance $\tau>0$ in a uniform direction $u$. This recovers the component of $G$ along $u$ within $\tau/2$ by a difference quotient. It also recovers the norm $R$ of its orthogonal part within $O(\sqrt\tau)$, by clipping the axial estimate to $[-\sqrt2,\sqrt2]$ and using the known length.
+
+For $d\ge3$ choose either zero or the orthogonal projection of the reading for the remaining component. The former has error $R$ and the latter at most $e\sqrt2+O_e(\tau)$. Choose the smaller estimated bound, using zero if $e\ge1$. Output minus the resulting estimate of $G$. In two dimensions a sign determines the missing component once its length is known. If the estimated $R$ exceeds $e\sqrt2+\tau^{1/4}$, the reading has the correct sign for small $\tau$, so use that sign and the estimated length. Otherwise use zero. The boundary has zero measure and the law is uniform in the orientation of $G$. In the limit the two-dimensional upper bound is therefore
+\[
+ \E\big[(1-U^2)\mathbf1_{\{1-U^2\le\epsilon^2\}}\big]=L_2 .
+\]
+In dimension one only the difference quotient is needed. This proves the upper bounds for one call.
+
+\subsection{A spherical prior}
+Take $F(x)=\norm{x-Z}^2/2$, with $Z$ uniform on the sphere of radius $\sqrt2$. Fix the first query and write its length as $\sqrt2 t$. The exact value reveals only the coordinate of the center along the query axis, denoted by $-\sqrt2 U$. For a zero query grant a free coordinate along a fixed axis. The remaining part, normalized by $\sqrt2$, has uniform orientation and length $R=\sqrt{1-U^2}$. The allowed normalized error radius is at least
+\[
+ a=\epsilon\sqrt{1+t^2+2tU}.
+\]
+If $a\ge R$, report zero for the remaining part of the center. If $a<R$ and $d\ge3$, report a vector of length $\sqrt{R^2-a^2}$ making an angle of cosine $\sqrt{R^2-a^2}/R$ with that part, uniformly in the remaining directions. Give the query minus the center estimate as the actual reading after undoing the scaling. The conditional distribution of the hidden vector is uniform on a sphere of radius $a$ about the report in its orthogonal complement. Its optimal mean squared error is $a^2$. In dimension two reveal the truth when $a<R$. These randomized responses can use the projection of a presampled independent Gaussian vector, with exact answers on degenerate null events. Averaging yields a lower bound for the supremum over fixed response strategies.
+
+For $d\ge3$ this gives the lower bound $\E\min(1-U^2,a^2)$. For $0<\epsilon<1$, differentiation with respect to $t$ gives the integral of $2\epsilon^2(t+U)$ over the interval $a<R$. If nonempty, that interval lies in $[-1,1]$, has center $-\epsilon^2t$ and half-length
+$\sqrt{(1-\epsilon^2)(1-\epsilon^2t^2)}$. The density of $U$ is proportional to $(1-U^2)^{(d-3)/2}$. It is even and nonincreasing in absolute argument. Pairing points about the interval center shows the conditional mean is at least that center. Hence the derivative is nonnegative. The endpoints $\epsilon=0,1$ follow directly. The bound at $t=0$ is $L_d$.
+
+For $d=2$ the lower bound is $\E[(1-U^2)\mathbf1_{\{R\le a\}}]$. If $0\le t\le1$, use $U=\cos\psi,\ \eta=\arcsin\epsilon,\ b=\arcsin(\epsilon t)$. The interval $a<R$ is given by
+$\eta+b<\psi<\pi-\eta+b$. The subtracted integral of $\sin^2\psi/\pi$ on this fixed length interval is largest at $b=0$. For $t\ge1$ the radius $a$ cannot decrease at any $U$. Thus $t=0$ also minimizes the bound in dimension two.
+
+\subsection{Several queries}
+Keep the same random quadratic and repeatedly use the posterior construction. Even if the algorithm knows the current sphere's center, radius and subspace, any component of the query outside the unknown subspace can only enlarge the noise budget. Each call removes at most two dimensions. If the entire transverse vector is hidden, reveal an extra random unit vector orthogonal to it within the remaining subspace whenever two dimensions are to be removed. This keeps the remaining orientation uniform. If there is only one transverse coordinate at the final call, use the sign rule above. Conditional expected squared loss is multiplied by at least $L_{d-2j}$ at stage $j$. The tower property gives the product in \eqref{eq:produnit}.
+
+After an optimal first call in the limiting sense, use unit steps for $e<1$ and stop moving for $e\ge1$. Alternatively, take difference quotients in $N$ random orthogonal directions and estimate the corresponding projection of $G$. For $N\ge d$ the latter recovers the entire vector in the limit. This gives both upper bounds. As $d\to\infty$, $L_d\to\epsilon^2$. For $0<\epsilon<1$ and $b=(d-1)/2$ we have, when $d\ge3$,
+\[
+ \epsilon^2-L_d=
+ \frac1{\mathrm B(b,1/2)}
+ \int_0^{\epsilon^2}(\epsilon^2-u)u^{b-1}(1-u)^{-1/2}\,\dd u .
+\]
+The last factor in the integrand lies between one and $(1-\epsilon^2)^{-1/2}$. The rest integrates to $\epsilon^{2b+2}/[b(b+1)]$. Using $\mathrm B(b,1/2)\asymp b^{-1/2}$ in \eqref{eq:produnit} yields the asserted order.
+
+For $e\ge1$ a zero reading is always allowed. Each exact value removes at most one dimension. For the spherical prior the expected remaining squared radius at each call is at least $1-1/(d-j)$ times the previous one. This proves the matching lower bound for every dimension and horizon. The same quadratic lower bound shows $\sup_d W_{d,N}=1$ for $e\ge1$ also on the classes with $p<1$.\hfill$\square$

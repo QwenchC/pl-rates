@@ -1,0 +1,11 @@
+--- a/sections/06-existence-and-continuation-of-the-four-patterns.tex
++++ b/sections/06-existence-and-continuation-of-the-four-patterns.tex
+@@ -70,7 +70,7 @@
+ \[
+  (P_0-P_1)_2=m_0(A_0)+(s/L_0)m_0(N_0)-m_1(A_1)/z-m_0(N_1)/(zl)
+ \]
+-with $m_0(v,H,K)=v(\nu(vH)-\nu(vK))$ and rationalize the coefficients of $c$ using $W^{-2}-b^{-2}=\tau^2$. The resulting analytic expression after division by $\ve^3$ is implemented as \code{HighArc.balance}. The exact root at $\ve=0$ is $(c^2/2,c,c^2,c,1,c^2/2)$.
++with $m_0(v,H,K)=A-v(\nu(vH)-\nu(vK))$, where $A$ is as in \eqref{tq:mom}, and rationalize the coefficients of $c$ using $W^{-2}-b^{-2}=\tau^2$. The resulting analytic expression after division by $\ve^3$ is implemented as \code{HighArc.balance}. The exact root at $\ve=0$ is $(c^2/2,c,c^2,c,1,c^2/2)$.
+ 
+ \subsection{Joining the branches}
+ For the changes $3\to2$, $2\to1$, $1\to0$ use parameter windows of half-width $4\cdot10^{-8}$ in $e$, centered at

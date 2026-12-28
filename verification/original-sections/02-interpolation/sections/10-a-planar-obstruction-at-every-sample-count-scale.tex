@@ -1,0 +1,117 @@
+\section{A planar obstruction at every sample count scale}\label{ip:plane}
+We prove Theorem~\ref{ip:arity}. Write each datum as $(Y,E,g)$ with $x=Y+g$, $f=E+\norm g^2/2$. Use one principal datum $(d,a/2,g_0)$, the zero triple and finitely many wall data $(0,0,g(t))$. By Section~\ref{ip:negative} and Theorem~\ref{ip:walks}, any interpolant requires a path satisfying
+\begin{equation}\label{ip:target}
+ X(1)=d,\quad\lip X\le1,\qquad
+ \ip{g(t)}{X(s)}+\lambda\norm{X(s)}^2/2\le as^2/2\quad (0\le s\le1)
+\end{equation}
+for every sampled $t$. We first bound what is possible for the continuous family of walls. All constants in the construction can be fixed independently of $k$.
+
+\subsection{The reference path}
+Put $m_0=\max(0,-\lambda)$. Choose $A<1$ close to one, and set $B=(1+A)/2$. Choose a small $c>0$ and use the branch of positive roots $u$ given by
+\[
+ 2aAu=aA^2+\lambda(u^2+c^2),\qquad
+ u\longrightarrow \frac{A}{1+\sqrt{1-\lambda/a}}\quad(c\downarrow0).
+\]
+The derivative with respect to $u$ of the difference at the limiting root is strictly positive. Write $d_0=A-u-c>0$. Start at $Y(0)=0$, move linearly to $(-c,-c)$ over $[0,d_0]$, then move horizontally at unit speed to $Y(A)=(u,-c)$. The first speed $D_0=\sqrt2c/d_0$ can be made arbitrarily small. Over $[A,B]$ set
+\[
+ Y'=T=(\cos\theta,\sin\theta),\quad N=(-\sin\theta,\cos\theta),\quad
+ \theta=\ve(s-A)^2/2,\quad \kappa=\theta'=\ve(s-A).
+\]
+Continue at constant velocity $T_B$ from $B$ to one. The small $\ve>0$ is chosen after $A,c$.
+
+Require $A>1/2$ and $m_0(1-A)/(aA)<1/8$. If $m_0>0$ put
+$d_{00}=A-A/(1+\sqrt{1+m_0/a})$.
+Choose $A$ close enough to one that $m_0(1-d_{00})^2<a$. This is possible since $m_0/(1+\sqrt{1+m_0/a})^2<a$. Taking $c$ small now ensures
+\begin{equation}\label{ip:negmargin}
+ a(s^2-r^2)>m_0(s-d_0+\sqrt2c)^2
+ \quad(d_0\le s\le1,\ 0\le r\le C D_0)
+\end{equation}
+for the fixed $C=(m_0+\sqrt{a(a+m_0)})/a$. Indeed at $c=r=0$ the ratio $(s-d_{00})/s$ is largest at $s=1$. The margin is uniform by compactness.
+
+\subsection{Walls and their common upper bound}
+On $[A,B]$ let $U=\ip YT$, $V=\ip YN$ and
+\begin{align*}
+ b(t)&=\frac{at U-(at^2+\lambda\norm Y^2)/2}{-V},\\
+ P(t)&=atT(t)+b(t)N(t),\qquad g(t)=P(t)-\lambda Y(t).
+\end{align*}
+For small $\ve$ we have $V<0$, $b(A)=0$ and $b>0$ for $t>A$. Indeed the numerator has derivative $(a-\lambda)U+at\kappa V$, uniformly positive at $\ve=0$ where $V=-c$. By design
+\[
+ \ip PY=(at^2+\lambda\norm Y^2)/2,\qquad \ip P{Y'}=at .
+\]
+The slack $\Psi_t(s)=as^2/2-\ip{g(t)}{Y(s)}-\lambda\norm{Y(s)}^2/2$ and its first derivative vanish at $s=t$. On $[d_0,1]$ it has second derivative
+$a-\lambda-\ip{g(t)+\lambda Y(s)}{Y''(s)}\ge(a-\lambda)/2$
+almost everywhere for sufficiently small $\ve$ at fixed $c$. Consequently
+\begin{equation}\label{ip:margin}
+ \Psi_t(s)\ge(a-\lambda)(s-t)^2/4\qquad(d_0\le s\le1).
+\end{equation}
+On the initial straight segment $\ip{g(t)}{(1,1)}>0$ suffices together with $\lambda D_0^2<a$. This sign holds by continuity from
+$at-\lambda(u+t-A)+b(t)+\lambda c>0$ at $\ve=0$, where the first two terms have positive sum uniformly for small $c$.
+
+Set $L(A)=1,\ L'/L=a\kappa/b$ on $[A,B]$. The quotient extends continuously at $A$ since $b$ vanishes linearly there, and we can ensure $1\le L\le2$ by shrinking $\ve$. Use the positive measure
+\[
+ \dd\sigma=\frac{1}{aA}\delta_A+\frac{L'}{at}\,\dd t
+\]
+of mass at most $L(B)/(aA)$. The cumulative integral of $P\,\dd\sigma$ is $LT$, by $(LT)'=L'T+L\kappa N$. Extend this product constantly after $B$.
+
+Fix $w$ with $\ip w{T_B}=1$ and put $d=Y(1)+\delta w$, $\delta>0$. For a path satisfying \eqref{ip:target} for every $t\in[A,B]$ up to additive error $h\ge0$, write $D=X-Y$ and $J=\int_A^1\norm{D'}^2$. Then
+\begin{align}
+ L(B)\delta
+ &=\int_A^B\ip PD\,\dd\sigma+\int_A^1 L\ip T{D'}\,\dd s\nonumber\\
+ &\le\frac{L(B)}{aA}\big(h+m_0\delta^2\norm w^2+m_0(1-A)J\big)-J/2 .
+ \label{ip:dineq}
+\end{align}
+The equality follows by integration in reverse order. The wall at $s=t$ gives $\ip PD\le h+m_0\norm D^2/2$, and
+$\norm{D(t)}^2\le2\delta^2\norm w^2+2(1-A)J$. The speed bound gives $\ip T{D'}\le-\norm{D'}^2/2$. These arguments apply in any ambient Hilbert space. One may restrict to the separable span of the path and use the fundamental theorem for Lipschitz curves there, or differentiate along countably many orthonormal coordinates and apply the norm bound to their finite sums. Our choices make the net coefficient of $J$ nonpositive. Hence
+\begin{equation}\label{ip:dmax}
+ \delta\le2h/(aA)\qquad\text{if }m_0\delta\norm w^2\le aA/2 .
+\end{equation}
+
+Use as walls all endpoints of $n$ equal subintervals of $[A,B]$. The vector $g(t)$ has uniformly bounded second derivatives on this interval and $X(s)$ is bounded by its terminal position and speed. Linear interpolation in the wall parameter gives the full family up to $h\le C_0/n^2$ for a constant $C_0$ independent of $k,n$ and small $\delta$. Thus any realization requires $\delta\le 2C_0/(aA n^2)$.
+
+\subsection{Repairing any small selection}
+Choose $A<C_1<C_2<B$ and $w=T_B-M N_B$ with $M$ large enough to give both
+\[
+ \ip{g(t)}w<0,\qquad \ip{g(t)+\lambda Y(s)}w<0
+ \quad(C_1\le t\le B,\ C_2\le s\le1).
+\]
+For $\ve=0$ the two normal components are $b(t)+\lambda c$ and $b(t)$ respectively. They are uniformly positive for $c$ small, since the numerator in $b$ has a positive lower bound there and $-V=c$. Fix these interior points before shrinking $c$, then choose $M$ and finally $\ve>0$ small. On $I=[C_2,B]$ there is a positive lower bound $\kappa_0$ on the curvature.
+
+Retain at most $k$ wall parameters. Split $I$ at those it contains. On each resulting nondegenerate interval $[\alpha,\beta]$ put
+\[
+ \psi(s)=\left(\frac{(s-\alpha)(\beta-s)}{\beta-\alpha}\right)^2
+\]
+and use zero off $I$. The function is nonnegative and $C^{1,1}$ with an absolute second derivative bound, $|\psi'|\le2\sqrt\psi$ and $\psi(s)\le(s-t)^2$ for each retained $t$. Moreover
+\[
+ \int_0^1\psi(s)\,\dd s=\frac1{30}\sum(\beta-\alpha)^3
+ \ge\frac{|I|^3}{30(k+1)^2}.
+\]
+Choose $0<r\le\kappa_0/(2\norm w)$ and let
+\begin{equation}\label{ip:repair}
+ X(s)=Y(s)+\xi\left(\psi(s)N(s)+r w\int_0^s\psi\right).
+\end{equation}
+Only the values of $N$ on $I$ are used. On that interval the velocity correction divided by $\xi$ has projection at most $-\kappa_0\psi/2$ on $T$, and norm bounded by a constant times $\sqrt\psi$. Thus $\lip X\le1$ for $0\le\xi\le\xi_0$ with $\xi_0>0$ independent of the selection. Outside $I$ the velocity is unchanged. On $[d_0,1]$ the second derivative remains uniformly as small as needed by choosing first $\ve$ and then $\xi_0$ small.
+
+For retained $t\ge C_1$ the part of the perturbation parallel to $w$ decreases the wall by a uniform multiple of $\xi r\int_0^s\psi$ wherever this is nonzero. This uses the second sign above. Its quadratic error can be absorbed by this margin for small $\xi_0$. The remaining change is at most a constant times $\xi\psi(s)$, absorbed by \eqref{ip:margin}. If $t<C_1$, the path changes only where $s\ge C_2$ and there is fixed positive slack. Thus all retained walls are respected.
+
+Take
+\[
+ \delta=\frac{\xi_0 r |I|^3}{30(k+1)^2},\qquad
+ \xi=\delta\bigg/\left(r\int_0^1\psi\right).
+\]
+All the repaired paths now have the same terminal position. Shrink $\xi_0$ if necessary for the smallness in \eqref{ip:dmax}. Take $g_0=K_0 T_B$ for a fixed sufficiently large $K_0$. The principal support holds on every repaired path because
+$\ip{T_B}{d-X(s)}\ge c_0(1-s)$ for some uniform $c_0>0$. On $[d_0,1]$ this follows from the positive lower bound on the velocity component along $T_B$, and earlier from the terminal horizontal coordinate bounded away from zero. Use also $\norm{d-X(s)}\le1-s$. The minimizer support follows from speed. Each other datum has zero duration and its position is the start of this same path. Thus for $\lambda\ge0$ we may use Theorem~\ref{ip:walks}. For $\lambda=0$ the convex hull of the compact generating curve lifted by height $as^2/2$ has just one point of zero height. The reconstruction has a unique minimizer in this case too.
+
+\subsection{Checking the negative-curvature hull}
+Now let $\lambda=-m_0<0$. Use the convex hull of the repaired path with lifted height $C(s)=as^2/2+m_0\norm{X(s)}^2/2$ and extend upwards. Restoring the height adds a nonnegative variance term to the average of the original heights, so zero is attained only at the origin. The supports have already been checked.
+
+For a supporting slope $P$ only $\norm P\le K_*=m_0+\sqrt{a(a+m_0)}$ needs attention. Indeed every convex combination has norm at most one and restored height at most $(a+m_0)/2$ on the lower hull. Beyond this slope bound $\norm{P-m_0Y}$ is already sufficiently large. For the remaining slopes $C(s)-\ip P{X(s)}$ is strictly convex on $[d_0,1]$, since almost everywhere
+\[
+ C''-\ip P{X''}=a+m_0\norm{X'}^2+\ip{m_0X-P}{X''}\ge a/2
+\]
+by the uniform second derivative choice. On $[0,d_0]$ it is a strictly convex quadratic with minimizer $r\le K_*D_0/a$. Thus any pair of contacts consists of such an early $r$ and a later $s\ge d_0$. By \eqref{ip:negmargin} and speed,
+\[
+ a(s^2-r^2)>m_0(s-d_0+\sqrt2c)^2\ge m_0\norm{X(s)-X(r)}^2 .
+\]
+The contact-face argument of \eqref{ip:mixneg} proves PL for the reconstruction on every face.
+
+Finally choose $n$ to be a sufficiently large constant times $k+1$, rounded up, so \eqref{ip:dmax} rules out the full list. A subset lacking the principal datum is covered by adjoining that datum and using the same repair. The total sample count is linear in $k+1$, proving Theorem~\ref{ip:arity}.\hfill$\square$

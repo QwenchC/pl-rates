@@ -1,0 +1,70 @@
+import Family.XStrong
+import Family.DDigits
+import Family.WEnd
+import Family.YView
+import Papers.OneValue
+import Papers.UnitOrder
+import Papers.SearchSup
+import Papers.XiSearch
+import Papers.SearchFinal
+import Papers.LarchSearch
+/-! Relative oracle errors. Selected declarations, not a claim that the manuscript is complete. -/
+#print axioms PL01.Family.Relative.OneQuery.deterministic
+#print axioms PL01.Family.Relative.OneQuery.fixed_query
+#print axioms PL01.Family.Relative.OneQuery.Haar.gains
+#print axioms PL01.Family.Relative.OneQuery.Haar.order
+#print axioms PL01.Family.Relative.OneQuery.Haar.Many.one_sup
+#print axioms PL01.Family.Relative.OneQuery.Haar.Many.one_exact
+#print axioms PL01.Family.Relative.OneQuery.Haar.Many.unit_bounds
+#print axioms PL01.Family.Relative.OneQuery.Haar.Many.recovery
+#print axioms PL01.Family.Relative.OneQuery.Haar.Many.value_exact
+#print axioms PL01.Family.Relative.OneQuery.Haar.Many.unit_sup
+#print axioms PL01.Family.Relative.OneQuery.Haar.Many.unit_order
+#print axioms PL01.Family.Relative.lag_bound
+#print axioms PL01.Family.Relative.stable
+#print axioms PL01.Family.Relative.joint_hit
+#print axioms PL01.Family.Relative.Quadratic.bound
+#print axioms PL01.Family.Relative.Quadratic.scalar
+#print axioms PL01.Family.Relative.Quadratic.extremal
+#print axioms PL01.Family.Relative.Direct.matching
+#print axioms PL01.Family.Relative.Direct.steps_order
+#print axioms PL01.Family.Relative.Direct.short_formula
+#print axioms PL01.Family.Relative.Direct.long_formula
+#print axioms PL01.Family.Relative.Direct.terminal_support
+#print axioms PL01.Family.Relative.Direct.unique_alignment
+#print axioms PL01.Family.Relative.Direct.best_step
+#print axioms PL01.Family.Relative.Direct.Flat.convex_best
+#print axioms PL01.Family.Relative.Angular.prescribed
+#print axioms PL01.Family.Relative.Angular.exact_direction
+#print axioms PL01.Family.Relative.Saturated.strict_nondiff
+#print axioms PL01.Family.Relative.Saturated.equality
+#print axioms PL01.Family.Relative.Saturated.Lists.schedule
+#print axioms PL01.Family.Relative.Return.analytic_sup
+#print axioms PL01.Family.Relative.Return.analytic_excluded
+#print axioms PL01.Family.Relative.Search.search_max
+#print axioms PL01.Family.Relative.Search.convex
+#print axioms PL01.Family.Relative.Search.Route.touches
+#print axioms PL01.Family.Relative.Search.chain_strict
+#print axioms PL01.Family.Relative.Search.criterion
+#print axioms PL01.Family.Relative.Search.criterion_finite
+#print axioms PL01.Family.Relative.ScalePath.Orbit.Xi_formula
+#print axioms PL01.Family.Relative.Search.four
+#print axioms PL01.Family.Relative.Threshold.cap_sup
+#print axioms PL01.Family.Relative.Threshold.threshold
+#print axioms PL01.Family.Relative.Threshold.critical_digits
+#print axioms PL01.Family.Relative.Threshold.critical_unique
+#print axioms PL01.Family.Relative.Threshold.integral_formula
+#print axioms PL01.Family.Relative.Threshold.sufficient
+#print axioms PL01.Family.Relative.ScalePath.Orbit.Xi_upper
+#print axioms PL01.Family.Relative.Direct.Decimal.arc
+#print axioms PL01.Family.Relative.Direct.Decimal.trig
+#print axioms PL01.Family.Relative.Direct.Decimal.Roots.continuous_terminal
+#print axioms PL01.Family.Relative.Direct.Decimal.Roots.continuous_alignment
+#print axioms PL01.Family.Relative.Direct.Decimal.Roots.check
+#print axioms PL01.Family.Relative.Direct.Decimal.Roots.optimum
+#print axioms PL01.Family.Relative.Direct.Decimal.Roots.fixed
+#print axioms PL01.Family.Relative.Direct.Decimal.printed_table
+#print axioms PL01.Family.Relative.Direct.Decimal.TableRow.actual
+#print axioms PL01.Family.Relative.Direct.Decimal.formula
+#print axioms PL01.Family.Relative.Direct.Decimal.choices
+#print axioms PL01.Family.Relative.ScalePath.coupled

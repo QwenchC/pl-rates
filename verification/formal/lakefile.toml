@@ -1,0 +1,16 @@
+name = "pl01"
+defaultTargets = ["Papers"]
+
+[[lean_lib]]
+name = "PL01"
+
+[[lean_lib]]
+name = "Family"
+
+[[lean_lib]]
+name = "Papers"
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "15fe1e4eb92a37c66db923a0fa96596d7b504a35"

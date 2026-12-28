@@ -1,0 +1,10 @@
+# The audit hashes source files byte for byte, including line endings.
+* -text
+*.pdf binary
+*.png binary
+*.gz binary
+*.lean linguist-language=Lean
+verification/evidence/** linguist-generated=true
+verification/coverage/** linguist-generated=true
+verification/third_party/** linguist-vendored=true
+verification/INDEX.html linguist-generated=true

@@ -1,0 +1,102 @@
+\section{The upper certificate}\label{tq:upper}
+For each of the first two paths define a right-continuous vector $W_i$ in gradient coordinates. It vanishes below $V$ and on segments with zero density. On positive-density segments impose
+\begin{equation}\label{tq:w}
+ DW_i=u_*\Om_i T_i .
+\end{equation}
+At a join we take the value from the right. If $s=0$ and $\gamma_0>0$, start the weight at $W$ with the right limit from the segment $N_0$, even when this segment has length zero. If $\gamma_0=0$, path 0 has just an atom $u_*e_1$ at $R$. Path 1 has an additional endpoint atom $u_*j e_2$ at $r$.
+
+\begin{lem}\label{tq:wt}
+Every component of $W_i$ is nonnegative and nondecreasing. Its measure is supported on the contact set of the corresponding plane. Let $u=W_0(R)$ and $v=W_1(r)$. Then
+\[
+ u_1=u_*,\quad v_0=xu_*,\quad u_2=u_*\gamma_0s/z,\quad
+ v_2=u_*(\gamma_1/C+j),\quad u_2+v_2=1.
+\]
+Write $U_i^-$ for the terminal value before adding any extra endpoint atom, so $U_0^-=0$ in types 3 and 2. Define
+\[
+ K_i={\bf1}\T U_i^--\|DU_i^-\|/r_i .
+\]
+Then $u_1+K_1=v_0+v_2$ and $u_1+u_2-v_0-K_0=Q$.
+\end{lem}
+\begin{proof}
+On a positive-density segment the ratio $W_i/u_*$ is
+$\gamma_i\xi D^{-1}(D'\theta/C_v+Z)$. The coefficient $D^{-1}D'$ is componentwise nonnegative, with positive entries only for the active planes. At the start of a positive first segment the vector is a positive multiple of $D^{-1}(1,k,1/z)$, which has all components positive. At a join of two positive segments both expressions for $\xi/C_v$ are the reciprocal of the joining radius. If path 0 starts its weight at $W$, the jump is in the first two active planes. The extra atoms are also at contact by \eqref{tq:slack} and the definition of the types.
+
+For the endpoint values, before adding atoms and after division by $u_*$, one obtains
+\[
+ (\gamma_0L_0/\alpha-x,1,\gamma_0s/z)\quad(\gamma_0>0),\qquad
+ (x,\gamma_1(l/\beta-xt/o)/B,\gamma_1/C).
+\]
+Substitution gives
+\[
+ K_0/u_*=\gamma_0(k^2+s/z-L_0\alpha),\qquad
+ K_1/u_*=\gamma_1(t\tau+1/C-l\beta).
+\]
+Now use $j=o^2-\gamma_1l\beta$ and \eqref{tq:shapeeq}.
+\end{proof}
+
+Let $\omega_i=\norm{DW_i}$ and set each integrand with denominator $\omega_i$ to zero where $\omega_i=0$. Put
+\begin{align}
+ L'&=\frac1{2a}\sum_{i=0,1}\int_V^{r_i}\frac{W_i W_i\T}{\omega_i}\,\dd\theta
+ =\frac{u_*}{2a}D^{-1}\Lau D^{-\mathsf T},\qquad
+ \PS_i(s')=\frac1a\int_{s'}^{r_i}\frac{W_i}{\omega_i}\,\dd\theta,\notag\\
+ \bout&=v_2+2L'_{12},\qquad\delta=2L'_{02}-d u_2.\label{tq:method2}
+\end{align}
+The three matrix identities in \eqref{tq:shapeeq} amount to
+\begin{equation}\label{tq:stat}
+ L'_{11}=u_1,\qquad 2L'_{01}=du_1-v_0,\qquad 2L'_{22}=1 .
+\end{equation}
+
+\subsection{Retaining the slack in the upper estimate}
+Use tildes for arbitrary data, with the weights and radii still drawn from the reference solution. Reparametrize the actual paths linearly on $[0,r_i]$, so that $\|\widetilde X_i'\|\le\sqrt{2\widetilde E_i/a}/r_i$. The degenerate path is constant. Write
+\[
+ S_{ij}=\widetilde E_i(\theta/r_i)^2-\widetilde B_j(\widetilde X_i(\theta)),\qquad
+ \mathcal E_i=\widetilde Y_i-\widetilde X_i-\widetilde D\PS_i .
+\]
+We use two perturbations of the algorithm,
+\begin{equation}\label{tq:pert}
+ \widetilde x_1=-(h+\Delta h)\widetilde G_0,\qquad
+ \widetilde x_2=\widetilde x_1-\bout\widetilde G_1-\delta\widetilde G_0+\eta\widetilde G_0 .
+\end{equation}
+
+\begin{lem}\label{tq:slacklem}
+For arbitrary paths with the stated speed bound and endpoints,
+\begin{align}
+ &\widetilde f_2-Q\widetilde f_0+
+ \Delta h\big(u_1\ip{\widetilde G_0}{\widetilde G_1}-v_0\norm{\widetilde G_0}^2\big)
+ -\eta\ip{\widetilde G_0}{\widetilde G_2}\notag\\
+ &\hspace{1cm}\le-\sum_{i,j}\int S_{ij}\,\dd W_{ij}
+       -\frac a2\sum_i\int\omega_i\|\mathcal E_i'\|^2\,\dd\theta.\label{tq:master}
+\end{align}
+In particular, the unperturbed method gives the upper bound $Q$. The inequality also applies when some of the displayed slacks are negative.
+\end{lem}
+\begin{proof}
+Put $U_0=u$, $U_1=v$. Integrating coordinates of $S_{ij}$ by parts and completing a square gives \eqref{tq:master} with its left side initially written as
+\begin{equation}\label{tq:before}
+ \sum_i\big[U_i\T\big(\widetilde B(\widetilde Y_i)-{\bf1}\widetilde E_i\big)
+       +K_i\widetilde E_i\big]-\tr(L'\widetilde D\T\widetilde D).
+\end{equation}
+In detail, the speed bound yields
+\[
+ \ip{\widetilde X_i'}{\widetilde D W_i}\le
+ \frac{\omega_i}{r_i^2}\widetilde E_i+
+ \frac{\norm{\widetilde D W_i}^2}{2a\omega_i}
+ -\frac a2\omega_i\norm{\mathcal E_i'}^2 .
+\]
+Moreover the integral of $(2\theta{\bf1}\T W_i-\omega_i)/r_i^2$ equals $K_i$. Differentiate $\theta^2{\bf1}\T W_i-\theta\omega_i$. The terms containing $W_i'$ cancel by contact and \eqref{tq:w}. The initial jump contributes zero and the additional endpoint atoms have no length. All estimates hold with equality on the reference paths.
+
+Substitute \eqref{tq:pert} into \eqref{tq:before}. With $\widetilde M=\widetilde D\T\widetilde D$, the unperturbed position terms are
+\[
+ u_1(d\widetilde M_{01}+\widetilde M_{11})
+ -v_0(d\widetilde M_{00}+\widetilde M_{01})
+ +(du_2+\delta)\widetilde M_{02}
+ +(\bout-v_2)\widetilde M_{12}+\widetilde M_{22}.
+\]
+The two perturbation terms in \eqref{tq:master} are immediate. By Lemma~\ref{tq:wt} and \eqref{tq:stat}, only the coefficient of $\widetilde M_{00}$ could still differ from the desired expression. Evaluate at the reference triple, using the algorithm's output for $x_2$. Its support plane is unchanged since $G_2$ is normal to the output plane. Both sides equal zero and $M_{00}=1$. This proves the remaining coefficient identity.
+\end{proof}
+
+To check the signs of the coefficients let $P_{ij}$ be coordinate $j$ of $\PS_i(V)$. The first coordinate of $W_1$ is $xu_*$ throughout the interval from $V$ to $r$. When $u_2>0$, the last coordinate of $W_0$ is $u_2$ throughout the first path above $V$. In this case both paths at $V$ touch all three planes, so $\PS_0(V)-\PS_1(V)=(d,1,0)$. Consequently
+\[
+ \delta=u_2 P_{10}+xu_*P_{12}>0,\qquad
+ \bout-1=u_2 P_{11}+\frac1a\int_V^r W_{11}W_{12}/\omega_1>0 .
+\]
+The formulas also hold when $u_2=0$. Strictness follows from the positive initial mass on path 1.

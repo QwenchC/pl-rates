@@ -1,0 +1,12 @@
+{
+  "patch_sha256": "d2e13634c2e6a6117dbfd072f899fda7a9f2e660cfd3774b2fd6bdf538aa5d39",
+  "original": {
+    "04-the-upper-certificate.tex": "eb72a3fe088749a64b319c14a6aae15a5518b173f483f81af86cc31846c64163",
+    "08-two-runs-on-the-same-function.tex": "fdf9f765a4b416cc53df6f67bfa5c134eedd39b030ef9379468789a1ef16339e"
+  },
+  "corrected": {
+    "04-the-upper-certificate.tex": "168b12e15d54c944f9672b7ae4c037ce93b016df02740978110ba290b098a1f7",
+    "08-two-runs-on-the-same-function.tex": "d8ebe39fc96bc1cb4914f3ee07351bfa3c655b899a34a676cf4d375299351e8d"
+  },
+  "result": "PASS temporary forward and reverse application, byte-identical recovery"
+}

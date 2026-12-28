@@ -1,0 +1,74 @@
+import Papers.TilePolys
+open Set Real Filter
+open scoped Topology
+noncomputable section
+namespace PL01.Family.PG.Transfer.Seed.Mirror.Tile
+open BoxProof Plot
+namespace Calc
+set_option maxHeartbeats 10000000
+set_option maxRecDepth 16000
+
+def FMlength : Plot :=
+  let ℓ : Plot := -Y
+  let u : Plot := 0
+  let q : Plot := quota ℓ u*X
+  1-bias q ℓ u
+lemma FMlength_ok : FMlength.OK pack := by decide +kernel
+
+def FMomega : Plot :=
+  let ℓ : Plot := -Y
+  let u : Plot := 0
+  let q : Plot := quota ℓ u*X
+  let y : Plot := Z
+  let a : Plot := front q y
+  let d : Plot := (frac 1 2)*q
+  omega q ℓ u y a d-(frac 1 1000)
+lemma FMomega_ok : FMomega.OK pack := by decide +kernel
+
+def FMdisc : Plot :=
+  let ℓ : Plot := -Y
+  let u : Plot := 0
+  let q : Plot := quota ℓ u*X
+  let y : Plot := Z
+  let a : Plot := front q y
+  disc q ℓ (bias q ℓ u) y a ((frac 3 5))
+lemma FMdisc_ok : FMdisc.OK pack := by decide +kernel
+
+def FMHA0 : Plot :=
+  let ℓ : Plot := -Y
+  let u : Plot := 0
+  let q : Plot := quota ℓ u*X
+  let y : Plot := Z
+  let a : Plot := front q y
+  bright q ℓ u y a q
+lemma FMHA0_ok : FMHA0.OK pack := by decide +kernel
+
+def FMEA0 : Plot :=
+  let ℓ : Plot := -Y
+  let u : Plot := 0
+  let q : Plot := quota ℓ u*X
+  let y : Plot := Z
+  let a : Plot := front q y
+  short q ℓ y a (bright q ℓ u y a q)
+lemma FMEA0_ok : FMEA0.OK pack := by decide +kernel
+
+def FMHB0 : Plot :=
+  let ℓ : Plot := -Y
+  let u : Plot := 0
+  let q : Plot := quota ℓ u*X
+  let y : Plot := Z
+  let a : Plot := front q y
+  bright q ℓ u y a 1
+lemma FMHB0_ok : FMHB0.OK pack := by decide +kernel
+
+def FMEB0 : Plot :=
+  let ℓ : Plot := -Y
+  let u : Plot := 0
+  let q : Plot := quota ℓ u*X
+  let y : Plot := Z
+  let a : Plot := front q y
+  long q ℓ y a (bright q ℓ u y a 1)
+lemma FMEB0_ok : FMEB0.OK pack := by decide +kernel
+end Calc
+
+end PL01.Family.PG.Transfer.Seed.Mirror.Tile

@@ -1,0 +1,9 @@
+--- a/sections/01-introduction.tex
++++ b/sections/01-introduction.tex
+@@ -7,5 +7,5 @@
+  0.28540037992769029887\ \le\ \rate_1\ \le\ 0.28540037992769029888 .
+ \end{equation}
+-The optimal step $1.4207082608\ldots/L$ lowers the factor to $0.2644064104\ldots$. At horizon $N$ each factor is raised to the $N$th power. Appendix~\ref{app:code} explains the enclosures.
++The optimal step $1.4207082608\ldots/L$ lowers the factor to $0.26440641036644\ldots\approx 0.2644064104$. At horizon $N$ each factor is raised to the $N$th power. Appendix~\ref{app:code} explains the enclosures.
+ 
+ \subsection{Model and exact rate}

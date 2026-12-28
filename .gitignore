@@ -1,0 +1,16 @@
+.lake/
+lake-manifest.json
+__pycache__/
+*.pyc
+*.olean
+*.ilean
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+papers/source/**/*.aux
+papers/source/**/*.log
+papers/source/**/*.out
+papers/source/**/*.toc
+papers/source/**/*.synctex.gz
+papers/source/**/main.pdf

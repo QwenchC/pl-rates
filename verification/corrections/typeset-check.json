@@ -1,0 +1,41 @@
+{
+  "02-interpolation.pdf": {
+    "pages": 27,
+    "different_rendered_pages": [
+      22
+    ],
+    "bookmarks": 35,
+    "links": 121,
+    "original_sha256": "1648be9b1383918c501512fc61da78ecb4980fb96769dff4e33920ffc41c2f71",
+    "corrected_sha256": "359a6d08550ab343e3c1addec7a5b9a2313fc643abe67a1103fc42db61f23a07",
+    "log_sha256": "c826af0cd9a453a71d18794211a3937d86e6d52633afd14b61611334ff909b34",
+    "warnings": 0
+  },
+  "03-two-queries.pdf": {
+    "pages": 21,
+    "different_rendered_pages": [
+      7,
+      8,
+      11,
+      15
+    ],
+    "bookmarks": 37,
+    "links": 81,
+    "original_sha256": "2183ff83e2fea1197c0994f3b2dd6f83867f0f66d34572a1d2a09ae9ec0486f1",
+    "corrected_sha256": "bad20aa01800e927a9d6fe00a1e5f5e18abcaaf343881db02250a0763a93cf07",
+    "log_sha256": "a180486aa35d81f748e5a1c2b33c0ccbb825ade1decf22c8f5ec3f787fdf8dcd",
+    "warnings": 0
+  },
+  "04-proximal-gradient.pdf": {
+    "pages": 29,
+    "different_rendered_pages": [
+      1
+    ],
+    "bookmarks": 48,
+    "links": 179,
+    "original_sha256": "ef13d17e56871dfad5018d063fd2b251033401f0b90f076de79970094f283f7f",
+    "corrected_sha256": "cc154a98709c0bc7933693d5c545b8c3c44dbb9ce11446a356ba710bdc1ac9ee",
+    "log_sha256": "2bd1287a12e975ef641905a7724434a311ae32a9a871517c2c56e1eaa94d5972",
+    "warnings": 0
+  }
+}

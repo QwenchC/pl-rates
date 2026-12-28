@@ -1,0 +1,464 @@
+{
+  "distinct": 66138,
+  "extra_occurrences": 136,
+  "repeated_auxiliaries": {
+    "PL01.Family.Coin.Fixed.Core.Saddle.Directed.Accounts.subtotal.eq_1": [
+      "Papers.LaurelDisplacement",
+      "Papers.LaurelTail"
+    ],
+    "PL01.Family.Coin.Fixed.Core.Saddle.total.eq_1": [
+      "Papers.SailDiagonal",
+      "Papers.SailForm"
+    ],
+    "PL01.Family.Coin.Fixed.Core.Saddle.weightI.eq_1": [
+      "Papers.SailDiagonal",
+      "Papers.SailForm"
+    ],
+    "PL01.Family.Coin.Fixed.Core.Star.Fair.sumRow.eq_1": [
+      "Papers.FlintSeparation",
+      "Papers.FlintSizes"
+    ],
+    "PL01.Family.Coin.Fixed.Core.Star.Play.Schedule.cost.eq_1": [
+      "Papers.KeelFar",
+      "Papers.KeelFit"
+    ],
+    "PL01.Family.Coin.Fixed.Core.Star.atom.eq_1": [
+      "Papers.SpireAtoms",
+      "Papers.SpireTariff"
+    ],
+    "PL01.Family.Coin.Fixed.Core.Star.bump.eq_1": [
+      "Papers.SpireAtoms",
+      "Papers.SpireTariff"
+    ],
+    "PL01.Family.Coin.Fixed.Core.Star.tariff.eq_1": [
+      "Papers.SpireAtoms",
+      "Papers.SpireTariff"
+    ],
+    "PL01.Family.Coin.Fixed.Core.Steps.adjust.eq_1": [
+      "Papers.StepCap",
+      "Papers.StepReward"
+    ],
+    "PL01.Family.Coin.Fixed.Core.widthB.eq_1": [
+      "Papers.NoiseDet",
+      "Papers.TwinBase"
+    ],
+    "PL01.Family.Coin.Fixed.front.eq_1": [
+      "Papers.FixedRows",
+      "Papers.FixedWeighted"
+    ],
+    "PL01.Family.Coin.Noise.Curve.aHi.eq_1": [
+      "Papers.NoiseCellPostI",
+      "Papers.NoiseCellWallI"
+    ],
+    "PL01.Family.Coin.Noise.Curve.aLo.eq_1": [
+      "Papers.NoiseArcI",
+      "Papers.NoiseArcR"
+    ],
+    "PL01.Family.Coin.Noise.Curve.chord.eq_1": [
+      "Papers.NoiseArcI",
+      "Papers.NoiseArcR"
+    ],
+    "PL01.Family.Coin.Noise.Curve.low.eq_1": [
+      "Papers.NoiseArcI",
+      "Papers.NoiseArcR"
+    ],
+    "PL01.Family.Coin.Noise.Curve.pre.eq_1": [
+      "Papers.NoiseCellPostI",
+      "Papers.NoiseCellPreI"
+    ],
+    "PL01.Family.Coin.Noise.Curve.test.eq_1": [
+      "Papers.NoiseCellObsI",
+      "Papers.NoiseCellObsR"
+    ],
+    "PL01.Family.Coin.Noise.Growth.Ref.gen.eq_1": [
+      "Papers.GustDifference",
+      "Papers.GustLedger"
+    ],
+    "PL01.Family.Coin.Noise.Mean.Menu.target.eq_1": [
+      "Papers.MeanCluster",
+      "Papers.MeanTail"
+    ],
+    "PL01.Family.Coin.Noise.OracleGame.Ladder.Spec.ahead.eq_1": [
+      "Papers.CragGrid",
+      "Papers.CragRight"
+    ],
+    "PL01.Family.Coin.Noise.OracleGame.Ladder.Spec.k.eq_1": [
+      "Papers.CragRight",
+      "Papers.CragShift"
+    ],
+    "PL01.Family.Coin.Noise.OracleGame.Ladder.Spec.line.eq_1": [
+      "Papers.CragExtend",
+      "Papers.CragGrid",
+      "Papers.CragShift"
+    ],
+    "PL01.Family.Coin.Noise.OracleGame.Ladder.Spec.normal.eq_1": [
+      "Papers.CragLeftCut",
+      "Papers.CragRight",
+      "Papers.CragStar"
+    ],
+    "PL01.Family.Coin.Noise.OracleGame.Ladder.Spec.reserve.eq_1": [
+      "Papers.CragGrid",
+      "Papers.CragLeftCut"
+    ],
+    "PL01.Family.Coin.Noise.Plan.bend.eq_1": [
+      "Papers.NoiseBend",
+      "Papers.NoiseMix"
+    ],
+    "PL01.Family.Coin.Noise.Plan.far.eq_1": [
+      "Papers.NoiseBound",
+      "Papers.NoiseMix"
+    ],
+    "PL01.Family.Coin.Noise.gain.eq_1": [
+      "Papers.NoiseBound",
+      "Papers.NoiseCone"
+    ],
+    "PL01.Family.Coin.Noise.score.eq_1": [
+      "Papers.NoiseBound",
+      "Papers.NoiseCone"
+    ],
+    "PL01.Family.Coin.Seeds.Interval.edge.eq_1": [
+      "Papers.NerineFlux",
+      "Papers.NerineRiemann"
+    ],
+    "PL01.Family.Coin.Seeds.Plan.Z.eq_1": [
+      "Papers.SeedBalance",
+      "Papers.SeedTest"
+    ],
+    "PL01.Family.Coin.Seeds.Plan.c₀.eq_1": [
+      "Papers.SeedSafeBi",
+      "Papers.SeedSafeTri"
+    ],
+    "PL01.Family.Coin.Seeds.Plan.dues.eq_1": [
+      "Papers.SeedBalance",
+      "Papers.SeedBill"
+    ],
+    "PL01.Family.Coin.Seeds.Plan.left.eq_1": [
+      "Papers.NerineSize",
+      "Papers.SeedSizes"
+    ],
+    "PL01.Family.Coin.Seeds.Plan.right.eq_1": [
+      "Papers.NerineSize",
+      "Papers.SeedSizes"
+    ],
+    "PL01.Family.Coin.Seeds.Plan.siteR.eq_1": [
+      "Papers.SeedBudget",
+      "Papers.SeedSizes"
+    ],
+    "PL01.Family.Coin.Seeds.Plan.siteT.eq_1": [
+      "Papers.NerineGrid",
+      "Papers.SeedFees"
+    ],
+    "PL01.Family.Coin.Seeds.Plan.variance.eq_1": [
+      "Papers.SeedBalance",
+      "Papers.SeedDeviations"
+    ],
+    "PL01.Family.Coin.Trails.Arc.Data.base.eq_1": [
+      "Papers.TrailArcAnchor",
+      "Papers.TrailArcNormal"
+    ],
+    "PL01.Family.Coin.Trails.Arc.Data.bound.eq_1": [
+      "Papers.TrailArcScale",
+      "Papers.TrailArcSigns"
+    ],
+    "PL01.Family.Coin.Trails.Arc.Data.frac.eq_1": [
+      "Papers.TrailArcProducts",
+      "Papers.TrailArcRoots"
+    ],
+    "PL01.Family.Coin.Trails.Arc.Data.loss.eq_1": [
+      "Papers.TrailArcProducts",
+      "Papers.TrailArcRoots"
+    ],
+    "PL01.Family.Coin.Trails.Arc.Data.ρ.eq_1": [
+      "Papers.TrailArcCharges",
+      "Papers.TrailArcShift"
+    ],
+    "PL01.Family.Coin.Trails.Arc.Frame.center.eq_1": [
+      "Papers.TrailArcAnchor",
+      "Papers.TrailArcClamp"
+    ],
+    "PL01.Family.Coin.Trails.Arc.Frame.node.eq_1": [
+      "Papers.TrailArcAnchor",
+      "Papers.TrailArcClamp"
+    ],
+    "PL01.Family.Coin.Trails.Arc.Frame.revenue.eq_1": [
+      "Papers.TrailArcAnchor",
+      "Papers.TrailArcClamp"
+    ],
+    "PL01.Family.Coin.Trails.Arc.Shield.Hmin.eq_1": [
+      "Papers.PalmAll",
+      "Papers.ShieldAll"
+    ],
+    "PL01.Family.Coin.Trails.Arc.Shield.Tiny.eq_1": [
+      "Papers.PalmSignal",
+      "Papers.ShieldSignal",
+      "Papers.WashFee"
+    ],
+    "PL01.Family.Coin.Trails.Arc.Shield.clamp.eq_1": [
+      "Papers.PalmFirst",
+      "Papers.ShieldFirst"
+    ],
+    "PL01.Family.Coin.Trails.Arc.Shield.g0.eq_1": [
+      "Papers.PalmFirst",
+      "Papers.ShieldFirst"
+    ],
+    "PL01.Family.Coin.Trails.Arc.Shield.guess.eq_1": [
+      "Papers.PalmFirst",
+      "Papers.ShieldFirst"
+    ],
+    "PL01.Family.Coin.Trails.C₂.eq_1": [
+      "Papers.TrailLimits",
+      "Papers.TrailValues"
+    ],
+    "PL01.Family.Coin.Trails.Pays.eq_1": [
+      "Papers.TrailBid",
+      "Papers.TrailPlate"
+    ],
+    "PL01.Family.Coin.Trails.origin.eq_1": [
+      "Papers.TrailBid",
+      "Papers.TrailNear"
+    ],
+    "PL01.Family.Interp.Site.test.eq_1": [
+      "Family.IPStrict",
+      "Papers.ScaledWalk"
+    ],
+    "PL01.Family.Oracle.Ill.mass.eq_1": [
+      "Papers.FiniteOrder",
+      "Papers.FixedResistance"
+    ],
+    "PL01.Family.Oracle.response.eq_1": [
+      "Family.OMinimax",
+      "Family.RReply",
+      "Papers.Resisting"
+    ],
+    "PL01.Family.PG.Action.Modes.inward.eq_1": [
+      "Papers.ModeFlatPay",
+      "Papers.ModeRoundPay"
+    ],
+    "PL01.Family.PG.Action.Modes.outflow.eq_1": [
+      "Papers.ModeFlatPay",
+      "Papers.ModeRoundPay"
+    ],
+    "PL01.Family.PG.Polys.Om.eq_1": [
+      "Papers.ReturnLift",
+      "Papers.ReturnOmega"
+    ],
+    "PL01.Family.PG.Split.epi.eq_1": [
+      "Family.PGTilted",
+      "Family.Scalar",
+      "Papers.ActionModel",
+      "Papers.QuadraticData"
+    ],
+    "PL01.Family.PG.Transfer.Columns.params.eq_1": [
+      "Papers.JuncoFixed",
+      "Papers.JuncoItem0",
+      "Papers.JuncoItem1",
+      "Papers.JuncoItem2",
+      "Papers.JuncoItem3",
+      "Papers.JuncoItem4",
+      "Papers.JuncoItem5",
+      "Papers.JuncoItem6",
+      "Papers.JuncoItem7",
+      "Papers.JuncoItem8"
+    ],
+    "PL01.Family.PG.Transfer.Frame.L0.eq_1": [
+      "Papers.AngleCompare",
+      "Papers.AnglePeak"
+    ],
+    "PL01.Family.PG.Transfer.Node.origin.eq_1": [
+      "Papers.ContactGlobal",
+      "Papers.ContactReadout"
+    ],
+    "PL01.Family.PG.Transfer.Node.proj.eq_1": [
+      "Papers.ContactReadout",
+      "Papers.ContactTile"
+    ],
+    "PL01.Family.PG.Transfer.Seed.Bank.Cert.cc.eq_1": [
+      "Papers.BankEval",
+      "Papers.BankReserve"
+    ],
+    "PL01.Family.PG.Transfer.Seed.Bank.Cert.eR.eq_1": [
+      "Papers.BankEval",
+      "Papers.BankRadicand"
+    ],
+    "PL01.Family.PG.Transfer.Seed.Bank.Cert.gg.eq_1": [
+      "Papers.BankDensity",
+      "Papers.BankEval"
+    ],
+    "PL01.Family.PG.Transfer.Seed.Bank.Cert.nn.eq_1": [
+      "Papers.BankEval",
+      "Papers.BankNode"
+    ],
+    "PL01.Family.PG.Transfer.Seed.Bank.Cert.pR.eq_1": [
+      "Papers.BankEval",
+      "Papers.BankRadicand"
+    ],
+    "PL01.Family.PG.Transfer.Seed.Bank.Cert.sTop.eq_1": [
+      "Papers.BankEval",
+      "Papers.BankShare"
+    ],
+    "PL01.Family.PG.Transfer.Seed.Bank.Cert.signH.eq_1": [
+      "Papers.BankCover",
+      "Papers.BankEval"
+    ],
+    "PL01.Family.PG.Transfer.Seed.Bank.Cert.signL.eq_1": [
+      "Papers.BankCover",
+      "Papers.BankEval"
+    ],
+    "PL01.Family.PG.Transfer.Seed.Bank.Cert.wc.eq_1": [
+      "Papers.BankEval",
+      "Papers.BankReserve"
+    ],
+    "PL01.Family.PG.Transfer.Seed.Bank.Cert.ww.eq_1": [
+      "Papers.BankEval",
+      "Papers.BankNode"
+    ],
+    "PL01.Family.PG.Transfer.Seed.Mirror.Reed.originRate.eq_1": [
+      "Papers.ReedCorridor",
+      "Papers.ReedRadius"
+    ],
+    "PL01.Family.PG.Transfer.Seed.Mirror.angle.eq_1": [
+      "Papers.MirrorEnd",
+      "Papers.MirrorLaw"
+    ],
+    "PL01.Family.PG.Transfer.Seed.book.eq_1": [
+      "Papers.PriceCost",
+      "Papers.PriceMatrix"
+    ],
+    "PL01.Family.PG.Transfer.Seed.flow.eq_1": [
+      "Papers.ModeSpeed",
+      "Papers.ModeTime"
+    ],
+    "PL01.Family.Relative.scStep.eq_1": [
+      "Papers.BestCall",
+      "Papers.LarchResult"
+    ],
+    "PL01.Family.TwoQuery.Dual.Coin.normTest.eq_1": [
+      "Papers.FiniteFrame",
+      "Papers.SpanCost"
+    ],
+    "PL01.Family.TwoQuery.Pattern.Fit.A.eq_1": [
+      "Papers.AsterMasses",
+      "Papers.AsterVectors"
+    ],
+    "PL01.Family.TwoQuery.Pattern.Fit.N.eq_1": [
+      "Papers.AsterMasses",
+      "Papers.AsterVectors"
+    ],
+    "PL01.Family.TwoQuery.Pattern.Lens.along.eq_1": [
+      "Papers.AsterAlphaEnd",
+      "Papers.AsterBetaEnd"
+    ],
+    "PL01.Family.TwoQuery.Pattern.Lens.budget.eq_1": [
+      "Papers.AsterAlphaLaw",
+      "Papers.AsterInc"
+    ],
+    "PL01.Family.TwoQuery.Pattern.Lens.duration.eq_1": [
+      "Papers.AsterAlphaLaw",
+      "Papers.AsterInc"
+    ],
+    "PL01.Family.TwoQuery.Pattern.Lens.mat.eq_1": [
+      "Papers.AsterAlphaLaw",
+      "Papers.AsterImage"
+    ],
+    "PL01.Family.TwoQuery.Pattern.angle.eq_1": [
+      "Papers.LarkAngle",
+      "Papers.PetalSector"
+    ],
+    "PL01.Family.TwoQuery.Pattern.bill.eq_1": [
+      "Papers.JettyArea",
+      "Papers.JettyLimit"
+    ],
+    "PL01.Family.TwoQuery.Pattern.gap.eq_1": [
+      "Papers.PetalEastCost",
+      "Papers.PetalWestCost"
+    ],
+    "PL01.Family.TwoQuery.Pattern.image.eq_1": [
+      "Papers.AsterTravel",
+      "Papers.AsterVectors"
+    ],
+    "PL01.Family.TwoQuery.Pattern.leg₀.eq_1": [
+      "Papers.AsterDirections",
+      "Papers.JettyLimit"
+    ],
+    "PL01.Family.TwoQuery.Pattern.m₂.eq_1": [
+      "Papers.LarkAngle",
+      "Papers.PetalSector"
+    ],
+    "PL01.Family.TwoQuery.Pattern.shortfall.eq_1": [
+      "Papers.JettyOver",
+      "Papers.JettyPort"
+    ],
+    "PL01.Family.TwoQuery.Profile.gain.eq_1": [
+      "Papers.ProfileSmall",
+      "Papers.ZephyrDigits",
+      "Papers.ZephyrHigh"
+    ],
+    "PL01.Family.TwoQuery.Slate.Alpha.shape.eq_1": [
+      "Papers.OasisHalf",
+      "Papers.SpruceMiddle"
+    ],
+    "PL01.Family.TwoQuery.Slate.Expansion.Seven.product.eq_1": [
+      "Papers.AcornProduct",
+      "Papers.AcornTruncate"
+    ],
+    "PL01.Family.TwoQuery.Slate.Expansion.Seven.times.eq_1": [
+      "Papers.AcornProduct",
+      "Papers.AcornTruncate"
+    ],
+    "PL01.Family.TwoQuery.Slate.Motion.Way.dist.eq_1": [
+      "Papers.MyrtleBeta",
+      "Papers.MyrtleGamma"
+    ],
+    "PL01.Family.TwoQuery.Slate.Motion.Way.early.eq_1": [
+      "Papers.MyrtleBeta",
+      "Papers.MyrtleGamma"
+    ],
+    "PL01.Family.TwoQuery.Slate.Patch.center.eq_1": [
+      "Papers.CedarAPath",
+      "Papers.CedarBPath",
+      "Papers.CedarDEnd",
+      "Papers.CedarGPath",
+      "Papers.CedarUPath"
+    ],
+    "PL01.Family.TwoQuery.Slate.Patch.span.eq_1": [
+      "Papers.CedarAPath",
+      "Papers.CedarBPath",
+      "Papers.CedarDEnd",
+      "Papers.CedarGPath",
+      "Papers.CedarUPath"
+    ],
+    "PL01.Family.TwoQuery.Slate.Pin.val.eq_1": [
+      "Papers.OpalARead",
+      "Papers.OpalBRead",
+      "Papers.OpalDRead",
+      "Papers.OpalGRead"
+    ],
+    "PL01.Family.pair.eq_1": [
+      "Family.FirstOrder",
+      "Papers.DahliaBenchmark"
+    ],
+    "PL01.Numeric.val.eq_1": [
+      "Family.Brackets",
+      "Family.DDigits",
+      "PL01.Digits",
+      "Papers.LarchAtan"
+    ],
+    "PL01.Objective.normalize.eq_1": [
+      "Papers.BasilOrigin",
+      "Papers.DahliaUpper"
+    ],
+    "PL01.Smooth.congr_simp": [
+      "Family.IPArity",
+      "Papers.AdaptiveAxes",
+      "Papers.GentianTable",
+      "Papers.ScaledWalk"
+    ],
+    "PL01.Smooth.mk.congr_simp": [
+      "Family.Balanced",
+      "Family.Scalar",
+      "Papers.GaussLimit",
+      "Papers.Lift"
+    ]
+  },
+  "rows": 66274
+}

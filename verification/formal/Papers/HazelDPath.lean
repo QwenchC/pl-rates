@@ -1,0 +1,479 @@
+import Papers.HazelSweep
+import Papers.CedarDPath
+import Papers.HazelSmall
+import Papers.HazelD000
+import Papers.HazelD001
+import Papers.HazelD002
+import Papers.HazelD003
+import Papers.HazelD004
+import Papers.HazelD005
+import Papers.HazelD006
+import Papers.HazelD007
+import Papers.HazelD008
+import Papers.HazelD009
+import Papers.HazelD010
+import Papers.HazelD011
+import Papers.HazelD012
+import Papers.HazelD013
+import Papers.HazelD014
+import Papers.HazelD015
+import Papers.HazelD016
+import Papers.HazelD017
+import Papers.HazelD018
+import Papers.HazelD019
+import Papers.HazelD020
+import Papers.HazelD021
+import Papers.HazelD022
+import Papers.HazelD023
+import Papers.HazelD024
+import Papers.HazelD025
+import Papers.HazelD026
+import Papers.HazelD027
+import Papers.HazelD028
+import Papers.HazelD029
+import Papers.HazelD030
+import Papers.HazelD031
+import Papers.HazelD032
+import Papers.HazelD033
+import Papers.HazelD034
+import Papers.HazelD035
+import Papers.HazelD036
+import Papers.HazelD037
+import Papers.HazelD038
+import Papers.HazelD039
+import Papers.HazelD040
+import Papers.HazelD041
+import Papers.HazelD042
+import Papers.HazelD043
+import Papers.HazelD044
+import Papers.HazelD045
+import Papers.HazelD046
+import Papers.HazelD047
+import Papers.HazelD048
+import Papers.HazelD049
+import Papers.HazelD050
+import Papers.HazelD051
+import Papers.HazelD052
+import Papers.HazelD053
+import Papers.HazelD054
+import Papers.HazelD055
+import Papers.HazelD056
+import Papers.HazelD057
+namespace PL01.Family.TwoQuery.Slate.Delta
+open Plane
+set_option maxHeartbeats 3000000
+set_option maxRecDepth 12000
+def HasRoutes (e : ℝ) (v : Point cfg) :=
+  (lawER.okay (args e v) ∧ lawEL.okay (args e v) ∧ Peak (runs profile (args e v))) ∨
+  (lawNR.okay (args e v) ∧ lawDL.okay (args e v)) ∨
+  (lawDR.okay (args e v) ∧ lawDL.okay (args e v))
+lemma cell000 : Sweep system tests HasRoutes patch000 patch000 := by
+  apply Sweep.cell checked000
+  intro s hs
+  exact Or.inl (⟨resolve checked000 verifiedER_D000 s hs,
+    resolve checked000 verifiedEL_D000 s hs,
+    major.sound checked000 hs works0⟩)
+lemma cell001 : Sweep system tests HasRoutes patch001 patch001 := by
+  apply Sweep.cell checked001
+  intro s hs
+  exact Or.inl (⟨resolve checked001 verifiedER_D001 s hs,
+    resolve checked001 verifiedEL_D001 s hs,
+    major.sound checked001 hs works1⟩)
+lemma cell002 : Sweep system tests HasRoutes patch002 patch002 := by
+  apply Sweep.cell checked002
+  intro s hs
+  exact Or.inr (Or.inl (⟨resolve checked002 verifiedNR_D002 s hs,
+    resolve checked002 verifiedDL_D002 s hs⟩))
+lemma cell003 : Sweep system tests HasRoutes patch003 patch003 := by
+  apply Sweep.cell checked003
+  intro s hs
+  exact Or.inr (Or.inr (⟨resolve checked003 verifiedDR_D003 s hs,
+    resolve checked003 verifiedDL_D003 s hs⟩))
+lemma cell004 : Sweep system tests HasRoutes patch004 patch004 := by
+  apply Sweep.cell checked004
+  intro s hs
+  exact Or.inr (Or.inr (⟨resolve checked004 verifiedDR_D004 s hs,
+    resolve checked004 verifiedDL_D004 s hs⟩))
+lemma cell005 : Sweep system tests HasRoutes patch005 patch005 := by
+  apply Sweep.cell checked005
+  intro s hs
+  exact Or.inr (Or.inr (⟨resolve checked005 verifiedDR_D005 s hs,
+    resolve checked005 verifiedDL_D005 s hs⟩))
+lemma cell006 : Sweep system tests HasRoutes patch006 patch006 := by
+  apply Sweep.cell checked006
+  intro s hs
+  exact Or.inr (Or.inr (⟨resolve checked006 verifiedDR_D006 s hs,
+    resolve checked006 verifiedDL_D006 s hs⟩))
+lemma cell007 : Sweep system tests HasRoutes patch007 patch007 := by
+  apply Sweep.cell checked007
+  intro s hs
+  exact Or.inr (Or.inr (⟨resolve checked007 verifiedDR_D007 s hs,
+    resolve checked007 verifiedDL_D007 s hs⟩))
+lemma cell008 : Sweep system tests HasRoutes patch008 patch008 := by
+  apply Sweep.cell checked008
+  intro s hs
+  exact Or.inr (Or.inr (⟨resolve checked008 verifiedDR_D008 s hs,
+    resolve checked008 verifiedDL_D008 s hs⟩))
+lemma cell009 : Sweep system tests HasRoutes patch009 patch009 := by
+  apply Sweep.cell checked009
+  intro s hs
+  exact Or.inr (Or.inr (⟨resolve checked009 verifiedDR_D009 s hs,
+    resolve checked009 verifiedDL_D009 s hs⟩))
+lemma cell010 : Sweep system tests HasRoutes patch010 patch010 := by
+  apply Sweep.cell checked010
+  intro s hs
+  exact Or.inr (Or.inr (⟨resolve checked010 verifiedDR_D010 s hs,
+    resolve checked010 verifiedDL_D010 s hs⟩))
+lemma cell011 : Sweep system tests HasRoutes patch011 patch011 := by
+  apply Sweep.cell checked011
+  intro s hs
+  exact Or.inr (Or.inr (⟨resolve checked011 verifiedDR_D011 s hs,
+    resolve checked011 verifiedDL_D011 s hs⟩))
+lemma cell012 : Sweep system tests HasRoutes patch012 patch012 := by
+  apply Sweep.cell checked012
+  intro s hs
+  exact Or.inr (Or.inr (⟨resolve checked012 verifiedDR_D012 s hs,
+    resolve checked012 verifiedDL_D012 s hs⟩))
+lemma cell013 : Sweep system tests HasRoutes patch013 patch013 := by
+  apply Sweep.cell checked013
+  intro s hs
+  exact Or.inr (Or.inr (⟨resolve checked013 verifiedDR_D013 s hs,
+    resolve checked013 verifiedDL_D013 s hs⟩))
+lemma cell014 : Sweep system tests HasRoutes patch014 patch014 := by
+  apply Sweep.cell checked014
+  intro s hs
+  exact Or.inr (Or.inr (⟨resolve checked014 verifiedDR_D014 s hs,
+    resolve checked014 verifiedDL_D014 s hs⟩))
+lemma cell015 : Sweep system tests HasRoutes patch015 patch015 := by
+  apply Sweep.cell checked015
+  intro s hs
+  exact Or.inr (Or.inr (⟨resolve checked015 verifiedDR_D015 s hs,
+    resolve checked015 verifiedDL_D015 s hs⟩))
+lemma cell016 : Sweep system tests HasRoutes patch016 patch016 := by
+  apply Sweep.cell checked016
+  intro s hs
+  exact Or.inr (Or.inr (⟨resolve checked016 verifiedDR_D016 s hs,
+    resolve checked016 verifiedDL_D016 s hs⟩))
+lemma cell017 : Sweep system tests HasRoutes patch017 patch017 := by
+  apply Sweep.cell checked017
+  intro s hs
+  exact Or.inr (Or.inr (⟨resolve checked017 verifiedDR_D017 s hs,
+    resolve checked017 verifiedDL_D017 s hs⟩))
+lemma cell018 : Sweep system tests HasRoutes patch018 patch018 := by
+  apply Sweep.cell checked018
+  intro s hs
+  exact Or.inr (Or.inr (⟨resolve checked018 verifiedDR_D018 s hs,
+    resolve checked018 verifiedDL_D018 s hs⟩))
+lemma cell019 : Sweep system tests HasRoutes patch019 patch019 := by
+  apply Sweep.cell checked019
+  intro s hs
+  exact Or.inr (Or.inr (⟨resolve checked019 verifiedDR_D019 s hs,
+    resolve checked019 verifiedDL_D019 s hs⟩))
+lemma cell020 : Sweep system tests HasRoutes patch020 patch020 := by
+  apply Sweep.cell checked020
+  intro s hs
+  exact Or.inr (Or.inr (⟨resolve checked020 verifiedDR_D020 s hs,
+    resolve checked020 verifiedDL_D020 s hs⟩))
+lemma cell021 : Sweep system tests HasRoutes patch021 patch021 := by
+  apply Sweep.cell checked021
+  intro s hs
+  exact Or.inr (Or.inr (⟨resolve checked021 verifiedDR_D021 s hs,
+    resolve checked021 verifiedDL_D021 s hs⟩))
+lemma cell022 : Sweep system tests HasRoutes patch022 patch022 := by
+  apply Sweep.cell checked022
+  intro s hs
+  exact Or.inr (Or.inr (⟨resolve checked022 verifiedDR_D022 s hs,
+    resolve checked022 verifiedDL_D022 s hs⟩))
+lemma cell023 : Sweep system tests HasRoutes patch023 patch023 := by
+  apply Sweep.cell checked023
+  intro s hs
+  exact Or.inr (Or.inr (⟨resolve checked023 verifiedDR_D023 s hs,
+    resolve checked023 verifiedDL_D023 s hs⟩))
+lemma cell024 : Sweep system tests HasRoutes patch024 patch024 := by
+  apply Sweep.cell checked024
+  intro s hs
+  exact Or.inr (Or.inr (⟨resolve checked024 verifiedDR_D024 s hs,
+    resolve checked024 verifiedDL_D024 s hs⟩))
+lemma cell025 : Sweep system tests HasRoutes patch025 patch025 := by
+  apply Sweep.cell checked025
+  intro s hs
+  exact Or.inr (Or.inr (⟨resolve checked025 verifiedDR_D025 s hs,
+    resolve checked025 verifiedDL_D025 s hs⟩))
+lemma cell026 : Sweep system tests HasRoutes patch026 patch026 := by
+  apply Sweep.cell checked026
+  intro s hs
+  exact Or.inr (Or.inr (⟨resolve checked026 verifiedDR_D026 s hs,
+    resolve checked026 verifiedDL_D026 s hs⟩))
+lemma cell027 : Sweep system tests HasRoutes patch027 patch027 := by
+  apply Sweep.cell checked027
+  intro s hs
+  exact Or.inr (Or.inr (⟨resolve checked027 verifiedDR_D027 s hs,
+    resolve checked027 verifiedDL_D027 s hs⟩))
+lemma cell028 : Sweep system tests HasRoutes patch028 patch028 := by
+  apply Sweep.cell checked028
+  intro s hs
+  exact Or.inr (Or.inr (⟨resolve checked028 verifiedDR_D028 s hs,
+    resolve checked028 verifiedDL_D028 s hs⟩))
+lemma cell029 : Sweep system tests HasRoutes patch029 patch029 := by
+  apply Sweep.cell checked029
+  intro s hs
+  exact Or.inr (Or.inr (⟨resolve checked029 verifiedDR_D029 s hs,
+    resolve checked029 verifiedDL_D029 s hs⟩))
+lemma cell030 : Sweep system tests HasRoutes patch030 patch030 := by
+  apply Sweep.cell checked030
+  intro s hs
+  exact Or.inr (Or.inr (⟨resolve checked030 verifiedDR_D030 s hs,
+    resolve checked030 verifiedDL_D030 s hs⟩))
+lemma cell031 : Sweep system tests HasRoutes patch031 patch031 := by
+  apply Sweep.cell checked031
+  intro s hs
+  exact Or.inr (Or.inr (⟨resolve checked031 verifiedDR_D031 s hs,
+    resolve checked031 verifiedDL_D031 s hs⟩))
+lemma cell032 : Sweep system tests HasRoutes patch032 patch032 := by
+  apply Sweep.cell checked032
+  intro s hs
+  exact Or.inr (Or.inr (⟨resolve checked032 verifiedDR_D032 s hs,
+    resolve checked032 verifiedDL_D032 s hs⟩))
+lemma cell033 : Sweep system tests HasRoutes patch033 patch033 := by
+  apply Sweep.cell checked033
+  intro s hs
+  exact Or.inr (Or.inr (⟨resolve checked033 verifiedDR_D033 s hs,
+    resolve checked033 verifiedDL_D033 s hs⟩))
+lemma cell034 : Sweep system tests HasRoutes patch034 patch034 := by
+  apply Sweep.cell checked034
+  intro s hs
+  exact Or.inr (Or.inr (⟨resolve checked034 verifiedDR_D034 s hs,
+    resolve checked034 verifiedDL_D034 s hs⟩))
+lemma cell035 : Sweep system tests HasRoutes patch035 patch035 := by
+  apply Sweep.cell checked035
+  intro s hs
+  exact Or.inr (Or.inr (⟨resolve checked035 verifiedDR_D035 s hs,
+    resolve checked035 verifiedDL_D035 s hs⟩))
+lemma cell036 : Sweep system tests HasRoutes patch036 patch036 := by
+  apply Sweep.cell checked036
+  intro s hs
+  exact Or.inr (Or.inr (⟨resolve checked036 verifiedDR_D036 s hs,
+    resolve checked036 verifiedDL_D036 s hs⟩))
+lemma cell037 : Sweep system tests HasRoutes patch037 patch037 := by
+  apply Sweep.cell checked037
+  intro s hs
+  exact Or.inr (Or.inr (⟨resolve checked037 verifiedDR_D037 s hs,
+    resolve checked037 verifiedDL_D037 s hs⟩))
+lemma cell038 : Sweep system tests HasRoutes patch038 patch038 := by
+  apply Sweep.cell checked038
+  intro s hs
+  exact Or.inr (Or.inr (⟨resolve checked038 verifiedDR_D038 s hs,
+    resolve checked038 verifiedDL_D038 s hs⟩))
+lemma cell039 : Sweep system tests HasRoutes patch039 patch039 := by
+  apply Sweep.cell checked039
+  intro s hs
+  exact Or.inr (Or.inr (⟨resolve checked039 verifiedDR_D039 s hs,
+    resolve checked039 verifiedDL_D039 s hs⟩))
+lemma cell040 : Sweep system tests HasRoutes patch040 patch040 := by
+  apply Sweep.cell checked040
+  intro s hs
+  exact Or.inr (Or.inr (⟨resolve checked040 verifiedDR_D040 s hs,
+    resolve checked040 verifiedDL_D040 s hs⟩))
+lemma cell041 : Sweep system tests HasRoutes patch041 patch041 := by
+  apply Sweep.cell checked041
+  intro s hs
+  exact Or.inr (Or.inr (⟨resolve checked041 verifiedDR_D041 s hs,
+    resolve checked041 verifiedDL_D041 s hs⟩))
+lemma cell042 : Sweep system tests HasRoutes patch042 patch042 := by
+  apply Sweep.cell checked042
+  intro s hs
+  exact Or.inr (Or.inr (⟨resolve checked042 verifiedDR_D042 s hs,
+    resolve checked042 verifiedDL_D042 s hs⟩))
+lemma cell043 : Sweep system tests HasRoutes patch043 patch043 := by
+  apply Sweep.cell checked043
+  intro s hs
+  exact Or.inr (Or.inr (⟨resolve checked043 verifiedDR_D043 s hs,
+    resolve checked043 verifiedDL_D043 s hs⟩))
+lemma cell044 : Sweep system tests HasRoutes patch044 patch044 := by
+  apply Sweep.cell checked044
+  intro s hs
+  exact Or.inr (Or.inr (⟨resolve checked044 verifiedDR_D044 s hs,
+    resolve checked044 verifiedDL_D044 s hs⟩))
+lemma cell045 : Sweep system tests HasRoutes patch045 patch045 := by
+  apply Sweep.cell checked045
+  intro s hs
+  exact Or.inr (Or.inr (⟨resolve checked045 verifiedDR_D045 s hs,
+    resolve checked045 verifiedDL_D045 s hs⟩))
+lemma cell046 : Sweep system tests HasRoutes patch046 patch046 := by
+  apply Sweep.cell checked046
+  intro s hs
+  exact Or.inr (Or.inr (⟨resolve checked046 verifiedDR_D046 s hs,
+    resolve checked046 verifiedDL_D046 s hs⟩))
+lemma cell047 : Sweep system tests HasRoutes patch047 patch047 := by
+  apply Sweep.cell checked047
+  intro s hs
+  exact Or.inr (Or.inr (⟨resolve checked047 verifiedDR_D047 s hs,
+    resolve checked047 verifiedDL_D047 s hs⟩))
+lemma cell048 : Sweep system tests HasRoutes patch048 patch048 := by
+  apply Sweep.cell checked048
+  intro s hs
+  exact Or.inr (Or.inr (⟨resolve checked048 verifiedDR_D048 s hs,
+    resolve checked048 verifiedDL_D048 s hs⟩))
+lemma cell049 : Sweep system tests HasRoutes patch049 patch049 := by
+  apply Sweep.cell checked049
+  intro s hs
+  exact Or.inr (Or.inr (⟨resolve checked049 verifiedDR_D049 s hs,
+    resolve checked049 verifiedDL_D049 s hs⟩))
+lemma cell050 : Sweep system tests HasRoutes patch050 patch050 := by
+  apply Sweep.cell checked050
+  intro s hs
+  exact Or.inr (Or.inr (⟨resolve checked050 verifiedDR_D050 s hs,
+    resolve checked050 verifiedDL_D050 s hs⟩))
+lemma cell051 : Sweep system tests HasRoutes patch051 patch051 := by
+  apply Sweep.cell checked051
+  intro s hs
+  exact Or.inr (Or.inr (⟨resolve checked051 verifiedDR_D051 s hs,
+    resolve checked051 verifiedDL_D051 s hs⟩))
+lemma cell052 : Sweep system tests HasRoutes patch052 patch052 := by
+  apply Sweep.cell checked052
+  intro s hs
+  exact Or.inr (Or.inr (⟨resolve checked052 verifiedDR_D052 s hs,
+    resolve checked052 verifiedDL_D052 s hs⟩))
+lemma cell053 : Sweep system tests HasRoutes patch053 patch053 := by
+  apply Sweep.cell checked053
+  intro s hs
+  exact Or.inr (Or.inr (⟨resolve checked053 verifiedDR_D053 s hs,
+    resolve checked053 verifiedDL_D053 s hs⟩))
+lemma cell054 : Sweep system tests HasRoutes patch054 patch054 := by
+  apply Sweep.cell checked054
+  intro s hs
+  exact Or.inr (Or.inr (⟨resolve checked054 verifiedDR_D054 s hs,
+    resolve checked054 verifiedDL_D054 s hs⟩))
+lemma cell055 : Sweep system tests HasRoutes patch055 patch055 := by
+  apply Sweep.cell checked055
+  intro s hs
+  exact Or.inr (Or.inr (⟨resolve checked055 verifiedDR_D055 s hs,
+    resolve checked055 verifiedDL_D055 s hs⟩))
+lemma cell056 : Sweep system tests HasRoutes patch056 patch056 := by
+  apply Sweep.cell checked056
+  intro s hs
+  exact Or.inr (Or.inr (⟨resolve checked056 verifiedDR_D056 s hs,
+    resolve checked056 verifiedDL_D056 s hs⟩))
+lemma cell057 : Sweep system tests HasRoutes patch057 patch057 := by
+  apply Sweep.cell checked057
+  intro s hs
+  exact Or.inr (Or.inr (⟨resolve checked057 verifiedDR_D057 s hs,
+    resolve checked057 verifiedDL_D057 s hs⟩))
+lemma flow000_001 : Sweep system tests HasRoutes patch000 patch001 :=
+  Sweep.join cell000 cell001 (by unfold Patch.touches;decide +kernel) edge000
+lemma flow002_003 : Sweep system tests HasRoutes patch002 patch003 :=
+  Sweep.join cell002 cell003 (by unfold Patch.touches;decide +kernel) edge002
+lemma flow000_003 : Sweep system tests HasRoutes patch000 patch003 :=
+  Sweep.join flow000_001 flow002_003 (by unfold Patch.touches;decide +kernel) edge001
+lemma flow004_005 : Sweep system tests HasRoutes patch004 patch005 :=
+  Sweep.join cell004 cell005 (by unfold Patch.touches;decide +kernel) edge004
+lemma flow006_007 : Sweep system tests HasRoutes patch006 patch007 :=
+  Sweep.join cell006 cell007 (by unfold Patch.touches;decide +kernel) edge006
+lemma flow004_007 : Sweep system tests HasRoutes patch004 patch007 :=
+  Sweep.join flow004_005 flow006_007 (by unfold Patch.touches;decide +kernel) edge005
+lemma flow000_007 : Sweep system tests HasRoutes patch000 patch007 :=
+  Sweep.join flow000_003 flow004_007 (by unfold Patch.touches;decide +kernel) edge003
+lemma flow008_009 : Sweep system tests HasRoutes patch008 patch009 :=
+  Sweep.join cell008 cell009 (by unfold Patch.touches;decide +kernel) edge008
+lemma flow010_011 : Sweep system tests HasRoutes patch010 patch011 :=
+  Sweep.join cell010 cell011 (by unfold Patch.touches;decide +kernel) edge010
+lemma flow008_011 : Sweep system tests HasRoutes patch008 patch011 :=
+  Sweep.join flow008_009 flow010_011 (by unfold Patch.touches;decide +kernel) edge009
+lemma flow012_013 : Sweep system tests HasRoutes patch012 patch013 :=
+  Sweep.join cell012 cell013 (by unfold Patch.touches;decide +kernel) edge012
+lemma flow012_014 : Sweep system tests HasRoutes patch012 patch014 :=
+  Sweep.join flow012_013 cell014 (by unfold Patch.touches;decide +kernel) edge013
+lemma flow008_014 : Sweep system tests HasRoutes patch008 patch014 :=
+  Sweep.join flow008_011 flow012_014 (by unfold Patch.touches;decide +kernel) edge011
+lemma flow000_014 : Sweep system tests HasRoutes patch000 patch014 :=
+  Sweep.join flow000_007 flow008_014 (by unfold Patch.touches;decide +kernel) edge007
+lemma flow015_016 : Sweep system tests HasRoutes patch015 patch016 :=
+  Sweep.join cell015 cell016 (by unfold Patch.touches;decide +kernel) edge015
+lemma flow017_018 : Sweep system tests HasRoutes patch017 patch018 :=
+  Sweep.join cell017 cell018 (by unfold Patch.touches;decide +kernel) edge017
+lemma flow015_018 : Sweep system tests HasRoutes patch015 patch018 :=
+  Sweep.join flow015_016 flow017_018 (by unfold Patch.touches;decide +kernel) edge016
+lemma flow019_020 : Sweep system tests HasRoutes patch019 patch020 :=
+  Sweep.join cell019 cell020 (by unfold Patch.touches;decide +kernel) edge019
+lemma flow019_021 : Sweep system tests HasRoutes patch019 patch021 :=
+  Sweep.join flow019_020 cell021 (by unfold Patch.touches;decide +kernel) edge020
+lemma flow015_021 : Sweep system tests HasRoutes patch015 patch021 :=
+  Sweep.join flow015_018 flow019_021 (by unfold Patch.touches;decide +kernel) edge018
+lemma flow022_023 : Sweep system tests HasRoutes patch022 patch023 :=
+  Sweep.join cell022 cell023 (by unfold Patch.touches;decide +kernel) edge022
+lemma flow024_025 : Sweep system tests HasRoutes patch024 patch025 :=
+  Sweep.join cell024 cell025 (by unfold Patch.touches;decide +kernel) edge024
+lemma flow022_025 : Sweep system tests HasRoutes patch022 patch025 :=
+  Sweep.join flow022_023 flow024_025 (by unfold Patch.touches;decide +kernel) edge023
+lemma flow026_027 : Sweep system tests HasRoutes patch026 patch027 :=
+  Sweep.join cell026 cell027 (by unfold Patch.touches;decide +kernel) edge026
+lemma flow026_028 : Sweep system tests HasRoutes patch026 patch028 :=
+  Sweep.join flow026_027 cell028 (by unfold Patch.touches;decide +kernel) edge027
+lemma flow022_028 : Sweep system tests HasRoutes patch022 patch028 :=
+  Sweep.join flow022_025 flow026_028 (by unfold Patch.touches;decide +kernel) edge025
+lemma flow015_028 : Sweep system tests HasRoutes patch015 patch028 :=
+  Sweep.join flow015_021 flow022_028 (by unfold Patch.touches;decide +kernel) edge021
+lemma flow000_028 : Sweep system tests HasRoutes patch000 patch028 :=
+  Sweep.join flow000_014 flow015_028 (by unfold Patch.touches;decide +kernel) edge014
+lemma flow029_030 : Sweep system tests HasRoutes patch029 patch030 :=
+  Sweep.join cell029 cell030 (by unfold Patch.touches;decide +kernel) edge029
+lemma flow031_032 : Sweep system tests HasRoutes patch031 patch032 :=
+  Sweep.join cell031 cell032 (by unfold Patch.touches;decide +kernel) edge031
+lemma flow029_032 : Sweep system tests HasRoutes patch029 patch032 :=
+  Sweep.join flow029_030 flow031_032 (by unfold Patch.touches;decide +kernel) edge030
+lemma flow033_034 : Sweep system tests HasRoutes patch033 patch034 :=
+  Sweep.join cell033 cell034 (by unfold Patch.touches;decide +kernel) edge033
+lemma flow035_036 : Sweep system tests HasRoutes patch035 patch036 :=
+  Sweep.join cell035 cell036 (by unfold Patch.touches;decide +kernel) edge035
+lemma flow033_036 : Sweep system tests HasRoutes patch033 patch036 :=
+  Sweep.join flow033_034 flow035_036 (by unfold Patch.touches;decide +kernel) edge034
+lemma flow029_036 : Sweep system tests HasRoutes patch029 patch036 :=
+  Sweep.join flow029_032 flow033_036 (by unfold Patch.touches;decide +kernel) edge032
+lemma flow037_038 : Sweep system tests HasRoutes patch037 patch038 :=
+  Sweep.join cell037 cell038 (by unfold Patch.touches;decide +kernel) edge037
+lemma flow039_040 : Sweep system tests HasRoutes patch039 patch040 :=
+  Sweep.join cell039 cell040 (by unfold Patch.touches;decide +kernel) edge039
+lemma flow037_040 : Sweep system tests HasRoutes patch037 patch040 :=
+  Sweep.join flow037_038 flow039_040 (by unfold Patch.touches;decide +kernel) edge038
+lemma flow041_042 : Sweep system tests HasRoutes patch041 patch042 :=
+  Sweep.join cell041 cell042 (by unfold Patch.touches;decide +kernel) edge041
+lemma flow041_043 : Sweep system tests HasRoutes patch041 patch043 :=
+  Sweep.join flow041_042 cell043 (by unfold Patch.touches;decide +kernel) edge042
+lemma flow037_043 : Sweep system tests HasRoutes patch037 patch043 :=
+  Sweep.join flow037_040 flow041_043 (by unfold Patch.touches;decide +kernel) edge040
+lemma flow029_043 : Sweep system tests HasRoutes patch029 patch043 :=
+  Sweep.join flow029_036 flow037_043 (by unfold Patch.touches;decide +kernel) edge036
+lemma flow044_045 : Sweep system tests HasRoutes patch044 patch045 :=
+  Sweep.join cell044 cell045 (by unfold Patch.touches;decide +kernel) edge044
+lemma flow046_047 : Sweep system tests HasRoutes patch046 patch047 :=
+  Sweep.join cell046 cell047 (by unfold Patch.touches;decide +kernel) edge046
+lemma flow044_047 : Sweep system tests HasRoutes patch044 patch047 :=
+  Sweep.join flow044_045 flow046_047 (by unfold Patch.touches;decide +kernel) edge045
+lemma flow048_049 : Sweep system tests HasRoutes patch048 patch049 :=
+  Sweep.join cell048 cell049 (by unfold Patch.touches;decide +kernel) edge048
+lemma flow048_050 : Sweep system tests HasRoutes patch048 patch050 :=
+  Sweep.join flow048_049 cell050 (by unfold Patch.touches;decide +kernel) edge049
+lemma flow044_050 : Sweep system tests HasRoutes patch044 patch050 :=
+  Sweep.join flow044_047 flow048_050 (by unfold Patch.touches;decide +kernel) edge047
+lemma flow051_052 : Sweep system tests HasRoutes patch051 patch052 :=
+  Sweep.join cell051 cell052 (by unfold Patch.touches;decide +kernel) edge051
+lemma flow053_054 : Sweep system tests HasRoutes patch053 patch054 :=
+  Sweep.join cell053 cell054 (by unfold Patch.touches;decide +kernel) edge053
+lemma flow051_054 : Sweep system tests HasRoutes patch051 patch054 :=
+  Sweep.join flow051_052 flow053_054 (by unfold Patch.touches;decide +kernel) edge052
+lemma flow055_056 : Sweep system tests HasRoutes patch055 patch056 :=
+  Sweep.join cell055 cell056 (by unfold Patch.touches;decide +kernel) edge055
+lemma flow055_057 : Sweep system tests HasRoutes patch055 patch057 :=
+  Sweep.join flow055_056 cell057 (by unfold Patch.touches;decide +kernel) edge056
+lemma flow051_057 : Sweep system tests HasRoutes patch051 patch057 :=
+  Sweep.join flow051_054 flow055_057 (by unfold Patch.touches;decide +kernel) edge054
+lemma flow044_057 : Sweep system tests HasRoutes patch044 patch057 :=
+  Sweep.join flow044_050 flow051_057 (by unfold Patch.touches;decide +kernel) edge050
+lemma flow029_057 : Sweep system tests HasRoutes patch029 patch057 :=
+  Sweep.join flow029_043 flow044_057 (by unfold Patch.touches;decide +kernel) edge043
+lemma flow000_057 : Sweep system tests HasRoutes patch000 patch057 :=
+  Sweep.join flow000_028 flow029_057 (by unfold Patch.touches;decide +kernel) edge028
+theorem routes {s : ℝ} (hs : s∈Set.Icc (-1/1024:ℝ) (115/1024)) : HasRoutes s (path s) := by
+  rw [← first,← last] at hs
+  exact flow000_057.transfer part000_057 hs
+end PL01.Family.TwoQuery.Slate.Delta

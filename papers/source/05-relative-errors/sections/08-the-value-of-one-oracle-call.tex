@@ -1,0 +1,72 @@
+\section{The value of one oracle call}\label{sec:one}
+Suppose the initial point and value and the optimal value are known. By translating and scaling, take $F(0)=1,\ F_*=0$. At any requested $x$ the oracle returns the exact real number $F(x)$ and a vector $v$ with $\norm{v-g(x)}\le e\norm{g(x)}$. The objective and a response strategy using only the public history are fixed before the algorithm draws private random numbers. We allow any measurable algorithm and arbitrary query and output points. Define
+\[
+ W_{d,N}=\inf_{\text{algorithms}}\ \sup_{\text{instances on }\R^d}\ \E F(\widehat x)
+\]
+for $N$ calls. We keep the same parameters $p,\ell,e$. The infimum matters since some algorithms use difference quotients with a vanishing displacement.
+
+\begin{thm}\label{thm:call}
+Suppose $0\le e<1$. With $H,Q$ from Theorem~\ref{thm:best},
+\[
+ \sup_d W_{d,1}=Q.
+\]
+If the query must be at zero, the value equals $Q$ for every $d\ge2$. If it can be anywhere but the algorithm is deterministic, this holds for every $d\ge3$.
+
+When $0<p<1$ let $\eta$ denote the initial gradient energy $\norm{G}^2/2$ of the normalized saddle example of Theorem~\ref{thm:best}, and $r=\sqrt Q$. Then
+\begin{equation}\label{eq:gains}
+ \frac{pHe(r-He)}d\le Q-W_{d,1}\le
+ \frac{2\eta Q}{p(1-p)^2}
+ \left(\frac{(2+e)^2}{d_A-2}+\frac{(1+p+e)^2}{d_B-2}\right)
+\end{equation}
+where the right side uses any integers $d_A,d_B>2$ with $d_A+d_B=d-2$. Thus for every fixed set of parameters with $0<p<1$ and $0<e<1$, the improvement has order $1/d$.
+\end{thm}
+
+\head{A fixed query}
+Use the normalized planar example, reading $V_0$ at zero and $y_*=-HV_0$. At $y_*$ the value is $Q$, the gradient $U$ is orthogonal to the reading, $\norm U^2=2\eta Q$ and there is a global support of curvature $p$. Reflecting the example across the reading axis gives exactly the same observation. At every output the two supports average to at least $Q$. For a deterministic off-center query embed this plane orthogonally to the query point, adding a unit quadratic on its complement. The same lower bound holds. The upper bound is achieved by querying zero and taking step $H$.
+
+\subsection{A lower bound against random queries}
+Suppose $p<1$. Choose a uniformly random orthogonal frame to split the space into a hidden plane $D$ and two subspaces $A,B$ of dimensions $d_A,d_B$. Subscripts indicate orthogonal projections. Use
+\[
+ F(x)=F_D(x_D)+p\norm{x_A}^2/2+\norm{x_B}^2/2
+\]
+with the planar example on $D$. Write $V_0=G+e\norm G w$ for a unit vector $w$ in that plane. At any query give
+\[
+ v=g(x)+e\norm{\nabla F_D(x_D)}w .
+\]
+This is a valid error and $\norm{v_D-V_0}\le(1+e)\norm{x_D}$. There is a global support of curvature $p$ at $y_*=-HV_0$.
+
+Fix the algorithm's seed and query $x$, and set $S=\operatorname{span}\{x,v\}$. Given $v$ and $F(x)$ the hidden vectors are still rotationally symmetric in $S^\perp$. Projecting the output onto $S$ only decreases the conditional expectation of the support, since its linear coefficient in the complement has conditional mean zero. The support and boundedness of $U,y_*$ ensure finite second moments for any output with finite expected loss. Using $\ip U{y_*}=0$ and minimizing the resulting quadratic on $S$ shows the expected loss is at least
+\[
+ Q-\frac{1}{2p}\E\norm{\Pi_S U}^2 .
+\]
+The projection is zero if $x=0$. Otherwise write $Z,A_0,B_0$ for the fractions of $\norm x^2$ in $D,A,B$ respectively. For $u=\alpha x+\beta v$ put $a'=\alpha+p\beta,\ b'=\alpha+\beta$. Then
+\begin{align*}
+ \norm u^2&\ge\norm x^2((a')^2 A_0+(b')^2 B_0),\\
+ |\ip Uu|&\le\norm U\norm x\sqrt Z\,\frac{(2+e)|a'|+(1+p+e)|b'|}{1-p}.
+\end{align*}
+Cauchy--Schwarz now bounds the projection. In the Gaussian representation of a uniform direction the normalization cancels in the ratios and independent chi-square moments give
+$\E(Z/A_0)=2/(d_A-2)$ and $\E(Z/B_0)=2/(d_B-2)$. This proves the right side of \eqref{eq:gains}, uniformly in the norm of the query. Averaging over seeds is legitimate even for unbounded queries. The supremum over fixed frames dominates the average. This argument includes $e=0$.
+
+\subsection{One random coordinate yields a strict improvement}
+Assume $0<p<1,\ 0<e<1$. Then $H>1$, $\lambda=He/r\in(0,1)$ and $b=1-\lambda>0$. Retain the square discarded in the envelope bound. For each objective there is a single vector $w_*$ such that every $w$ satisfies
+\begin{equation}\label{eq:sq}
+ F(-H(G+w))\le Q-\frac{H^2}{2\lambda}
+ \big(e^2\norm G^2-\norm w^2+b\norm{w-w_*}^2\big),\qquad G=g(0).
+\end{equation}
+Indeed $-H(G+w_*)$ is the unique maximizer of $F(y)-\norm{y+HG}^2/(2\lambda)$. Strong concavity with modulus $b/\lambda$ in \eqref{eq:cancel} gives the claim. This step includes the strongly convex endpoint.
+
+Sample a coordinate unit vector $u$ uniformly, query $\tau u$ for $\tau>0$ and use
+\[
+ z=\Pi_{u^\perp}v+\frac{F(\tau u)-1}{\tau}u,\qquad \widehat x=-Hz .
+\]
+In the analysis truncate $\Pi_{u^\perp}(v-g(\tau u))$ to the ball of radius $e\norm G$ and call the resulting vector $w$. Then $\norm{z-G-w}\le(3/2+e)\tau$. For every such $w$ the bracket in \eqref{eq:sq} is at least
+\[
+ b\big(e^2\norm G^2+\norm{w_*}^2-2e\norm G\,\norm{\Pi_{u^\perp}w_*}\big).
+\]
+Take expectations, use $\E\norm{\Pi_{u^\perp}w_*}\le\sqrt{1-1/d}\norm{w_*}$ and complete the square. The expected bracket is at least $be^2\norm G^2/d$. Since $\norm G^2\ge2p$, the improvement before perturbation is at least $pHe(r-He)/d$. Smoothness bounds the extra loss by
+\[
+ \sqrt{2Q}\,H(3/2+e)\tau+H^2(3/2+e)^2\tau^2/2 .
+\]
+Letting $\tau$ decrease to zero proves the other bound in \eqref{eq:gains}. For a positive finite displacement preserving at least half the gain one may take
+$\tau=pHe(r-He)/(6dH(3/2+e))$.
+This argument uses exact objective values and known initial value. In particular the limit need not be useful in floating point arithmetic. The unit endpoint of Theorem~\ref{thm:call} follows from the next section.\hfill$\square$

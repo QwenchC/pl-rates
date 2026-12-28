@@ -1,0 +1,92 @@
+\section{Completing the path square}\label{sec:square}
+
+We finish the proof of Lemma~\ref{lem:suff}. Put $\Omega=\bar Z/s$. In the pure high form, integration by parts with $(K d_s)'=w(s-d_s)$ gives
+\begin{equation}\label{eq:ground}
+ \mathcal H_1(\bar Z,0)/\Delta
+ =\int_{\cal P}\mathcal K\norm{\Omega'}^2+
+ \frac{a k_0}{\Delta}\norm{\Omega_-}^2 .
+\end{equation}
+In fact subtracting the derivative of $K s d_s\norm\Omega^2/\Delta$ from the integrand gives exactly the first term. At the singular endpoint $s\to0$ and $d_s\to-a$, with $Ks\to k_0$.
+
+On the radial branch put $B_*=\bar Q_e$, and on the straight branch set $B_*=0$ as a placeholder. On the arc set
+\[
+ W=c\Omega+\zeta B_*,\qquad U=c\bar Q .
+\]
+Multiply the remaining polynomial by $c^2$. The interior integrand from \eqref{eq:polyhigh} and \eqref{eq:ground} becomes
+\begin{equation}\label{eq:bulk}
+ \mathcal K\norm{W'}^2+2\ip U{Ms W'-c\mathsf G W}
+       +(\mathsf G+\mathsf J+\mathsf D)\norm U^2 .
+\end{equation}
+For clarity, before rescaling, $2M\ip{\bar Q}{\bar P'}$ gives $2M\ip{\bar Q}{\bar Z'}-M(\norm{\bar Q}^2)'$. Integrate the last derivative by parts. The resulting quadratic coefficient of $\bar Q$ is
+$w+2\mathsf G+2\mathsf D+M'=\mathsf G+\mathsf J+\mathsf D$.
+The coefficient multiplying $\Omega$ in the cross term is $Ms'-(w+\mathsf G+\mathsf D)s=-c\mathsf G$. The other cross term uses $\bar P_e=-B_*$ when the endpoint receives a split.
+
+\subsection{Interior}
+Define
+\[
+ \mathcal Y=1-cmy,\quad N=c(1-t),\quad
+ R=\frac{\mathcal K\mathcal Y'+MsN}{\mathcal Y}.
+\]
+Both $\mathcal Y,N$ are positive on the closed arc. The identities
+\begin{align*}
+ Ms\mathcal Y'-c\mathsf G\mathcal Y+
+       (\mathsf G+\mathsf J+\mathsf D)N&=c\mathsf D,\\
+ (\mathcal K\mathcal Y'+MsN)'&=-c\mathsf G N
+\end{align*}
+follow from \eqref{eq:K} and \eqref{eq:basicweights}. With $V=W/\mathcal Y$, $\xi=W'-\mathcal Y' V$ and $\eta=U-NV$, expansion of \eqref{eq:bulk} gives exactly
+\begin{align}
+ (R\norm W^2)' +\mathcal K\norm\xi^2+2Ms\ip\xi\eta
+  +(\mathsf G+\mathsf J+\mathsf D)\norm\eta^2
+  +2c\mathsf D\ip\eta V+c^2\mathsf D(1-t)\norm V^2.\label{eq:square}
+\end{align}
+The last two terms are bounded below by $-\mathsf D\norm\eta^2/(1-t)$. Condition \eqref{eq:ps} proves that only the boundary term need be retained.
+
+\subsection{Radial endpoints}
+Here $\Omega_e=0$, $W_e=\zeta B_*$. Besides $R_e\norm{W_e}^2-R_-\norm{W_-}^2$, the endpoint terms are bounded below by
+\begin{equation}\label{eq:radterm}
+ \frac{a k_0}{\Delta}\norm{W_--W_e}^2
+       +c^2 E_M\norm{B_*}^2 - B_-\alpha^2\norm{W_-}^2 .
+\end{equation}
+Indeed the initial $\bar Q_-$ terms before rescaling are
+$B_-[\norm{\bar Q_-}^2-2\ip{\bar Q_-}{\alpha\Omega_-+\zeta\alpha B_*/c}]$, and the end coefficient of $\norm{B_*}^2$ is $\Gamma-M_e$. Using \eqref{eq:cd}, $k_0\alpha=1-\rho$ and
+$\mathcal K_-=\mathcal K_e=k_0(1-2a/\Delta+\alpha)$, the sum of \eqref{eq:radterm} and the boundary term equals
+\[
+ \frac{a k_0}{\Delta(1-c^2)}
+   \norm{(1-c)W_--(1+c)W_e}^2
+   +\frac{k_0(1-M_-/K_-)(c-\alpha)}{1+c}\norm{W_-}^2 .
+\]
+This is nonnegative.
+
+\subsection{Straight endpoints}
+Here $W=\Omega$ and $U=\bar Q$. We have $R_-=a k_0/\Delta$ by
+$m\mathcal K_-=k_0(b-ma)/\Delta$ and $Ms\to k_0$. The initial term of \eqref{eq:ground} therefore cancels the left boundary term. At $e$ the atoms and endpoint term from integration by parts give
+$M_e[\norm{\bar Q_e}^2-2\rho\ip{\bar Q_e}{\Omega_e}]$,
+bounded below by $-M_e\rho^2\norm{\Omega_e}^2$. The right coefficient so far is
+\[
+ R_e-M_e\rho^2=
+ \frac{-m\mathcal K_e+M_e\rho(1-\rho)}{1-m}.
+\]
+Along the final straight segment $s$ rises from $\rho$ to 1 with $K d_s$ constant. Hence $\int_{\rm line} 1/\mathcal K=\Delta(1-\rho)/(K_e\rho d_{s,e})$. By Cauchy--Schwarz and $\Omega_{\rm end}=0$, the remaining energy is at least
+\[
+ \frac{K_e\rho d_{s,e}}{\Delta(1-\rho)}\norm{\Omega_e}^2
+ =\frac{m\mathcal K_e}{1-m}\norm{\Omega_e}^2 .
+\]
+In the equality use $d_{s,e}=o v_+$ and \eqref{eq:ststop}. The final coefficient is nonnegative, completing the proof of Lemma~\ref{lem:suff}.
+
+\subsection{A convenient scalar form of the conditions}
+On the open arc introduce a scalar $\tau$ by
+\begin{equation}\label{eq:taudef}
+ M=K\,\frac{r v}{r v+m s\tau},\qquad
+ U_*=r v+m s\tau,\quad
+ C_*=\frac{o(\tau-y)}{c-s},\quad
+ J_*=\frac{1-qy\tau}{1-t}.
+\end{equation}
+In particular $M_e$ is fixed once $\tau(1)$ is chosen. For $\mathsf D=0$, \eqref{eq:weights} becomes
+\begin{equation}\label{eq:ric}
+ \omega\tau'=U_*(C_*-J_*)+q\tau^2-pr-3qy\Delta\tau/\nu .
+\end{equation}
+In this case $\mathsf G=Mms C_*/\omega$ and $\mathsf J=Mms J_*/\omega$. Thus all interior conditions follow from
+\begin{equation}\label{eq:tauineq}
+ \tau\ge\max(0,y),\qquad qy\tau\le1,\qquad U_*(C_*+J_*)\ge\Delta r.
+\end{equation}
+For example the last inequality gives \eqref{eq:ps} after inserting $M$ and $\mathcal K$. For general $\mathsf D$ the exact expressions used below follow by differentiation of \eqref{eq:taudef}.

@@ -1,0 +1,14 @@
+{
+  "02-interpolation.log": {
+    "raw_sha256": "c826af0cd9a453a71d18794211a3937d86e6d52633afd14b61611334ff909b34",
+    "portable_sha256": "c6692382ecf2d0db8f80d57f44cbc724db1683c6badf4723c21d8942e40c1b79"
+  },
+  "03-two-queries.log": {
+    "raw_sha256": "a180486aa35d81f748e5a1c2b33c0ccbb825ade1decf22c8f5ec3f787fdf8dcd",
+    "portable_sha256": "cbb0367007f708ecf96912da2df8edf3cca9d6218dede3f39a2a256505284634"
+  },
+  "04-proximal-gradient.log": {
+    "raw_sha256": "2bd1287a12e975ef641905a7724434a311ae32a9a871517c2c56e1eaa94d5972",
+    "portable_sha256": "a71dd6d043d67c7f20088b7ceca248e74d7184ead3b7aceebfcbf4298fb8e2b3"
+  }
+}

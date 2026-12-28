@@ -1,0 +1,64 @@
+\section{The final weight and the sharp upper bound}\label{sec:finalweight}
+
+\begin{lem}[Interval certificate III]\label{lem:high}
+With the choice \eqref{eq:explicit} and $3/4\le\ell<p<1$, the weight $c_x$ is nonnegative.
+\end{lem}
+\begin{proof}
+On the radial branch $\mathsf J_e\le K_e-M_e$. On the straight branch $L_0\ge k_0$. It suffices in both cases to prove
+\begin{equation}\label{eq:cxtest}
+ L_*+\frac1{k_0}\int(1-s)\mathsf J\le1 .
+\end{equation}
+Here $L_*=0$ for the straight branch. For the radial branch use
+\[
+ L_*=\frac{(1-\rho)(K_e-M_e)}{k_0}
+     =\frac{h_0 \tau_e}{r_z(A+pB h_0)+\tau_e(A h_0+qG)},
+ \qquad \tau_e=\frac{16}{9+7q}.
+\]
+The last ratio increases with $h_0$ and decreases with the three transfer entries $A,pB,G$. Hence for an upper bound use \eqref{eq:matmin} and the upper bound for the root of \eqref{eq:rad} given by the same substitution. Conversely \eqref{eq:matmax} bounds the root from below if $\delta$ at $p=1$ is positive, and zero suffices otherwise. On the straight branch use $h_0=0$ and
+\[
+ m\le \min\{1,q(w_*+\sqrt{w_*^2+4})/2\},\qquad
+ w_*=\Delta(1-q)G_1
+\]
+with $G_1$ now the transfer coefficient in \eqref{eq:matmax}.
+
+\subsection*{A bounded integral}
+Make the change of variable $x=(1+y)/(1+qy)$, $y=\theta/z$, so $0\le x\le2/(1+q)$ and $y=(x-1)/(1-qx)$. Put
+\[
+ b_0=1-qx,\quad U=1-qxy,\quad V_0=U+\xi(x-1)y,\quad
+ g_*=1-qxy/9,\qquad C_*=g_*\ell y+\tfrac89 x V_0/U.
+\]
+Here $U,V_0$ are rescaled versions of $\omega_\theta,\nu_\theta$, respectively, with common multiplier $b_0/(1-q)$. In particular $1-qx^2=b_0 U$, $V_0/U=1/r_\theta$, and $g_* T=(8/9)zx$. For the integral in \eqref{eq:cxtest}, formula \eqref{eq:scaled} and the constant $K S V n_\theta=k_0 V_- n_z$ give exactly
+\begin{equation}\label{eq:exactJ}
+ \frac{(1-S)\mathsf J\,\dd\theta}{k_0}
+ =\frac{m(1-S)}{(1-my S)\,\mathcal Z}\,\dd x,\quad
+ \mathcal Z=\gamma\sqrt{UV_0}
+ \left(g_*\frac{V}{V_-}+\frac{8 zx}{9 r_\theta}\frac{S}{V_-}\right).
+\end{equation}
+This expression is preferable to evaluating the original density near $q=1$.
+
+Let $A_x=\int_0^1\sqrt{r_{zt}}\,\dd u$ where $t=-1+(1+y)u$. Its integrand equals
+\[
+ \left(1+\frac{\xi b_0 t^2}{b_0+q u x(1-t)}\right)^{-1/2}.
+\]
+With the same initial data, replace $p$ by $\ell$ in the cooperative equation to bound $\mathcal Z$ from below. In that case
+\[
+ V=V_-(1+\ell h_0)+\ell\theta S,\qquad
+ n_\theta S/V_-= n_z h_0/z + (1+\ell h_0)z(1+y)A_x .
+\]
+Inserting these values yields
+\begin{equation}\label{eq:Zl}
+ \mathcal Z\ge Z_0+h_0(\ell Z_0+C_* b_0),\qquad
+ Z_0=\gamma(g_*\sqrt{UV_0}+C_* q x A_x).
+\end{equation}
+The coefficient of $h_0$ is nonnegative by comparison in the initial state at fixed $V_-$. Further, $V_-+\ell z\alpha=zb/m\ge z\Delta/2$, since $a<b$. Thus $S\ge s_0=\Delta qx A_x/(2\sqrt{UV_0})$. The fraction $m(1-S)/(1-myS)$ increases with $m$ and decreases with $S$.
+
+\subsection*{Finite enclosures}
+Use trapezoids on 32 equal intervals to bound $\Gamma_0$ below and $\Lambda_0$ above by concavity of $\sqrt{r_{zt}}$ and convexity of its reciprocal. The expressions $A_0,G_0,B_1$ of \eqref{eq:matmin}--\eqref{eq:matmax} are stored after scaling by $1-q$ when necessary. In particular $(1-q)G_0=2\gamma\Gamma_0$ and $\Delta B_1=2(\Delta+\xi)\Lambda_0\gamma$. Bound $h_0$ by pointwise sign tests on the quadratic. A successful lower test proves that the trial point is below the positive root. A successful upper test proves it is above. If the latter cannot be obtained, use the limit of $L_*$ at $h_0=+\infty$. These are one-sided searches and do not require either endpoint of the tested range to bracket the root in advance.
+
+On each $x$ slab, two equal trapezoids and two midpoints enclose $A_x$. Use \eqref{eq:exactJ} with \eqref{eq:Zl} and a lower bound for $s_0$ to bound the entire integrand above. Ratios known analytically to be in $[0,1]$ may be replaced by that interval if a denominator touches zero at a box endpoint. These ratios are $|y|$, $(x-1)y/U=(1-q)y^2/(1-qy^2)$ and $b_0t^2/[b_0+qux(1-t)]$. The slab boundary $x=1$ separates the two signs of $y$. The last slab is clipped to the upper endpoint $2/(1+q)$ with an outward interval for its length. Sum upper rectangles including the bound on $L_*$. Every accepted box has upper endpoint at most 1, for both branches. The covering calculation in Appendix~\ref{app:code} proves \eqref{eq:cxtest}.
+\end{proof}
+
+\subsection{Conclusion of the upper bound}
+When $\ell\le3/4$, Lemma~\ref{lem:low} proves the hypotheses of Lemma~\ref{lem:suff}. When $\ell\ge3/4$, Lemmas~\ref{lem:poly} and \ref{lem:high} do the same, using $M_-=K_-$ in the radial case. Thus $\mathcal A\ge0$ in both open branches. Equations \eqref{eq:mainA} and \eqref{eq:constant} give $F(x^+)\le D^2 F(x)$.
+
+For the join take inverse steps converging to $\beta_c$ for the same model and starting point. The proximal points converge in norm by strong monotonicity. If $y$ is the point at $\beta$ and $y_c$ the point at $\beta_c$, then $\beta\norm{y-y_c}\le|\beta-\beta_c|\norm{x-y_c}$. Lower semicontinuity suffices to pass the upper bound. The amplitudes agree by Section~\ref{sec:scalar}. Iteration and the examples of Sections~\ref{sec:ends} and \ref{sec:repeat}--\ref{sec:pl} prove Theorem~\ref{th:main}.

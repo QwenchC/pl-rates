@@ -1,0 +1,9 @@
+--- a/sections/11-two-sided-performance-estimation.tex
++++ b/sections/11-two-sided-performance-estimation.tex
+@@ -60,5 +60,5 @@
+ 
+ \subsection{Certified examples}
+-The following bounds use $p=1/2,\ell=0$. All endpoints are rounded outwards. The middle two schedules give disjoint intervals, so the order of the two steps changes the exact worst case.
++The following bounds use $p=1/2,\ell=0$. All endpoints are rounded outwards. The last two schedules give disjoint intervals, so the order of the two steps changes the exact worst case.
+ \begin{center}\small
+ \begin{tabular}{@{}lrrr@{}}

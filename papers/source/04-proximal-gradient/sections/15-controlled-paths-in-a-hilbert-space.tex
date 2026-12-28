@@ -1,0 +1,53 @@
+\appendix
+\section{Controlled paths in a Hilbert space}\label{app:flow}
+
+We include details of the existence and regularity used in the upper bound. The effective domain of the regularizer can have empty interior. Nothing here assumes a subgradient at the point from which the backward integration starts.
+
+\subsection{Compact intervals}
+Reverse the path and change time by the positive density $l$. Away from the singular left endpoint the equation takes the form
+\[
+ \dot Z+v+r(t)Z=0,\qquad v\in\del F(Z),\qquad r=u/l\ge0.
+\]
+Treat each smooth piece separately, so $r$ is bounded and Lipschitz. The initial point belongs to $\operatorname{dom} h$. For any points carrying subgradients, the inequality
+\[
+ F(y)\ge F(x)+\ip{v_x}{y-x}+\ell\norm{y-x}^2/2
+\]
+holds. Its converse characterizes the same subdifferential by testing along line segments. In particular $\ip{v_x-v_y}{x-y}\ge\ell\norm{x-y}^2$.
+
+On a uniform time mesh of size $\varepsilon<1/2$ set $r_i=r(i\varepsilon)$ and take
+\[
+ Z_i=\arg\min_z\{F(z)+r_i\norm z^2/2+\norm{z-Z_{i-1}}^2/(2\varepsilon)\}.
+\]
+Existence follows as in Lemma~\ref{lem:env}. With $D_i=(Z_i-Z_{i-1})/\varepsilon$ the subgradient is $v_i=-D_i-r_i Z_i$. Compare with $g_0\in\del F(0)$ to obtain
+$(1-\varepsilon)\norm{Z_i}\le\norm{Z_{i-1}}+\varepsilon\norm{g_0}$, hence a uniform norm bound. Minimality with competitor $Z_{i-1}$ bounds $\sum_i \varepsilon\norm{D_i}^2$ by twice the initial augmented energy plus a fixed constant from the total variation of $r$.
+
+Let $Z_\varepsilon$ be the linear interpolation and $\bar Z_\varepsilon$ the right-endpoint step function. The uniform difference is $O(\sqrt\varepsilon)$, and the derivatives of the former are bounded in $L^2$. For two meshes let $\delta$ be the larger mesh size. Subtract their equations and pair with $Z_{\varepsilon_1}-Z_{\varepsilon_2}$, replacing this difference by that of the step functions inside the subgradient pairing. Semimonotonicity yields
+\[
+ \frac12\frac{\dd}{\dd t}\norm{Z_{\varepsilon_1}-Z_{\varepsilon_2}}^2
+ \le C\norm{Z_{\varepsilon_1}-Z_{\varepsilon_2}}^2+
+ C\sqrt\delta(1+\norm{\dot Z_{\varepsilon_1}}+\norm{\dot Z_{\varepsilon_2}}).
+\]
+The error uses the uniform step-function bound and the Lipschitz bound on $r$. Integration and Gronwall's inequality give a uniform Cauchy limit $Z$, with $L^2$ weak derivative obtained along a subsequence. The discrete subgradients converge weakly in $L^2$ to $v=-\dot Z-rZ$.
+
+To identify the graph without a separability assumption on the ambient space, choose $\sigma>1$ and take
+\[
+ W(t)=\arg\min_w\{F(w)+\tfrac{\sigma}{2}
+                  \norm{w-Z(t)-v(t)/\sigma}^2\}.
+\]
+The minimizer map in its center is $\sigma/(\sigma+\ell)$-Lipschitz by semimonotonicity, so $W$ is strongly measurable and square integrable. Pair the discrete inclusion with $(W,v+\sigma(Z-W))$, integrate and pass to the limit. This gives
+$-\sigma\int\norm{Z-W}^2\ge\ell\int\norm{Z-W}^2$,
+so $Z=W$ almost everywhere. Uniqueness follows by comparing any two solutions in the same differential inequality with zero mesh error.
+
+\subsection{The chain rule}
+The support inequality evaluated against the origin shows $F(Z)$ is integrable, since $Z$ is bounded and $v$ is in $L^2$. Apply that inequality in both directions to $Z(t)$ and $Z(t+h)$ for almost every $t$. Divide by $h>0$ and test with a nonnegative smooth function supported in the time interval. Both linear terms tend in the integral to $\ip v{\dot Z}$ by translation continuity in $L^2$ and convergence of difference quotients. The quadratic error has integral $O(h)$. Thus $F(Z)$ has an absolutely continuous representative with derivative $\ip v{\dot Z}$. It gives the actual value at each time $t_0$, including the endpoints. Lower semicontinuity gives one inequality. For the other, choose a sequence of good times approaching $t_0$ with $\sqrt{|t-t_0|}\norm{v(t)}\to0$, possible by square integrability. Use the support at those times and
+$\norm{Z(t)-Z(t_0)}\le \sqrt{|t-t_0|}\,\norm{\dot Z}_{L^2}$.
+This proves the claimed chain rule.
+
+\subsection{The singular initial endpoint}
+On the straight branch, solve on all truncated intervals by uniqueness. As $y\downarrow-1$ along the arc, $s$ vanishes linearly, $l/s$ is bounded, $u=O(1/s)$ and $Ks\to k_0>0$. In the original forward coordinate
+\[
+ (Z/s)'=(l/s)(g-d_s Z/s).
+\]
+Since $\ip{g-g_0}{Z}\ge\ell\norm Z^2$, a backward Gronwall bound gives $\norm{Z/s}\le C$. More explicitly, the derivative of $1+\norm{Z/s}^2$ is bounded below by $-C(1+\norm{Z/s}^2)$ near the endpoint. Thus $P_Z,Q_Z=O(s)$, $\phi(Z),D_Z=O(s^2)$ and $w\norm Z^2$ is locally bounded.
+
+Integrate \eqref{eq:actionstep} from a truncated point, using the initial support lower bound before taking the limit. Once the terms proportional to $E$ are combined by $K'=-plK-w$, all terms other than the positive kinetic integral are bounded uniformly in the truncation. This proves $\int Kl\norm g^2<\infty$. As $Kl$ tends to a positive finite limit, $g$ is square integrable there. The last displayed equation gives an $H^1$ trace of $Z/s$. The functions $Z,P_Z,Q_Z$ are in $H^1$ as well. The terms $M D_Z$, $M\norm{Q_Z}^2$ vanish at the endpoint, $M\ip{Q_Z}{P_Z'}$ is integrable and $M'D_Z$ is bounded by \eqref{eq:weights}. These estimates justify the integrations by parts, cancellations and initial products in Sections~\ref{sec:action}--\ref{sec:square}.

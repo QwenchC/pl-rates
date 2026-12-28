@@ -1,0 +1,132 @@
+\section{A final correction and restarted momentum}\label{s:momentum}
+The two-step rigidity in Theorem~\ref{t:rigid} has an algorithmic consequence. A small amount of the first gradient, used again after the second step, improves the global worst-case guarantee. We give both a first variation and finite coefficients.
+
+\subsection{A derivative of the worst-case ratio}
+In the main case, take $h=1+D(z)$ with $z>0$, let $r=\amp(h)$ and $\theta=\alpha+\arctan z$. Make $N$ ordinary steps at $h$ and write $g_i=g(x_i)$. For any prescribed real coefficients $c_0,\ldots,c_{N-1}$ define
+\[
+ W(t)=\sup\frac{f(x_N-t\sum_{i=0}^{N-1}c_i g_i)}{f(x_0)}
+\]
+over all admissible models with $f(x_0)>0$.
+\begin{thm}[First variation]\label{t:derivative}
+For every real $t$ the supremum is attained, and $W(0)=r^{2N}$. The two-sided derivative is
+\begin{equation}\label{e:derivative}
+ W'(0)=-2\eta(z)\sum_{i=0}^{N-1}c_i r^{N+i}
+ \begin{cases}
+ 1,&N-i\text{ even},\\
+ \cos\theta,&N-i\text{ odd}.
+ \end{cases}
+\end{equation}
+\end{thm}
+\begin{proof}
+Normalize to $F(0)=1$ as in Section~\ref{s:compact}. The expression at every fixed $t$ is a finite gradient observation. Theorems~\ref{t:compact} and~\ref{t:fixed} give the first two claims. Every maximizer at zero is tight at every step. By Theorem~\ref{t:rigid}, the normalized gradients repeat after two steps and adjacent directions have inner product $\cos\theta$. Their norms are $\sqrt{2\eta(z)}r^i$. Thus the directional derivative at every maximizer has the common value \eqref{e:derivative}. Apply Lemma~\ref{l:common}.
+\end{proof}
+
+At $h=H$, all odd lags have zero first-order contribution. For $N=2$ and $c_0=H,\ c_1=0$ the corrected step is
+\begin{equation}\label{e:momentum}
+ y=x-Hg(x),\qquad x^+=y-Hg(y)+\beta(y-x).
+\end{equation}
+The derivative of its worst ratio in $\beta$ at zero is $-2H\eta(z_*)Q<0$. For $p=1/2$ it is approximately $-0.24556$ for the full PL class and $-0.23709$ with convexity. This gives the following consequence.
+\begin{cor}[Strict gain for every nonendpoint class]\label{c:gain}
+For each $0<p<1,\ -1\le\ell<p$, all sufficiently small positive $\beta$ in \eqref{e:momentum} give a two-step bound $B_\beta<Q^2$ on the entire class. Restarting after each pair and taking one ordinary step at $H$ if needed gives, for every $N\ge2$,
+\[
+ B_\beta^{\lfloor N/2\rfloor} Q^{N\bmod 2}<Q^N.
+\]
+\end{cor}
+The method uses two gradient evaluations per pair and no value queries. In original units each displayed gradient is divided by $L$. The comparison is with the worst case of every constant step and of global exact line search. It does not assert a pointwise improvement on every instance, optimality of the new algorithm, or a change in the order of the condition-number dependence.
+
+\subsection{A finite certificate with three scalar variables}
+For explicit coefficients we use the shared upper quadratic from Lemma~\ref{l:sharing}. Choose any two open critical steps $1+d_i$, with rates $Q_i$ and corresponding multipliers $j_i=z_i/v(z_i)$, $i=0,1$. Choose a real $s$ and set $k_s=1+ms$, $C_s=1+2s+ms^2$. Use
+\begin{equation}\label{e:pair}
+ G=g(x),\quad y=x-(1+s)G,\quad U=g(y),\quad
+ x_2=y-(1+d_1-nt)U-tk_s G .
+\end{equation}
+Write $F_0=2f(x),\ F_1=2f(y),\ F_2=2f(x_2)$.
+\begin{prop}[Matrix certificate]\label{p:matrix}
+Let $\Gamma>0$, $0\le t\le j_1$, $0\le T\le\Gamma j_0$. Define
+\begin{align*}
+ P&=Q_1+t,& B&=tk_s(1+d_1-nt),& V&=tn(1+2d_1-nt),\\
+ D&=\Gamma-m(P-T),& E&=\Gamma(s-d_0)+Tk_s,
+ \end{align*}
+\begin{equation*}
+ A_0=\Gamma(s-d_0)^2-(\Gamma-P+T)Q_0-(t-T)C_s-t^2 k_s^2.
+\end{equation*}
+If
+\begin{equation}\label{e:matrix}
+ \begin{pmatrix}
+ A_0&-B&E\\
+ -B&Pn+V&-Pn\\
+ E&-Pn&D
+ \end{pmatrix}\succeq0,
+\end{equation}
+then
+\[
+ F_2\le\{Q_0Q_1+(T-t)(1-Q_0)\}F_0.
+\]
+\end{prop}
+\begin{proof}
+Use the second shared upper quadratic, based at $y$ with parameter $d_1$, at both $x$ and $x_2$. Put $b=y-(1+d_1)U-o$. Expansion of the slacks gives
+\begin{align*}
+ S(x)-S(y)
+ &=F_1-F_0+C_s\norm G^2+2k_s\ip GU-n\norm U^2\\
+ &\quad+2\ip{k_sG-nU}{d_1 U+b}.
+\end{align*}
+In the last inequality of \eqref{e:sharing}, split $j_1 S(y)$ using $t$ and $j_1-t$. This gives $\norm b^2\le Q_1\norm U^2+t(S(x)-S(y))+o(1)$. Use the upper quadratic at $x_2$, dropping its nonnegative gradient penalty. The squared distance is $\norm{b-t(k_s G-nU)}^2$. All terms involving $b$ cancel, yielding in the limit
+\begin{equation}\label{e:second}
+ F_2\le P F_1-t F_0+(t C_s+t^2 k_s^2)\norm G^2
+       +2B\ip GU-V\norm U^2 .
+\end{equation}
+
+Use the first shared upper quadratic, based at $x$ with parameter $d_0$, and now denote $b=y-o$. Direct expansion gives
+\[
+ S(x)=(Q_0-1)F_0+(C_s-Q_0)\norm G^2+2k_s\ip Gb+m\norm b^2 .
+\]
+Use $P S(y)\ge-o(1)$, and the distance bound of \eqref{e:sharing} multiplied by $\Gamma$, retaining weight $T$ of the available $\Gamma j_0$ on $S(x)$. This yields
+\begin{align*}
+ P F_1&\le (P Q_0+T(1-Q_0))F_0\\
+ &\quad+\{(\Gamma-P)Q_0-\Gamma(s-d_0)^2-T(C_s-Q_0)\}\norm G^2\\
+ &\quad-Pn\norm U^2-D\norm b^2+2\ip{PnU-EG}b+o(1).
+\end{align*}
+Insert this into \eqref{e:second}. Apart from the desired multiple of $F_0$ and a vanishing error, the remaining term is the negative of the quadratic form in \eqref{e:matrix} evaluated on $(G,U,b)$. It is nonpositive in any Hilbert space by positive semidefiniteness. Let the error tend to zero.
+\end{proof}
+
+\subsection{Two examples with terminating decimals}
+Take $p=1/2$ and use the optimal critical step for both reference inequalities, $d_0=d_1=H-1$ and $Q_0=Q_1=Q$. In the table below the four free parameters are exact decimals.
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Class & $s$ & $\Gamma$ & $t$ & $T$ & Upper bound in \eqref{e:pair}\\
+\midrule
+Full PL & .325853 & .1821627 & .00108 & .00106045 & .033287773\\
+Convex PL & .369387 & .1594 & .0042 & .004044 & .026148762\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here $j_0=j_1>0.06$ in the first row and $>0.16$ in the second. To check the matrix by scalar inequalities let
+\[
+ L_1=(Pn+V)D-(Pn)^2,\quad L_2=A_0D-E^2,\quad L_3=BD-EPn .
+\]
+It suffices that $D,L_1>0$ and $L_1 L_2\ge L_3^2$, by completing the square. For reproducibility, the following are lower endpoints of strict enclosures of width $10^{-20}$.
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Class & $H-1$ & $Q$\\
+\midrule
+Full PL & .32358828207848280028 & .18249316420343968274\\
+Convex PL & .36050414862614175944 & .16210944665005234397\\
+\bottomrule
+\end{tabular}
+\end{center}
+Direct interval substitution gives $D>0.09$ in both cases. In the first row $L_1,L_2>5\cdot10^{-9}$ and $|L_3|<5\cdot10^{-9}$. In the second row the same check works with $10^{-7}$.
+
+The following coefficients for $y=x-a_0G,\ x_2=y-a_1U-a_2G$ can thus be used as exact rational numbers.
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Class & $a_0$ & $a_1$ & $a_2$ & Bound & $Q^2$ exceeds\\
+\midrule
+Full PL & 1.325853 & 1.323048282078 & .00125596062 & .03328778 & .03330375\\
+Convex PL & 1.369387 & 1.356304148626 & .0042 & .02614877 & .02627947\\
+\bottomrule
+\end{tabular}
+\end{center}
+Indeed $a_0=1+s$ and $a_2=tk_s$ exactly. Replacing $1+d_1-nt$ by $a_1$ changes the step coefficient by at most $10^{-12}$. Since $\norm U\le\sqrt{2f(y)}\le\sqrt{2f(x)}$, the amplitude changes by at most $10^{-12}$ by Lipschitz continuity of $\sqrt{2f}$. The displayed margins cover this loss. The relative gains against $Q^2$ exceed $0.0479\%$ and $0.497\%$ respectively. These guarantees are for exact arithmetic with the indicated constants.

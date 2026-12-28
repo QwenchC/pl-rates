@@ -1,0 +1,64 @@
+\section{Introduction}
+With two first-order queries a method faces two decisions. It chooses where to observe a second gradient and how much of the first gradient to retain in the final update. Even if a fixed linear rule performs well, this leaves open whether a method using all observed values and directions could do better. We determine the answer without imposing a span restriction on the algorithm.
+
+Randomization introduces a second distinction. A deterministic lower bound may choose a different function for each second query compatible with the first reply. Against a private coin, the adversary must commit to one function that accounts for \emph{both} potential queries. The difference between these requirements is enough for a strict separation.
+
+\subsection{Oracle model and main results}
+
+Let $f$ be convex and differentiable on a real Hilbert space. Assume that $\nabla f$ is $L$-Lipschitz and that, for some $0<\mu<L$,
+\begin{equation}\label{tq:pl}
+ \|\nabla f(x)\|^2\ \ge\ 2\mu\big(f(x)-f_*\big)
+ \qquad\text{for all }x,\qquad f_*=\inf f>-\infty .
+\end{equation}
+Put $p=\mu/L$ and $g=\nabla f/L$. The starting point $x_0$ has $f(x_0)>f_*$. The algorithm may know $f(x_0), f_*,\mu,L$. One query returns both the value and the gradient at a chosen point. Each query may use all earlier answers. With a budget of two queries the goal is to minimize the worst-case ratio
+\begin{equation}\label{tq:goal}
+ \frac{f(x_{\rm out})-f_*}{f(x_0)-f_*}.
+\end{equation}
+The output need not have been queried. For random methods we take the expectation before the supremum over functions.
+
+\begin{thm}\label{tq:main}
+For every $0<p<1$ there are coefficients $h,\bout>1$ and $\delta>0$ such that the method
+\begin{equation}\label{tq:method}
+ x_1=x_0-hg(x_0),\qquad
+ x_{\rm out}=x_1-\bout g(x_1)-\delta g(x_0)
+\end{equation}
+has worst-case ratio at most $Q(p)$ in every real Hilbert space. The coefficients and $Q$ are given by \eqref{tq:r}--\eqref{tq:shapeeq} and \eqref{tq:method2}, on the branch specified in Section~\ref{tq:params} and Appendix~\ref{tq:verify}. In dimension at least six this is the exact deterministic minimax value. Five dimensions suffice if the first query is fixed at $x_0$. Three suffice if subsequent points are also restricted to the affine span generated from $x_0$ by the gradients already seen.
+\end{thm}
+
+\begin{thm}\label{tq:coin}
+For every $0<p<1$ there are two triples of fixed coefficients such that choosing one triple uniformly at random gives a worst-case expected ratio strictly below $Q(p)$, uniformly over real Hilbert spaces.
+\end{thm}
+
+\begin{figure}[htb]\centering\queryfig
+\caption{Coefficients of \eqref{tq:method} and $100(1-Q/z_*^4)$, with $z_*$ defined below. The horizontal scale separates the changes in the active constraints near $p=0$. Vertical dashes identify the three changes. Curves interpolate point evaluations. The maximum and the strict inequalities are certified independently of the plot.}\label{tq:fig}\end{figure}
+
+\begin{thm}\label{tq:profile}
+The function $Q$ is strictly decreasing, strictly convex and piecewise real analytic. Its three interior junctions, in increasing order, are
+\[
+ p_3=0.01214845168393\ldots,\quad p_2=0.04840499616941\ldots,\quad
+ p_1=0.13196539675140\ldots .
+\]
+It is $C^2$ but not three times differentiable at $p_3$ and $C^1$ but not twice differentiable at the other two. The difference $h-\bout$ changes sign once, from negative to positive, at $p=0.19270929762650\ldots$.
+
+Let $z_*$ be the positive solution of $\arctan z_*+p z_*/(1-p)=\pi/4$. The relative improvement $1-Q/z_*^4$ has a unique global maximum of $0.0407926582554972\ldots$ at $p=0.0501259749254404\ldots$. As $p\uparrow1$ the relative improvement is $\pi^2(1-p)^4/64+O((1-p)^6)$.
+\end{thm}
+
+The benchmark $z_*^4$ is the exact worst-case ratio for two best constant gradient steps and also for two successive global exact line searches on this class \cite{rates}. It exceeds $Q$ strictly for every $0<p<1$ by the strict two-step improvement in \cite{rates}. For $p=1$ a single step of length $1/L$ suffices by the usual descent estimate. We make no assertion of an optimal restart policy for longer horizons.
+
+\begin{table}[htb]\centering\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$p$&$h$&$\bout$&$\delta$&$Q(p)$\\\midrule
+$0.001$&2.265438&2.471016&0.867788&0.9891725556\\
+$0.05$&1.820879&2.376665&0.340860&0.6538856680\\
+$0.10$&1.816718&2.004950&0.185015&0.4578413272\\
+$0.25$&1.658374&1.637413&0.045527&0.1664936041\\
+$0.50$&1.370117&1.360508&0.005160&0.0261083707\\
+$0.75$&1.154880&1.154204&0.000173&0.0015044840\\
+$0.90$&1.054891&1.054874&0.000002&0.0000380811\\
+\bottomrule
+\end{tabular}
+\caption{Rounded values for illustration. The last column is computed with the exact coefficients. Appendix~\ref{tq:verify} gives a bound for rounded implementations.}\label{tq:table}\end{table}
+
+\head{Context}
+Interpolation permits exact performance estimation for smooth strongly convex functions \cite{thg}. Oracle lower bounds using hidden directions and exact weighted guarantees for those classes are studied in \cite{drori,drorinew}. Global PL imposes extra conditions between oracle observations. Finite relaxations for gradient descent under PL are discussed in \cite{hl}. We use a continuous extension test from \cite{inter}, proved here in the form needed. The method in \eqref{tq:method} is found by matching its dual inequality to an adversary whose final gradient is normal to the output plane. The main obstacle is to keep the adversary valid for \emph{all} possible second queries without changing the first answer. The proof of Theorem~\ref{tq:coin} uses the additional constraints that relate two runs on the same function.

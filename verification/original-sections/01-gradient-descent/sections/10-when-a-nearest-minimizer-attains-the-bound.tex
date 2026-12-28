@@ -1,0 +1,106 @@
+\section{When a nearest minimizer attains the bound}\label{s:selection}
+Assume $0<p<1$ and $-1\le\ell<0$. Let $d=H-1$, $r=\sqrt Q$, $k=1+md$, $z=z_*$ and $v=n/z-mz$. Thus $kz=nr$ and $0<d<r<1$. The test in Theorem~\ref{t:line} is
+\begin{equation}\label{e:Xi}
+ c=r/d,\qquad B_*=\frac{An(1+z^2)^2}{n-mz^2},\qquad
+ \boxed{\quad \Xi=m\left(\frac{c^2}{n}+\frac{(c-z)^2}{B_*}\right)\le 1.\quad}
+\end{equation}
+The first term $mc^2/n$ already appears in \eqref{e:obstruction}. The second accounts for interference between the incoming and outgoing arcs. If the test holds, the planar construction in Section~\ref{s:construction} has a unique minimizer at each line search. If it fails, choosing a nearest minimizer just at the first search precludes two consecutive equalities.
+
+\subsection{Reduction to a two-dimensional inequality}
+\head{The shortest step at equality}
+Suppose $y=x-HG$ with $G=g(x)$, $U=g(y)$ and $f(y)=Q f(x)>0$. Put $V=kG-nU$. Consider
+\[
+ W(v)=f(y)+\ip Uv+\norm v^2/2-f(y+v).
+\]
+This is nonnegative, convex and has upper curvature $1-\ell=1/n$. By \eqref{e:link}, $W(V)=W(0)=0$, hence $W(tV)=0$ for $0\le t\le1$. Its gradient is zero there. Since $HG-V=n(dG+U)$, the equality $S(x)=0$ with $o=y-U$ in Section~\ref{s:rigid} and $G\perp U$ give
+\[
+ W(HG)=\norm{HG-V}^2/(2n),\qquad W(tHG)\le t^2 W(HG).
+\]
+It follows that
+\begin{equation}\label{e:shortest}
+ f(y+tHG)\ge f(y)+t^2(f(x)-f(y)),\qquad 0\le t\le1.
+\end{equation}
+Also $f(x+sG)\ge f(x)+(s-s^2/2)\norm G^2$ for $0\le s\le H<2$. Thus if a global line search gives ratio $Q$, its shortest minimizing step is $H$, on both domains. Two successive line-search equalities, with the first tie settled this way, imply two successive sharp fixed steps at $H$. This remains true when the second line search uses a farther point, since $H$ must also minimize on the second line.
+
+\head{Mixtures of upper quadratics}
+For these two fixed steps normalize $\norm U=1$ by rescaling distances and values. Use $G/\norm G$ and $U$ as horizontal and vertical unit vectors. By Theorem~\ref{t:rigid} the three gradients have coordinates $(1/r,0),(0,1),(r,0)$. Work relative to the joint $Z_i=y-U$. The preceding and following joints have coordinates $(1/c,1)$ and $(-r,-d)$.
+
+For each point of the two arcs let $D=(X,Y)$ be its displacement from $Z_i$ and $E$ its prescribed energy before taking the envelope. Put
+\[
+ E_i=f(y)-1/2,\qquad L(D)=E-E_i+\tfrac m2\norm D^2-Y.
+\]
+We use bars to denote convex combinations with the same weights. For any finite collection of these points,
+\begin{equation}\label{e:mixture}
+ 2(f(y+sG/\norm G)-f(y))\le
+ 2\bar L+n\bar Y^2-m\bar X^2+(s-\bar X)^2 .
+\end{equation}
+Indeed \eqref{e:sweep} bounds $\mathcal E(Z_i+D)$ by $E$, where
+$\mathcal E(P)=\sup_v(f(v)-\norm{v-P}^2/2)$. The function $\mathcal E(P)+m\norm P^2/2$ is convex as an extended-real function. To see this, write $f$ as the supremum of its lower quadratic supports of curvature $\ell$, attaining equality at the support point. At each support the supremum over $v$ is a quadratic in $P$ of curvature $\ell/(1-\ell)=-m$. Applying convexity and expanding at the point on the search line gives \eqref{e:mixture}. This proof works in arbitrary dimension.
+
+For the specific planar example of Section~\ref{s:construction} the left side equals the minimum of the right side over mixtures on the \emph{whole} curve, including the limit. This follows directly from \eqref{e:lift} and \eqref{e:moreau}. Compactness of the lift guarantees a minimum. We must now control all such mixtures.
+
+\subsection{Necessity of the scalar test}
+Write $M=M(z)$. Looking back from $Z_i$ along the incoming arc, let $X$ be a function of $Y$. Its slope increases strictly from $z$ to $1/z$, with chord slope $1/c$. In particular $z<1/c$. The lifted slope of this arc minus the current one is $(n/z,-n)$ by $kz=nr$. The outgoing arc has zero excess. Thus
+\[
+ L(X,Y)=(n/z)(X-zY)\quad\text{on the incoming arc},\qquad
+ L(-r,-d)=0 .
+\]
+Here and below the lifted slope includes the shift by $mZ$ used in Lemma~\ref{l:planes}. The incoming arc has normal coefficient $v/M$ at $Z_i$ and curvature $AM/v$ there. Its vertical speed in absolute value is $1/M$. Therefore
+\begin{equation}\label{e:bend}
+ X'(0)=z,\qquad X''(0)=AM^4/v,\qquad
+ 2L(X,Y)=B_*Y^2+o(Y^2).
+\end{equation}
+These statements apply to the two arcs in \eqref{e:sweep} whether or not the original function came from the example.
+
+Fix $b<0$ and mix this incoming point with $(-r,-d)$, putting weight $(1-b)Y/d$ on the latter. Take $s=\bar X$. As $Y\downarrow0$,
+\begin{align*}
+ \bar X/Y&\longrightarrow cb-(c-z)<0,\qquad \bar Y/Y\longrightarrow b,\\
+ (2\bar L+n\bar Y^2-m\bar X^2)/Y^2&\longrightarrow B_*+nb^2-m(cb-(c-z))^2 .
+\end{align*}
+Set $b=-B_*c/(n(c-z))$. Then the last limit is
+\[
+ \frac{(nB_*-mS)S}{n^2(c-z)^2},\qquad S=B_*c^2+n(c-z)^2 .
+\]
+This is negative precisely for $\Xi>1$. For all sufficiently small $Y>0$ the mixture gives a strictly lower value on the positive ray at a step larger than $H$. This contradicts line optimality.
+
+\head{A strict separation from the endpoint test}
+At $p=1/2,\ \ell=-3/5$ the endpoint term is $0.95003154\ldots$ but $\Xi=1.19864418\ldots$. A finite witness uses the incoming point with ratio of normal coefficient to remaining weight $64/25$, putting weight $3/10$ on the next joint. In \eqref{e:mixture} with $s=\bar X$ the new step is in $(1.38816189,1.38816190)$ and the right side is below $-0.00008845$. The integer certificate is included with the sources. For comparison $\ell=-1/2$ at the same $p$ gives $\Xi<0.978$.
+\subsection{Sufficiency, including equality in the test}
+We now take the infinite planar example. Set $\delta=cY-X$ and write $u_+=\max(u,0)$. The following bounds will hold on each generating point.
+\begin{equation}\label{e:supportpair}
+ L\ge0,\qquad m(X_+)^2\le 2L,\qquad B_*(\delta_+)^2\le (c-z)^2\,2L.
+\end{equation}
+The second inequality is strict if $X>0$, and the third if $\delta>0$. The support of slope $g_i+mZ_i$ proves the first assertion. We prove the others in both time directions.
+
+\head{Earlier points}
+Both coordinates are nonnegative. The absolute horizontal to vertical velocity ratio stays in $[z,1/z]$, hence $X\ge zY$. If the length back to the point is $s$, its energy increment is $s/M+as^2/2$. The vertical speed is at most $1/M$, giving
+\begin{equation}\label{e:pastbound}
+ 2L=2(s/M-Y)+as^2+m(X^2+Y^2)\ge A(X^2+Y^2)\ge AM^2Y^2.
+\end{equation}
+This proves the assertion for $X>0$. On the first arc back, the curvature increases as we go back, since the normal coefficient decreases. The vertical speed decreases as well. The graph curvature formula and \eqref{e:bend} give $X''(Y)\ge AM^4/v$. Thus $2L\ge B_*Y^2$ and $\delta<(c-z)Y$ for $Y>0$.
+
+On the second arc back, the incremental horizontal to vertical ratio decreases from $1/z$ to $z$ and its average over the whole arc, weighted by vertical speed, is $c$. Each prefix of this arc thus has ratio at least $c$. Hence $\delta$ never exceeds its value at the first joint. By the formula in \eqref{e:pastbound}, $L$ is nondecreasing as one goes back. This proves the strict bound also on the second arc.
+
+To handle earlier arcs, call the successive arcs back odd and even, beginning with odd. Let $P$ be the sum of the vertical distances traversed on odd arcs, counting the last partial arc when appropriate. Even arcs, including prefixes, contribute nonpositively to $\delta$. Therefore $\delta\le(c-z)P$. Once a full even arc has been traversed, every used odd arc is adjacent to a complete even one. A full even arc has vertical displacement $d$ times that of the following odd arc and $d/r^2$ times that of the preceding one, by reflection and scaling. Each even arc is counted at most twice. Hence
+\[
+ Y\ge(1+d/2)P,\qquad
+ \frac{B_*}{AM^2}=1+\frac{zr}{k-mzr}<1+d<(1+d/2)^2 .
+\]
+The strict inequality follows from $zr<d$ and $k=1+md$. Equation \eqref{e:pastbound} now gives the required estimate.
+
+\head{Later points}
+Both coordinates are nonpositive. The first arc has increasing horizontal to vertical speed ratio and overall displacement ratio $c$. Every prefix therefore gives $\delta\le0$. The second arc has decreasing ratio and overall displacement ratio $1/c$. These types alternate, and no completed arc contributes positively to $\delta$.
+
+It remains to examine a prefix of an arc of the second type beginning at joint $i+2j+1$, $j\ge0$. Write its displacement as $(-s,-t)$ with $s,t\ge0$. Its initial slope is $t'(0)=z$. At its starting joint the lifted supporting slope changes by $kr^{2j}(z,-1)$. Earlier changes have nonnegative inner products with all later displacements, as in Lemma~\ref{l:planes}. Consequently $L\ge kr^{2j}(t-zs)$. The normal coefficient on this arc is at most $v r^{2j+2}/M$ and the horizontal speed is at most $1/M$. Hence
+\[
+ t''(s)\ge\frac{AM^4}{v r^{2j+2}},\qquad 2L\ge B_*s^2/r .
+\]
+Here $kz=nr$ was used again. Since $\delta\le s-ct\le(1-cz)s$ and $0<1-cz<c-z$, we obtain the strict bound. The limit point has $\delta\le0$ by continuity along the joints.
+
+\head{Mixtures}
+Jensen's inequality extends \eqref{e:supportpair} to the three averages, retaining strictness whenever the corresponding average coordinate is positive. If $\bar X>0$ this gives $2\bar L+n\bar Y^2>m\bar X^2$. If $\bar X<0$, use
+\[
+ -\bar X\le c|\bar Y|+(\bar\delta)_+
+ \le c|\bar Y|+\frac{c-z}{\sqrt{B_*}}\sqrt{2\bar L}.
+\]
+For $\bar\delta>0$ the last inequality is strict. Cauchy--Schwarz and \eqref{e:Xi} give the same strict conclusion. For $\bar\delta\le0$ use $mc^2<n$ directly. If $\bar X=0$ the first three terms of the right side of \eqref{e:mixture} are nonnegative. Including its last square, the minimum is strictly positive for $s\ne0$. Every prescribed next iterate is therefore the unique global line minimum. This proves (v) of Theorem~\ref{t:line}.

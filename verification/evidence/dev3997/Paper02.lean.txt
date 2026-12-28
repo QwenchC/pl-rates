@@ -1,0 +1,89 @@
+import Family.IPMerge
+import Family.IPCaps
+import Family.IPUnit
+import Family.IPQuarter
+import Family.AProject
+import Papers.Attain
+import Papers.Anchored
+import Papers.ArcZero
+import Papers.PlanarArity
+import Papers.RateAlgebra
+import Papers.VariableData
+import Papers.DefinableMaximum
+import Papers.CountableRules
+import Papers.GramProgram
+import Papers.LocalInputs
+import Papers.RateTranscendental
+import Papers.GentianTable
+import Papers.HyssopValue
+import Papers.IlexResult
+/-! Interpolation and finite optimization programs. Selected declarations, not a claim that the manuscript is complete. -/
+#print axioms PL01.Family.Interp.Table.maximum
+#print axioms PL01.Family.Interp.Table.two_sided
+#print axioms PL01.Family.Interp.Anchor.normalized
+#print axioms PL01.Family.Interp.Anchor.Ends.sharp
+#print axioms PL01.Family.Interp.Billiard.finiteall
+#print axioms PL01.Family.Interp.Billiard.Test.finite_test
+#print axioms PL01.Family.Interp.Billiard.StepArc.speed
+#print axioms PL01.Family.Interp.Billiard.Test.zero_time
+#print axioms PL01.Family.Interp.Flow.signed_path
+#print axioms PL01.Family.Interp.CurveHull.Trail.reconstruct
+#print axioms PL01.Family.Interp.PlaneTest.planar_arity
+#print axioms PL01.Family.RealSigns.project
+#print axioms PL01.Family.RealSigns.Sector.fold_good
+#print axioms PL01.Family.RealSigns.Rates.classification
+#print axioms PL01.Family.RealSigns.Rates.algebraic_values
+#print axioms PL01.Family.RealSigns.Rates.transcendental_values
+#print axioms PL01.Family.RealSigns.Charts.Room.trace
+#print axioms PL01.Family.RealSigns.Charts.classification
+#print axioms PL01.Family.RealSigns.Charts.subanalytic
+#print axioms PL01.Family.Interp.countable_witness
+#print axioms PL01.Family.Interp.Rules.original_inf
+#print axioms PL01.Family.Interp.FiniteGram.capped
+#print axioms PL01.Family.Interp.FiniteGram.uncapped
+#print axioms PL01.Family.RealSigns.Rates.angular_reduction
+#print axioms PL01.Family.RealSigns.Rates.angle_obstruction
+#print axioms PL01.Family.RealSigns.Rates.flat_only
+#print axioms PL01.Family.RealSigns.Rates.mixed_only
+#print axioms Complex.transcendental_exp
+#print axioms Setup.gelfondSchneider
+#print axioms PL01.Family.RealSigns.Rates.hermite
+#print axioms PL01.Family.RealSigns.Rates.power_exclusion
+#print axioms PL01.Family.RealSigns.Rates.transcendental_rate
+#print axioms PL01.Family.Interp.Table.Example.Path.lower_witness
+#print axioms PL01.Family.Interp.Table.Example.Form.sound
+#print axioms PL01.Family.Interp.Table.Example.Dual.Report.sound
+#print axioms PL01.Family.Interp.Table.Example.Dual.Invoice.upper
+#print axioms PL01.Family.Interp.Table.Example.Dual.Invoice.actual
+#print axioms PL01.Family.Interp.Table.Example.samples
+#print axioms PL01.Family.Interp.Table.Example.schedule_set
+#print axioms PL01.Family.Interp.Table.Example.performance_table
+#print axioms PL01.Family.Interp.Table.Example.order_effect
+#print axioms PL01.Family.Interp.Table.Example.disjoint
+#print axioms PL01.Family.Interp.Table.Example.short
+#print axioms PL01.Family.Interp.Table.Example.Row0.certified_inner
+#print axioms PL01.Family.Interp.Table.Example.Row0.certified_outer
+#print axioms PL01.Family.Interp.Table.Example.Row1.certified_inner
+#print axioms PL01.Family.Interp.Table.Example.Row1.certified_outer
+#print axioms PL01.Family.Interp.Table.Example.Row2.certified_inner
+#print axioms PL01.Family.Interp.Table.Example.Row2.certified_outer
+#print axioms PL01.Family.Interp.Table.Example.Row3.certified_inner
+#print axioms PL01.Family.Interp.Table.Example.Row3.certified_outer
+#print axioms PL01.Family.Seventh.first_boundary
+#print axioms PL01.Family.Seventh.inversion
+#print axioms PL01.Family.Seventh.short_value
+#print axioms PL01.Family.Seventh.four_thirds
+#print axioms PL01.Family.Seventh.half_angle
+#print axioms PL01.Family.Seventh.root_polynomial
+#print axioms PL01.Family.Seventh.strict_poly
+#print axioms PL01.Family.Seventh.unique_root
+#print axioms PL01.Family.Seventh.value_root
+#print axioms PL01.Family.Seventh.Q_digits
+#print axioms PL01.Family.Seventh.H_digits
+#print axioms PL01.Family.RealSigns.Semidefinite.project_vector
+#print axioms PL01.Family.RealSigns.Semidefinite.cone
+#print axioms PL01.Family.RealSigns.Semidefinite.algebraic_sup
+#print axioms PL01.Family.RealSigns.Semidefinite.algebraic_inf
+#print axioms PL01.Family.RealSigns.Semidefinite.Program.finite_optimum
+#print axioms PL01.Family.RealSigns.Semidefinite.obstruction
+#print axioms PL01.Family.RealSigns.Charts.obstruction_after

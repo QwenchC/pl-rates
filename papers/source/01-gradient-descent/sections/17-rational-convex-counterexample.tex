@@ -1,0 +1,26 @@
+\appendix
+\section{Rational convex counterexample}\label{a:box}
+This example separates convex PL from strong convexity at $p=1/2,\ h=4/3$ without solving a scalar equation. On $[0,1]\times[-1,1]$ put
+\[
+ E=9/16,\qquad H(u)=E(1-u)^2,\qquad C=E+4v,\qquad
+ e(u,v)=\max\{C,2H(u)-C\}.
+\]
+Take $e=+\infty$ off the box. It is closed and convex, with minimum zero at $(1,-E/4)$, since $e=H+|C-H|$.
+
+Where $C\ne H$, the active vertical derivative is $\pm4$. At the top and bottom edges the vertical outward normal has the corresponding sign, so the squared norm of every subgradient is at least $16>2(E+4)\ge2e$. At a tie, the vertical coordinate is interior and convex combinations of the two gradients have the form
+\[
+ (2\alpha H'(u),4(1-2\alpha)),\qquad 0\le\alpha\le1.
+\]
+At $u=0$ the first component is nonpositive, and at $u=1$ it is zero. The normal cone cannot reduce the norm. Even minimizing over all real $\alpha$ gives squared norm
+\[
+ \frac{H'(u)^2}{1+H'(u)^2/16}\ge 2H(u)
+\]
+because $H'^2=4EH$ and $1+4E^2/16<2E$. Hence $\norm\xi^2\ge2e$ for every $\xi\in\partial e$.
+
+Take the Moreau envelope \eqref{e:moreau}. The same monotonicity and PL calculation with $m=0$ gives a convex $1$-smooth $f$ with $\norm{\nabla f}^2\ge f$. At $x=(0,4)$ we have $x\in\partial e(0,0)$, so $P_x=0$, $\nabla f(x)=x$ and $f(x)=8+E$. The trial step gives $(0,-4/3)$. Using $\max\{C,2H-C\}\ge C/3+2(2H-C)/3$ cancels the linear term in $v$ and gives
+\[
+ f(x-\tfrac43\nabla f(x))\ge
+ \frac89-\frac E3+\min_u\left(\frac43 H(u)+\frac{u^2}2\right)
+ =\frac89+\frac9{80}.
+\]
+The minimum is at $u=3/5$. Thus the ratio is at least $721/6165=1/9+4/685$.

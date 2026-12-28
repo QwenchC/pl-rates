@@ -1,0 +1,19 @@
+\appendix
+\section{Verification and computational scope}
+\ArchiveNote
+
+
+\head{Machine-checked fixed steps}
+The Lean files under \code{formal/Family/} with prefix \code{X} prove the envelope reduction, its scalar inversion, exact fixed-step values and simultaneous sharpness for arbitrary horizons. In namespace \code{PL01.Family.Relative}, see in particular \code{invert}, \code{worst_case}, \code{contracts}, \code{strong_all}, \code{strict_iff}, \code{line_bound}, \code{line_sharp} and \code{bench_optimal}. The last result concerns the quadratic benchmark. The archive \code{runs/R070/} records a clean build and independent kernel replay of 307 modules including dependencies within the project, with 434 public axiom checks.
+
+\head{Further results}
+The direct tuning formulas and the arguments on angles, schedules, attainment, regularity and arbitrary queries are mathematical proofs. The uniform threshold also uses the finite computations of Section~\ref{sec:cap}. These extensions are outside the fixed-step formalization. For independent directed enclosures of 100 sets of optimal parameters, 40 attainment tests and 11 specified steps, see \code{src/verify_relative.py}. For the sign certificates use \code{src/verify_threshold.py} and the independent symbolic check \code{src/check_relative.py}. The latter requires SymPy. The file \code{src/one_reading.py} encloses the unit endpoint formula by integer recurrences. Use \code{python -B check.py} for the archive checks and \code{--all} for additional tests.
+
+\head{Examples}
+The following commands run from the project directory. The first two use arbitrary-precision numerical evaluation. The last uses interval arithmetic.
+\begin{quote}\small\ttfamily
+python -B src/relative.py --p 1/2 --ell=-1 --error 1/10 --h opt\\
+python -B src/angle\_step.py --cosine 4/5 --length opt --p 1/2 --ell 0\\
+python -B src/one\_reading.py --error 1/2 -d 3 -N 1
+\end{quote}
+The random coordinate estimator is implemented in \code{src/one_move.py}. Its accuracy depends on the objective callback. The oracle result makes no rounding assumption about an implementation. Likewise the global line-search statements allow unbounded search distances and require the specified minima to exist. They do not apply directly to a bounded search interval or to a local line search.

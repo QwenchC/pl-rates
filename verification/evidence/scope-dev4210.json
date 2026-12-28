@@ -1,0 +1,623 @@
+{
+  "counts": {
+    "allRows": 845488,
+    "filtered": 87,
+    "filteredProofs": 0,
+    "importedModules": 14888,
+    "localRows": 66274,
+    "projectModules": 4210,
+    "proofRows": 45776
+  },
+  "probe": "3403ce6d9f51f17333d56445158823bd00416813a8c33fbc1d343b06b3083adf",
+  "skipped": [
+    {
+      "isPartial": true,
+      "isUnsafe": false,
+      "module": "Family.ACircle",
+      "name": "PL01.Family.Interp.Arcs.Route._unsafe_rec",
+      "theorem": false
+    },
+    {
+      "isPartial": true,
+      "isUnsafe": false,
+      "module": "Family.ACritical",
+      "name": "PL01.Family.Interp.Arcs.Tree._unsafe_rec",
+      "theorem": false
+    },
+    {
+      "isPartial": true,
+      "isUnsafe": false,
+      "module": "Family.ALaw",
+      "name": "PL01.Family.Interp.Arcs.Chain._unsafe_rec",
+      "theorem": false
+    },
+    {
+      "isPartial": true,
+      "isUnsafe": false,
+      "module": "Family.Closed",
+      "name": "PL01.Family.Ultra.Point.row._unsafe_rec",
+      "theorem": false
+    },
+    {
+      "isPartial": true,
+      "isUnsafe": false,
+      "module": "Family.Closed",
+      "name": "PL01.Family.Ultra.Point.run._unsafe_rec",
+      "theorem": false
+    },
+    {
+      "isPartial": true,
+      "isUnsafe": false,
+      "module": "Family.IPBounds",
+      "name": "PL01.Family.Interp.bound._unsafe_rec",
+      "theorem": false
+    },
+    {
+      "isPartial": true,
+      "isUnsafe": false,
+      "module": "Family.IPTree",
+      "name": "PL01.Family.Interp.Rules.eval._unsafe_rec",
+      "theorem": false
+    },
+    {
+      "isPartial": true,
+      "isUnsafe": false,
+      "module": "Family.IPTree",
+      "name": "PL01.Family.Interp.level._unsafe_rec",
+      "theorem": false
+    },
+    {
+      "isPartial": true,
+      "isUnsafe": false,
+      "module": "Family.IWeights",
+      "name": "PL01.Family.Oracle.Ill.total._unsafe_rec",
+      "theorem": false
+    },
+    {
+      "isPartial": true,
+      "isUnsafe": false,
+      "module": "Family.Lag",
+      "name": "PL01.Family.Ultra.correction._unsafe_rec",
+      "theorem": false
+    },
+    {
+      "isPartial": true,
+      "isUnsafe": false,
+      "module": "Family.Lag",
+      "name": "PL01.Family.Ultra.opt._unsafe_rec",
+      "theorem": false
+    },
+    {
+      "isPartial": true,
+      "isUnsafe": false,
+      "module": "Family.Latitude",
+      "name": "PL01.Family.Schedule.Ready._unsafe_rec",
+      "theorem": false
+    },
+    {
+      "isPartial": true,
+      "isUnsafe": false,
+      "module": "Family.OPlay",
+      "name": "PL01.Family.Oracle.play._unsafe_rec",
+      "theorem": false
+    },
+    {
+      "isPartial": true,
+      "isUnsafe": false,
+      "module": "Family.Repeat",
+      "name": "PL01.Family.Pattern.basePt._unsafe_rec",
+      "theorem": false
+    },
+    {
+      "isPartial": true,
+      "isUnsafe": false,
+      "module": "Family.Repeat",
+      "name": "PL01.Family.Pattern.basis._unsafe_rec",
+      "theorem": false
+    },
+    {
+      "isPartial": true,
+      "isUnsafe": false,
+      "module": "Family.Schedule",
+      "name": "PL01.Family.Schedule.code._unsafe_rec",
+      "theorem": false
+    },
+    {
+      "isPartial": true,
+      "isUnsafe": false,
+      "module": "Family.Schedule",
+      "name": "PL01.Family.Schedule.run._unsafe_rec",
+      "theorem": false
+    },
+    {
+      "isPartial": true,
+      "isUnsafe": false,
+      "module": "Family.Stair",
+      "name": "PL01.Family.Remote.walk._unsafe_rec",
+      "theorem": false
+    },
+    {
+      "isPartial": true,
+      "isUnsafe": false,
+      "module": "Family.Zoom",
+      "name": "PL01.Family.Ultra.Point.offset._unsafe_rec",
+      "theorem": false
+    },
+    {
+      "isPartial": true,
+      "isUnsafe": false,
+      "module": "PL01.AtanCheck",
+      "name": "PL01.Numeric.ok._unsafe_rec",
+      "theorem": false
+    },
+    {
+      "isPartial": true,
+      "isUnsafe": false,
+      "module": "PL01.Repeat",
+      "name": "PL01.Pattern.basePt._unsafe_rec",
+      "theorem": false
+    },
+    {
+      "isPartial": true,
+      "isUnsafe": false,
+      "module": "PL01.Repeat",
+      "name": "PL01.Pattern.basis._unsafe_rec",
+      "theorem": false
+    },
+    {
+      "isPartial": true,
+      "isUnsafe": false,
+      "module": "Papers.AcornArc",
+      "name": "PL01.Family.TwoQuery.Slate.Expansion.Pack.series._unsafe_rec",
+      "theorem": false
+    },
+    {
+      "isPartial": true,
+      "isUnsafe": false,
+      "module": "Papers.AcornDense",
+      "name": "PL01.Family.TwoQuery.Slate.Expansion.Row.plus._unsafe_rec",
+      "theorem": false
+    },
+    {
+      "isPartial": true,
+      "isUnsafe": false,
+      "module": "Papers.AcornDense",
+      "name": "PL01.Family.TwoQuery.Slate.Expansion.Row.read._unsafe_rec",
+      "theorem": false
+    },
+    {
+      "isPartial": true,
+      "isUnsafe": false,
+      "module": "Papers.AcornDense",
+      "name": "PL01.Family.TwoQuery.Slate.Expansion.Row.scale._unsafe_rec",
+      "theorem": false
+    },
+    {
+      "isPartial": true,
+      "isUnsafe": false,
+      "module": "Papers.AcornDense",
+      "name": "PL01.Family.TwoQuery.Slate.Expansion.Row.shift._unsafe_rec",
+      "theorem": false
+    },
+    {
+      "isPartial": true,
+      "isUnsafe": false,
+      "module": "Papers.AcornDense",
+      "name": "PL01.Family.TwoQuery.Slate.Expansion.Row.times._unsafe_rec",
+      "theorem": false
+    },
+    {
+      "isPartial": true,
+      "isUnsafe": false,
+      "module": "Papers.AcornSeries",
+      "name": "PL01.Family.TwoQuery.Slate.Expansion.Seven.partialSum._unsafe_rec",
+      "theorem": false
+    },
+    {
+      "isPartial": true,
+      "isUnsafe": false,
+      "module": "Papers.AcornSeries",
+      "name": "PL01.Family.TwoQuery.Slate.Expansion.partialSum._unsafe_rec",
+      "theorem": false
+    },
+    {
+      "isPartial": true,
+      "isUnsafe": false,
+      "module": "Papers.Adaptive",
+      "name": "PL01.Family.Relative.OneQuery.Haar.Many.play._unsafe_rec",
+      "theorem": false
+    },
+    {
+      "isPartial": true,
+      "isUnsafe": false,
+      "module": "Papers.AfterQuery",
+      "name": "PL01.Family.Relative.OneQuery.Haar.Many.credit._unsafe_rec",
+      "theorem": false
+    },
+    {
+      "isPartial": true,
+      "isUnsafe": false,
+      "module": "Papers.AnglePowers",
+      "name": "PL01.Family.RealSigns.Sector.powers._unsafe_rec",
+      "theorem": false
+    },
+    {
+      "isPartial": true,
+      "isUnsafe": false,
+      "module": "Papers.BerylPipe",
+      "name": "PL01.Family.Coin.Noise.Compute.Pipe.pow._unsafe_rec",
+      "theorem": false
+    },
+    {
+      "isPartial": true,
+      "isUnsafe": false,
+      "module": "Papers.BoxPlot",
+      "name": "PL01.Family.BoxProof.Plot.power._unsafe_rec",
+      "theorem": false
+    },
+    {
+      "isPartial": true,
+      "isUnsafe": false,
+      "module": "Papers.CedarBoundary",
+      "name": "PL01.Family.TwoQuery.Slate.sumEdge._unsafe_rec",
+      "theorem": false
+    },
+    {
+      "isPartial": true,
+      "isUnsafe": false,
+      "module": "Papers.CedarLoad",
+      "name": "PL01.Family.TwoQuery.Slate.spreadWords._unsafe_rec",
+      "theorem": false
+    },
+    {
+      "isPartial": true,
+      "isUnsafe": false,
+      "module": "Papers.CoreTable",
+      "name": "PL01.Family.Coin.Fixed.Core.absolute._unsafe_rec",
+      "theorem": false
+    },
+    {
+      "isPartial": true,
+      "isUnsafe": false,
+      "module": "Papers.DahliaReplies",
+      "name": "PL01.Family.TwoQuery.Physical.logOf._unsafe_rec",
+      "theorem": false
+    },
+    {
+      "isPartial": true,
+      "isUnsafe": false,
+      "module": "Papers.FixedOrder",
+      "name": "PL01.Family.Coin.Fixed.grid1._unsafe_rec",
+      "theorem": false
+    },
+    {
+      "isPartial": true,
+      "isUnsafe": false,
+      "module": "Papers.FixedTable",
+      "name": "PL01.Family.Coin.Fixed.site._unsafe_rec",
+      "theorem": false
+    },
+    {
+      "isPartial": true,
+      "isUnsafe": false,
+      "module": "Papers.FlaxChild",
+      "name": "PL01.Family.TwoQuery.Slate.Expr.down._unsafe_rec",
+      "theorem": false
+    },
+    {
+      "isPartial": true,
+      "isUnsafe": false,
+      "module": "Papers.GentianChain",
+      "name": "PL01.Family.Interp.Table.Example.Path.check._unsafe_rec",
+      "theorem": false
+    },
+    {
+      "isPartial": true,
+      "isUnsafe": false,
+      "module": "Papers.GentianDual",
+      "name": "PL01.Family.Interp.Table.Example.Dual.amount._unsafe_rec",
+      "theorem": false
+    },
+    {
+      "isPartial": true,
+      "isUnsafe": false,
+      "module": "Papers.GentianDual",
+      "name": "PL01.Family.Interp.Table.Example.Dual.check._unsafe_rec",
+      "theorem": false
+    },
+    {
+      "isPartial": true,
+      "isUnsafe": false,
+      "module": "Papers.GentianDual",
+      "name": "PL01.Family.Interp.Table.Example.Dual.tally._unsafe_rec",
+      "theorem": false
+    },
+    {
+      "isPartial": true,
+      "isUnsafe": false,
+      "module": "Papers.GridBlend",
+      "name": "PL01.Family.Interp.PlaneTest.blend._unsafe_rec",
+      "theorem": false
+    },
+    {
+      "isPartial": true,
+      "isUnsafe": false,
+      "module": "Papers.GridLoads",
+      "name": "PL01.Family.Interp.PlaneTest.Layout.loadX._unsafe_rec",
+      "theorem": false
+    },
+    {
+      "isPartial": true,
+      "isUnsafe": false,
+      "module": "Papers.GridLoads",
+      "name": "PL01.Family.Interp.PlaneTest.Layout.loadY._unsafe_rec",
+      "theorem": false
+    },
+    {
+      "isPartial": true,
+      "isUnsafe": false,
+      "module": "Papers.GroveLogic",
+      "name": "PL01.Family.TwoQuery.Slate.Plane.Claim.read._unsafe_rec",
+      "theorem": false
+    },
+    {
+      "isPartial": true,
+      "isUnsafe": false,
+      "module": "Papers.GroveLogic",
+      "name": "PL01.Family.TwoQuery.Slate.Plane.Claim.test._unsafe_rec",
+      "theorem": false
+    },
+    {
+      "isPartial": true,
+      "isUnsafe": false,
+      "module": "Papers.GrovePower",
+      "name": "PL01.Family.TwoQuery.Slate.Plane.poly._unsafe_rec",
+      "theorem": false
+    },
+    {
+      "isPartial": true,
+      "isUnsafe": false,
+      "module": "Papers.GroveShrink",
+      "name": "PL01.Family.TwoQuery.Slate.Plane.space._unsafe_rec",
+      "theorem": false
+    },
+    {
+      "isPartial": true,
+      "isUnsafe": false,
+      "module": "Papers.GroveShrink",
+      "name": "PL01.Family.TwoQuery.Slate.Plane.write._unsafe_rec",
+      "theorem": false
+    },
+    {
+      "isPartial": true,
+      "isUnsafe": false,
+      "module": "Papers.GroveSpan",
+      "name": "PL01.Family.TwoQuery.Slate.Plane.splitTest._unsafe_rec",
+      "theorem": false
+    },
+    {
+      "isPartial": true,
+      "isUnsafe": false,
+      "module": "Papers.HawthornRecurrence",
+      "name": "PL01.Family.Coin.Fixed.Core.Saddle.Directed.addTo._unsafe_rec",
+      "theorem": false
+    },
+    {
+      "isPartial": true,
+      "isUnsafe": false,
+      "module": "Papers.JuncoMachine",
+      "name": "PL01.Family.PG.Transfer.Columns.Record.run._unsafe_rec",
+      "theorem": false
+    },
+    {
+      "isPartial": true,
+      "isUnsafe": false,
+      "module": "Papers.JuncoSeries",
+      "name": "PL01.Family.PG.Transfer.Columns.seq._unsafe_rec",
+      "theorem": false
+    },
+    {
+      "isPartial": true,
+      "isUnsafe": false,
+      "module": "Papers.LabelGuard",
+      "name": "PL01.Family.Interp.Billiard.Test.Form._unsafe_rec",
+      "theorem": false
+    },
+    {
+      "isPartial": true,
+      "isUnsafe": false,
+      "module": "Papers.MintLedger",
+      "name": "PL01.Family.Coin.Noise.Price.Ledger.check._unsafe_rec",
+      "theorem": false
+    },
+    {
+      "isPartial": true,
+      "isUnsafe": false,
+      "module": "Papers.MintLedger",
+      "name": "PL01.Family.Coin.Noise.Price.Ledger.merge._unsafe_rec",
+      "theorem": false
+    },
+    {
+      "isPartial": true,
+      "isUnsafe": false,
+      "module": "Papers.MintLedger",
+      "name": "PL01.Family.Coin.Noise.Price.Ledger.place._unsafe_rec",
+      "theorem": false
+    },
+    {
+      "isPartial": true,
+      "isUnsafe": false,
+      "module": "Papers.MintLedger",
+      "name": "PL01.Family.Coin.Noise.Price.Ledger.total._unsafe_rec",
+      "theorem": false
+    },
+    {
+      "isPartial": true,
+      "isUnsafe": false,
+      "module": "Papers.MintStack",
+      "name": "PL01.Family.Coin.Noise.Price.Script.run._unsafe_rec",
+      "theorem": false
+    },
+    {
+      "isPartial": true,
+      "isUnsafe": false,
+      "module": "Papers.OpenArc",
+      "name": "PL01.Family.Ultra.Critical.correction._unsafe_rec",
+      "theorem": false
+    },
+    {
+      "isPartial": true,
+      "isUnsafe": false,
+      "module": "Papers.OpenArc",
+      "name": "PL01.Family.Ultra.Critical.opt._unsafe_rec",
+      "theorem": false
+    },
+    {
+      "isPartial": true,
+      "isUnsafe": false,
+      "module": "Papers.PlayMeas",
+      "name": "PL01.Family.Relative.OneQuery.Haar.Many.waitQuery._unsafe_rec",
+      "theorem": false
+    },
+    {
+      "isPartial": true,
+      "isUnsafe": false,
+      "module": "Papers.ReadControl",
+      "name": "PL01.Family.Relative.Return.follow._unsafe_rec",
+      "theorem": false
+    },
+    {
+      "isPartial": true,
+      "isUnsafe": false,
+      "module": "Papers.ReadingList",
+      "name": "PL01.Family.Relative.Saturated.Lists.walk._unsafe_rec",
+      "theorem": false
+    },
+    {
+      "isPartial": true,
+      "isUnsafe": false,
+      "module": "Papers.RoofStable",
+      "name": "PL01.Family.Oracle.Ill.Roof.count._unsafe_rec",
+      "theorem": false
+    },
+    {
+      "isPartial": true,
+      "isUnsafe": false,
+      "module": "Papers.SailFlight",
+      "name": "PL01.Family.Coin.Fixed.Core.Saddle.plan._unsafe_rec",
+      "theorem": false
+    },
+    {
+      "isPartial": true,
+      "isUnsafe": false,
+      "module": "Papers.SailOrder",
+      "name": "PL01.Family.Coin.Fixed.Core.Saddle.tape._unsafe_rec",
+      "theorem": false
+    },
+    {
+      "isPartial": true,
+      "isUnsafe": false,
+      "module": "Papers.SlateArcScalar",
+      "name": "PL01.Family.TwoQuery.Slate.approx._unsafe_rec",
+      "theorem": false
+    },
+    {
+      "isPartial": true,
+      "isUnsafe": false,
+      "module": "Papers.SlateExpr",
+      "name": "PL01.Family.TwoQuery.Slate.Expr.eval._unsafe_rec",
+      "theorem": false
+    },
+    {
+      "isPartial": true,
+      "isUnsafe": false,
+      "module": "Papers.SlatePower",
+      "name": "PL01.Family.TwoQuery.Slate.Grid.poly._unsafe_rec",
+      "theorem": false
+    },
+    {
+      "isPartial": true,
+      "isUnsafe": false,
+      "module": "Papers.SlateSeries",
+      "name": "PL01.Family.TwoQuery.Slate.series._unsafe_rec",
+      "theorem": false
+    },
+    {
+      "isPartial": true,
+      "isUnsafe": false,
+      "module": "Papers.SlateVector",
+      "name": "PL01.Family.TwoQuery.Slate.Grid.sum._unsafe_rec",
+      "theorem": false
+    },
+    {
+      "isPartial": true,
+      "isUnsafe": false,
+      "module": "Papers.StampHorner",
+      "name": "PL01.Family.Coin.Noise.Stamp.dif._unsafe_rec",
+      "theorem": false
+    },
+    {
+      "isPartial": true,
+      "isUnsafe": false,
+      "module": "Papers.StampHorner",
+      "name": "PL01.Family.Coin.Noise.Stamp.grad._unsafe_rec",
+      "theorem": false
+    },
+    {
+      "isPartial": true,
+      "isUnsafe": false,
+      "module": "Papers.StampHorner",
+      "name": "PL01.Family.Coin.Noise.Stamp.poly._unsafe_rec",
+      "theorem": false
+    },
+    {
+      "isPartial": true,
+      "isUnsafe": false,
+      "module": "Papers.StampHorner",
+      "name": "PL01.Family.Coin.Noise.Stamp.quad._unsafe_rec",
+      "theorem": false
+    },
+    {
+      "isPartial": true,
+      "isUnsafe": false,
+      "module": "Papers.StampHorner",
+      "name": "PL01.Family.Coin.Noise.Stamp.sumP._unsafe_rec",
+      "theorem": false
+    },
+    {
+      "isPartial": true,
+      "isUnsafe": false,
+      "module": "Papers.TaylorPair",
+      "name": "PL01.Family.Relative.Threshold.tc._unsafe_rec",
+      "theorem": false
+    },
+    {
+      "isPartial": true,
+      "isUnsafe": false,
+      "module": "Papers.TaylorPair",
+      "name": "PL01.Family.Relative.Threshold.ts._unsafe_rec",
+      "theorem": false
+    },
+    {
+      "isPartial": true,
+      "isUnsafe": false,
+      "module": "Papers.TrellisCourse",
+      "name": "PL01.Family.Coin.Fixed.Core.Saddle.Directed.Course.passes._unsafe_rec",
+      "theorem": false
+    },
+    {
+      "isPartial": true,
+      "isUnsafe": false,
+      "module": "Papers.TrellisTurn",
+      "name": "PL01.Family.Coin.Fixed.Core.Saddle.Directed.Turn.ok._unsafe_rec",
+      "theorem": false
+    },
+    {
+      "isPartial": true,
+      "isUnsafe": false,
+      "module": "Papers.UnitOrder",
+      "name": "PL01.Family.Relative.OneQuery.Haar.Many.upperConst._unsafe_rec",
+      "theorem": false
+    }
+  ]
+}

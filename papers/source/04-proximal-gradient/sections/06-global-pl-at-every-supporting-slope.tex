@@ -1,0 +1,76 @@
+\section{Global PL at every supporting slope}\label{sec:pl}
+
+Fix a nonzero point $Z=(X,U)$. At each active parameter $t$ the derivative of the maximand in \eqref{eq:fan} vanishes. This holds at the joints too, by \eqref{eq:abc}. Thus with $d_t=X-X_c$,
+\begin{equation}\label{eq:stationary}
+ Z-Z_c=d_t(1,\psi/k),\qquad
+ g_t=(X+R(t),\ell U+\sqrt{HJ}\,t).
+\end{equation}
+The value at $Z$ and its PL slack for that slope are
+\begin{align}
+ 2 F(Z)&=(1+\ell\psi^2/k^2)d_t^2+
+          2\psi W(1+1/k^2)d_t+(\psi^2+1/k^2)W^2/p,\label{eq:positive}\\
+ \norm{g_t}^2-2p F(Z)&=H r(t)^2 d_t^2.\label{eq:slack}
+\end{align}
+The determinant in \eqref{eq:positive} is $(1-\psi^2)(1-\ell\psi^2)/(p k^2)>0$ and $W\ne0$, hence $F(Z)>0$. At zero $h=0$, so the minimum is indeed zero.
+
+\begin{lem}[Two active slopes]\label{lem:two}
+If $u<v$ are active, then
+\begin{equation}\label{eq:pair}
+ \norm{g_v-g_u}\le\sqrt{H}\,(r(u)|d_u|+r(v)|d_v|).
+\end{equation}
+Every convex combination of the two slopes satisfies \eqref{eq:pl} at $Z$.
+\end{lem}
+\begin{proof}
+Put $x=\psi(u), y=\psi(v), r_u=r(u),r_v=r(v)$ and define three scalars
+\[
+ b_*=\frac{x r_v+y r_u}{r_u+r_v},\qquad
+ e_*=\frac{x-y}{r_u+r_v},\qquad
+ A_*=\frac{1-\ell b_* x}{r_u}=\frac{1-\ell b_* y}{r_v}.
+\]
+Then $x=b_*+e_* r_u$, $y=b_*-e_* r_v$ and
+$A_*^2=1-\ell b_*^2+\ell e_*^2$. We have
+\begin{equation}\label{eq:disc}
+ |b_*|+\sqrt{\Delta}\,|e_*|<1 .
+\end{equation}
+To prove this assume $e_*\ge0$ by exchanging the two endpoint labels in the algebra. If $\ell\ge0$, use $r_u,r_v\ge\sqrt\Delta$. If $\ell<0$, then $e_*<1$ and $\sqrt{1-\ell w^2}$ is 1-Lipschitz on $[-1,1]$. Consequently $e_*(\sqrt\Delta-r_u)<1-x$ and $e_*(\sqrt\Delta-r_v)<1+y$, as desired.
+
+The following identity expresses a displacement of the contact path in terms of the scalar angle.
+\begin{align}
+ e_*(r_u d_u+r_v d_v)
+ &= k[U_c(v)-U_c(u)]-b_*[X_c(v)-X_c(u)]\notag\\
+ &=\int_u^v [1-H b_*\psi(t)+p\,L_*(\psi(t))]\,\dd t ,
+ \label{eq:displacement}\\
+ L_*(w)&=\frac{(e_*^2-b_*^2)\sqrt{1-\ell w^2}}{A_*+1}
+                  -\frac{w^2}{1+\sqrt{1-\ell w^2}}.\notag
+\end{align}
+For the first equality apply \eqref{eq:stationary}. For the second, set
+$U_0=kU_c-\psi^2 W/(1+r)$. Its derivative is $1-p\psi^2/(1+r)$. Indeed $\ell U_0=Wr-Jt$ if $\ell\ne0$, and when $\ell=0$ use $k U_c'=1+\psi\psi'W$ and $W'=p$ on each piece. This identity extends across zero by the zero limit of $U_0$ and boundedness of its derivative. At each endpoint
+\[
+ kU_c-b_* X_c=U_0+\frac{e_*^2-b_*^2}{A_*+1}Wr+b_*R .
+\]
+Integrating \eqref{eq:abc} proves \eqref{eq:displacement}.
+
+For $-1\le w\le1$,
+\begin{equation}\label{eq:concavesign}
+ 1-H b_* w+p L_*(w)> |e_*|\sqrt{J+H w^2}.
+\end{equation}
+Indeed $L_*(w)=(A_*\sqrt{1-\ell w^2}-1)/\ell$ for $\ell\ne0$ and the expression above has its continuous limit at zero curvature. Its second derivative is $-A_*/(1-\ell w^2)^{3/2}$. Thus the difference in \eqref{eq:concavesign} is concave. At $w=\pm1$ the right side is $|e_*|\sqrt{\Delta}$ and the left side is affine in $p$. At $p=0$ use \eqref{eq:disc}. At $p=1$ the strict margin equals
+\[
+ \sqrt{\Delta}\,
+ \frac{(1-\sqrt\Delta |e_*|)^2-b_*^2}{A_*+\sqrt{\Delta}+\ell|e_*|}>0 .
+\]
+This follows by rationalizing and also holds for $\ell=0$. The denominator is positive by \eqref{eq:disc}.
+
+The integral in \eqref{eq:displacement} is strictly positive, so $e_*\ne0$. Divide by $|e_*|$ and apply the triangle inequality for integrals to the vector $(-\sqrt H\,\psi,\sqrt J)$. Since $R'=-H\psi$ this gives \eqref{eq:pair}. Finally the squared norm of a convex combination equals the combination of squared norms minus $\lambda(1-\lambda)\norm{g_v-g_u}^2$. Insert \eqref{eq:slack} and \eqref{eq:pair} and complete a square.
+\end{proof}
+
+\begin{prop}[All subgradients]\label{prop:all}
+Every total subgradient of \eqref{eq:fan} satisfies \eqref{eq:pl}.
+\end{prop}
+\begin{proof}
+The nearest point to zero in the compact convex hull of the active slopes is a combination of at most two of them whenever it lies on the boundary. This follows by taking a supporting line. Lemma~\ref{lem:two} therefore suffices unless zero is interior to that hull. In that case $Z$ is a strict local minimum, since the support inequality has a positive linear term in every direction, uniform on the unit circle.
+
+For fixed $U$, the function of $X$ is 1-strongly convex. Its minimizer is unique and continuous in $U$ by coercivity locally uniform in $U$ (use $h\ge0$) and continuity. Thus $m(U)=\min_X F(X,U)$ would have a positive strict local minimum. Since $m(0)=0$, $m$ must have a positive interior local maximum between that point and 0. At the minimizing horizontal coordinate of this maximum, a combination of at most two active slopes has zero horizontal component by one-dimensional optimality. Its vertical component $w$ satisfies
+$m(U+s)\ge m(U)+ws+\ell s^2/2$ by minimizing the support inequality in $X$. A local maximum forces $w=0$, contradicting Lemma~\ref{lem:two}. This excludes the last case.
+\end{proof}
+This proof concerns the full plane. No boundary condition on a truncated cone or restriction to a chosen subgradient is needed.

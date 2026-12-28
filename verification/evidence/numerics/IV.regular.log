@@ -1,0 +1,5 @@
+unit=1/1099511627776 mesh=16 quadrature=32
+low boxes=557384 leaves=281042 pruned=1010 splits=275332 depth=34 unresolved=0
+high boxes=2956 leaves=1384 pruned=105 splits=1467 depth=18 unresolved=0
+high regular numerator <= 1099496404581 tail numerator <= 1099371289167 denominator 1099511627776
+PASS both PG branches

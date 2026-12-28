@@ -1,0 +1,130 @@
+[
+  {
+    "module": "Papers.LWAlgebraicPart",
+    "origin": "https://github.com/leanprover-community/mathlib4/blob/5c8ad56960976888c5b34594e3854b60b45f7f8c/Mathlib/NumberTheory/Transcendental/Lindemann/AlgebraicPart.lean",
+    "upstream_sha256": "11a416c5b09fcf12602ebdbc26a4b3d7a5807bb60944c7d89866a67f5d5f4d05",
+    "upstream_path": "third_party/upstream/5c8ad56960976888c5b34594e3854b60b45f7f8c/Mathlib/NumberTheory/Transcendental/Lindemann/AlgebraicPart.lean",
+    "adapted_path": "formal/Papers/LWAlgebraicPart.lean",
+    "adapted_sha256": "599df5636a8fce0128cfc6322d1b903be74559cc4011ab41932c1c1bd20b927c"
+  },
+  {
+    "module": "Papers.LWEval",
+    "origin": "https://github.com/leanprover-community/mathlib4/blob/5c8ad56960976888c5b34594e3854b60b45f7f8c/Mathlib/RingTheory/MvPolynomial/Symmetric/Eval.lean",
+    "upstream_sha256": "802875d937c674300bc4ec67ae5349e434441f6283b144c28d4a44c1fb7d48cb",
+    "upstream_path": "third_party/upstream/5c8ad56960976888c5b34594e3854b60b45f7f8c/Mathlib/RingTheory/MvPolynomial/Symmetric/Eval.lean",
+    "adapted_path": "formal/Papers/LWEval.lean",
+    "adapted_sha256": "7c0250386c025ab2268c7fc55172a45bd9cc9cbc54e84ff6f4bd054947816e6d"
+  },
+  {
+    "module": "Papers.LWBasic",
+    "origin": "https://github.com/leanprover-community/mathlib4/blob/5c8ad56960976888c5b34594e3854b60b45f7f8c/Mathlib/NumberTheory/Transcendental/Lindemann/Basic.lean",
+    "upstream_sha256": "17c7318f3f98a8af646fbd5dc9616f894e3f9e7d5fb671c94ca4ba6ad0390f44",
+    "upstream_path": "third_party/upstream/5c8ad56960976888c5b34594e3854b60b45f7f8c/Mathlib/NumberTheory/Transcendental/Lindemann/Basic.lean",
+    "adapted_path": "formal/Papers/LWBasic.lean",
+    "adapted_sha256": "faa3d68f5582fc2dfb0fbd8885e96abb378e373ebd71adff6024842b77aab62b"
+  },
+  {
+    "module": "Papers.GSAnalyticPart",
+    "origin": "https://github.com/mkaratarakis/mathlib4/blob/9710b82b966813f7664819bc5d25b82d209a05e7/Mathlib/NumberTheory/Transcendental/GelfondSchneider/AnalyticPart.lean",
+    "upstream_sha256": "be25895ae3283a30e65cfab59d7938b976cadaa3e1e07b013950cafdf3f55b5b",
+    "upstream_path": "third_party/upstream/9710b82b966813f7664819bc5d25b82d209a05e7/Mathlib/NumberTheory/Transcendental/GelfondSchneider/AnalyticPart.lean",
+    "adapted_path": "formal/Papers/GSAnalyticPart.lean",
+    "adapted_sha256": "1e38654d247ebd57e9e5730de90524010152f3e1f09d86e26491caeb575aec26"
+  },
+  {
+    "module": "Papers.GSMainAlg",
+    "origin": "https://github.com/mkaratarakis/mathlib4/blob/9710b82b966813f7664819bc5d25b82d209a05e7/Mathlib/NumberTheory/Transcendental/GelfondSchneider/MainAlg.lean",
+    "upstream_sha256": "8abc5b038ac14cdfbd07bd62292cd8055ad2de10cd4c6401125e4957085eacb4",
+    "upstream_path": "third_party/upstream/9710b82b966813f7664819bc5d25b82d209a05e7/Mathlib/NumberTheory/Transcendental/GelfondSchneider/MainAlg.lean",
+    "adapted_path": "formal/Papers/GSMainAlg.lean",
+    "adapted_sha256": "6c694cd5f9fa2fde11c4d37166d5f83194d0b85cc1479a1baf8149129857918d"
+  },
+  {
+    "module": "Papers.GSMainAlgSetup",
+    "origin": "https://github.com/mkaratarakis/mathlib4/blob/9710b82b966813f7664819bc5d25b82d209a05e7/Mathlib/NumberTheory/Transcendental/GelfondSchneider/MainAlgSetup.lean",
+    "upstream_sha256": "cc48fad131262fc4fdcddffb18c1b040b4fb3100ab58df0def51006e23a48a13",
+    "upstream_path": "third_party/upstream/9710b82b966813f7664819bc5d25b82d209a05e7/Mathlib/NumberTheory/Transcendental/GelfondSchneider/MainAlgSetup.lean",
+    "adapted_path": "formal/Papers/GSMainAlgSetup.lean",
+    "adapted_sha256": "2148c5f0116d0a4e95ef2b03cd43455b92b30eebfaa1896b1f05aaeb417a6b47"
+  },
+  {
+    "module": "Papers.GSMainAnalytic",
+    "origin": "https://github.com/mkaratarakis/mathlib4/blob/9710b82b966813f7664819bc5d25b82d209a05e7/Mathlib/NumberTheory/Transcendental/GelfondSchneider/MainAnalytic.lean",
+    "upstream_sha256": "2196e6fbb479ca04cd6da27e8e93f6703e9be3df2d4f188a137af51e0f59c578",
+    "upstream_path": "third_party/upstream/9710b82b966813f7664819bc5d25b82d209a05e7/Mathlib/NumberTheory/Transcendental/GelfondSchneider/MainAnalytic.lean",
+    "adapted_path": "formal/Papers/GSMainAnalytic.lean",
+    "adapted_sha256": "73758a8f30383c82cf6e2031175e7dc3bffaa9d5b4324df74082dbf17b645b8c"
+  },
+  {
+    "module": "Papers.GSMainAnalyticBounds",
+    "origin": "https://github.com/mkaratarakis/mathlib4/blob/9710b82b966813f7664819bc5d25b82d209a05e7/Mathlib/NumberTheory/Transcendental/GelfondSchneider/MainAnalyticBounds.lean",
+    "upstream_sha256": "4bdc9f68ce731de405f3388e3828d7957cc5ef2f2a22e3a65f3b8a107686be4c",
+    "upstream_path": "third_party/upstream/9710b82b966813f7664819bc5d25b82d209a05e7/Mathlib/NumberTheory/Transcendental/GelfondSchneider/MainAnalyticBounds.lean",
+    "adapted_path": "formal/Papers/GSMainAnalyticBounds.lean",
+    "adapted_sha256": "0ebe2e03e4a7ad280068595bf1fd4ef19f6681fe3781cdc7dc6d9eb715e0694d"
+  },
+  {
+    "module": "Papers.GSMainBounds",
+    "origin": "https://github.com/mkaratarakis/mathlib4/blob/9710b82b966813f7664819bc5d25b82d209a05e7/Mathlib/NumberTheory/Transcendental/GelfondSchneider/MainBounds.lean",
+    "upstream_sha256": "cb7f46a83d00228ff846922f4ff150f7c48fd08561ae1f36f9f1d84cf08a0f32",
+    "upstream_path": "third_party/upstream/9710b82b966813f7664819bc5d25b82d209a05e7/Mathlib/NumberTheory/Transcendental/GelfondSchneider/MainBounds.lean",
+    "adapted_path": "formal/Papers/GSMainBounds.lean",
+    "adapted_sha256": "62d58056dbc95d0b89b706f7aeb241f26a7956b0e6c4cfcc66621073299e3116"
+  },
+  {
+    "module": "Papers.GSMainHol",
+    "origin": "https://github.com/mkaratarakis/mathlib4/blob/9710b82b966813f7664819bc5d25b82d209a05e7/Mathlib/NumberTheory/Transcendental/GelfondSchneider/MainHol.lean",
+    "upstream_sha256": "b5404662254cd3dd2c692ef0200b8515d272c23083bbe9ff6705068f0ea648ac",
+    "upstream_path": "third_party/upstream/9710b82b966813f7664819bc5d25b82d209a05e7/Mathlib/NumberTheory/Transcendental/GelfondSchneider/MainHol.lean",
+    "adapted_path": "formal/Papers/GSMainHol.lean",
+    "adapted_sha256": "a827b3e0ab80b43a43a4fe71222e89f8137abaebccf0199f7a3b20917d3686d8"
+  },
+  {
+    "module": "Papers.GSMainOrder",
+    "origin": "https://github.com/mkaratarakis/mathlib4/blob/9710b82b966813f7664819bc5d25b82d209a05e7/Mathlib/NumberTheory/Transcendental/GelfondSchneider/MainOrder.lean",
+    "upstream_sha256": "2ac67cbf8e715710c918503b370a5368796784c2c78feaea4ad5fbf33d6121c6",
+    "upstream_path": "third_party/upstream/9710b82b966813f7664819bc5d25b82d209a05e7/Mathlib/NumberTheory/Transcendental/GelfondSchneider/MainOrder.lean",
+    "adapted_path": "formal/Papers/GSMainOrder.lean",
+    "adapted_sha256": "9c0d3b95f08ee0b50c43d0c779684b905b1cbc636eb3f842c6579496fde43e98"
+  },
+  {
+    "module": "Papers.GSMainPostAnalytic",
+    "origin": "https://github.com/mkaratarakis/mathlib4/blob/9710b82b966813f7664819bc5d25b82d209a05e7/Mathlib/NumberTheory/Transcendental/GelfondSchneider/MainPostAnalytic.lean",
+    "upstream_sha256": "6378f06aa677c818c9bb6cf4839cd28c354f88719cef0306a9ba1467226998b1",
+    "upstream_path": "third_party/upstream/9710b82b966813f7664819bc5d25b82d209a05e7/Mathlib/NumberTheory/Transcendental/GelfondSchneider/MainPostAnalytic.lean",
+    "adapted_path": "formal/Papers/GSMainPostAnalytic.lean",
+    "adapted_sha256": "e5ceb46ede7e12ed533c139abfdbe8cd0463bceedd26d6dc51e09a0fb7921ddc"
+  },
+  {
+    "module": "Papers.GSStatement",
+    "origin": "https://github.com/mkaratarakis/mathlib4/blob/9710b82b966813f7664819bc5d25b82d209a05e7/Mathlib/NumberTheory/Transcendental/GelfondSchneider/statement.lean",
+    "upstream_sha256": "8e2077e7e6b4832b0cc589c24f33cb4821be0eca4d1dc8958089cd866564f9ad",
+    "upstream_path": "third_party/upstream/9710b82b966813f7664819bc5d25b82d209a05e7/Mathlib/NumberTheory/Transcendental/GelfondSchneider/statement.lean",
+    "adapted_path": "formal/Papers/GSStatement.lean",
+    "adapted_sha256": "436b4b455161b3276c20ec0768b1520c3bff4493888854e547ea8c45ea08f78a"
+  },
+  {
+    "module": "Papers.LWActions",
+    "origin": "https://github.com/leanprover-community/mathlib4/blob/5c8ad56960976888c5b34594e3854b60b45f7f8c/Mathlib/Algebra/MonoidAlgebra/Basic.lean",
+    "upstream_sha256": "8506f5e144f0c564203d6b28f8a59aed980145c74f42b0e9c26fb2432c125036",
+    "upstream_path": "third_party/upstream/5c8ad56960976888c5b34594e3854b60b45f7f8c/Mathlib/Algebra/MonoidAlgebra/Basic.lean",
+    "adapted_path": "formal/Papers/LWActions.lean",
+    "adapted_sha256": "0b544bd1f9a8ec1db650a792c752dd1a6e32add8a029e997b53e59398b38c476"
+  },
+  {
+    "module": "Papers.LWQuotient",
+    "origin": "https://github.com/leanprover-community/mathlib4/blob/5c8ad56960976888c5b34594e3854b60b45f7f8c/Mathlib/Data/Finsupp/Quotient.lean",
+    "upstream_sha256": "818942b5d25da74572bbba483210bc6233f4001b94154dcd803ec4ace41c9a14",
+    "upstream_path": "third_party/upstream/5c8ad56960976888c5b34594e3854b60b45f7f8c/Mathlib/Data/Finsupp/Quotient.lean",
+    "adapted_path": "formal/Papers/LWQuotient.lean",
+    "adapted_sha256": "7b03936f2acacfee8b572761288bc39bd241d81e502615c81001f4172b45c2a5"
+  },
+  {
+    "module": "Papers.LWNormalize",
+    "origin": "https://github.com/leanprover-community/mathlib4/blob/5c8ad56960976888c5b34594e3854b60b45f7f8c/Mathlib/RingTheory/Localization/Integral.lean",
+    "upstream_sha256": "58fb0b8076a11d7a80162181860027a787b300b2c1fdca74e91e173f3c191189",
+    "upstream_path": "third_party/upstream/5c8ad56960976888c5b34594e3854b60b45f7f8c/Mathlib/RingTheory/Localization/Integral.lean",
+    "adapted_path": "formal/Papers/LWNormalize.lean",
+    "adapted_sha256": "b42fadfe660ed5c659b514f0e5cafe33a78d3f6c80967f2e3c20aaf5988adc1d"
+  }
+]

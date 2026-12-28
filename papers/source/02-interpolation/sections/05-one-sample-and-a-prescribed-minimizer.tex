@@ -1,0 +1,67 @@
+\section{One sample and a prescribed minimizer}\label{ip:anchor}
+Assume $0<\ell<p<1$. Unlike the previous section the supports now have nonzero quadratic terms. Write
+\[
+ K=\sqrt{(a-\lambda)/a},\qquad B=a(a-\lambda).
+\]
+Given a minimizer $z$ and a sample $(x,f,g)$, put
+\[
+ Y=x-g,\qquad E=f-\norm g^2/2,\qquad T^2=2E/a,\qquad
+ w=g+\lambda(z-Y),\qquad D=\norm g^2-\lambda a T^2 .
+\]
+
+\begin{thm}\label{ip:anchored}
+First require
+\begin{equation}\label{ip:easy}
+ E\ge0,\qquad \norm g^2\ge a^2T^2,\qquad
+ \norm{Y-z}\le T,\qquad \norm w^2\le D .
+\end{equation}
+If $T=0$ these tests suffice. Otherwise put
+\[
+ \tau^2=\frac{D-\norm w^2}{\lambda(a-\lambda)} .
+\]
+If $\tau\ge T$, \eqref{ip:easy} suffices. If $\tau<T$, the single additional requirement is
+\begin{equation}\label{ip:angle}
+ \boxed{\angle(w,g)\le
+ \arg(b_T+i a T)-\arg(b_\tau+i(a-\lambda)\tau)-K(\theta_T-\theta_\tau)}
+\end{equation}
+with $b_t=\sqrt{D-Bt^2}$, $\theta_t=\arcsin(t\sqrt{B/D})$ and arguments in $[0,\pi/2]$. All tests are necessary and sufficient in the space of the data.
+\end{thm}
+
+\begin{proof}
+By Theorem~\ref{ip:walks} we seek a path of speed at most one from $z$ to $Y$ with
+\[
+ \norm{N(t)}^2\le D+\lambda a t^2,\qquad N(t)=\lambda X(t)+c,\quad c=g-\lambda Y .
+\]
+This is the sample support after completing the square. The minimizer support is automatic by the speed bound. Thus $N$ goes from $w$ to $g$ at speed at most $\lambda$. Necessity of \eqref{ip:easy} follows. If $T>0$ then $D\ge BT^2>0$ and $\norm g>\lambda T$, so $w\ne0$ and $\ip wg>0$.
+
+Suppose first $\tau\ge T$. In an auxiliary plane arrange endpoints of the prescribed lengths at distance exactly $\lambda T$, possible by \eqref{ip:easy} and $\norm g>\lambda T$. Connect them linearly. The residual $\norm{N(t)}^2-D-\lambda a t^2$ is a concave quadratic, zero at $T$ with terminal derivative
+$(D-\norm w^2-\lambda(a-\lambda)T^2)/T\ge0$. This proves feasibility. For the actual endpoints the angle is no larger. Keeping the radius and shrinking the angular change proportionally can only decrease speed. The radius never vanishes since every point is within $\lambda T$ of the terminal point. In one dimension only the radial part is needed. Direct linear interpolation of the actual endpoints need not suffice.
+
+Now suppose $\tau<T$. In an oriented orthonormal pair $u,v$ put
+\[
+ u_\theta=\cos(K\theta)u-\sin(K\theta)v,\qquad
+ v_\theta=\sin(K\theta)u+\cos(K\theta)v .
+\]
+On $[\tau,T]$ take
+\[
+ N_*(t)=b_t u_{\theta_t}+at\,v_{\theta_t},
+ \qquad N_*'(t)=\lambda v_{\theta_t}.
+\]
+Extend backwards along the tangent at $\tau$, so
+$N_*(0)=b_\tau u_{\theta_\tau}+(a-\lambda)\tau v_{\theta_\tau}$.
+This has the required initial norm. The slack on the straight part is $\lambda(a-\lambda)(t-\tau)^2$. The determinant of $N_*,N_*'$ is $\lambda b_\tau$ on the first segment and $\lambda b_t$ on the second. Thus the angle increases by precisely the right side of \eqref{ip:angle}. The change is in $(0,\pi/2)$, since each unwrapped polar angle is in $[0,\pi/2)$, including the terminal limit. Indeed the initial angle is $\arctan(K\tan\theta_\tau)-K\theta_\tau\ge0$ by convexity of the tangent. Shrinking the angular change as before proves sufficiency.
+
+Conversely put the reference endpoint at $g$, with its start on the same angular side as the actual $w$. Write $v_*=N_*'/\lambda$ and $U(t)=v_*(t)/b_{\max(t,\tau)}$. On the straight part $U'=0$, and on the arc $U'=(a-\lambda)N_*/b_t^3$. Any feasible difference $\Delta=N-N_*$ satisfies
+\[
+ \ip U{\Delta'}\le0,\qquad \ip{N_*}{\Delta}\le-\norm\Delta^2/2\quad\text{on the arc}.
+\]
+The first inequality also holds on the straight part. Hence $\ip U\Delta$ is nonincreasing, with terminal limit zero even for $b_T=0$ because $\norm{\Delta(t)}\le2\lambda(T-t)$. It follows that $\ip{v_{\theta_\tau}}{w-N_*(0)}\ge0$. If the actual angle were larger by $\delta\in(0,\pi)$, this projection would be negative. Indeed with $\beta=\arg(b_\tau+i(a-\lambda)\tau)\in[0,\pi/2)$ one has $\sin(\beta-\delta)<\sin\beta$. This proves necessity. At equality the integral inequality forces agreement on the arc and the fixed displacement forces agreement on the initial straight part.
+\end{proof}
+
+\head{A rational equality case}
+Take $p=1/2,\ \ell=3/7$ so $K=1/2$, and
+\[
+ z=(4/3,0),\qquad g=(172,171)/125,\qquad
+ x=(1204,1197)/375,\qquad f=4657/1250 .
+\]
+Then $D=1$, $\tau=0$, $T=48/25$ and $\sin(\theta_T/2)=3/5$. The angle bound is tight. Figure~\ref{ip:fig} shows the resulting trajectory. For the strong endpoint $\ell=p<1$ only \eqref{ip:easy} is needed by smooth strongly convex interpolation \cite{THG}. For $p=1,\ell>0$ use $E=0$ and $Y=z$ by Proposition~\ref{ip:one}.

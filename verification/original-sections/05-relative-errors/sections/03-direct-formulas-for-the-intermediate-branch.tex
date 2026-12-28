@@ -1,0 +1,92 @@
+\section{Direct formulas for the intermediate branch}\label{sec:arc}
+Assume interior parameters and $0\le e<1$. We give a second evaluation that also determines the angle between consecutive true gradients. This avoids changing the parameters as in Section~\ref{sec:shift}.
+
+\subsection{The exact-gradient arc used as input}
+We recall the following facts from \cite[Sections 2--6]{Core}. Write $K=\sqrt{A/a}$, $M=\sqrt{1+z^2}$ and let $0\le z<v$. Set
+\begin{align*}
+ \rho&=\sqrt{\frac{K^2+z^2}{K^2+v^2}},\qquad
+ \tau=\frac{1-\rho}{a},\qquad w(s)=1-as,\qquad
+ B_s=\sqrt{z^2+As(2-as)},\\
+ \beta(s)&=\arctan z+K\left(\arctan\frac{B_s}{K w(s)}-\arctan\frac zK\right),\\
+ \alpha&=\beta(\tau),\qquad \theta=\alpha+\arctan z,\qquad
+ I=\int_0^\tau\cos\beta(s)\,\dd s,\quad X=\int_0^\tau\sin\beta(s)\,\dd s.
+\end{align*}
+Thus $B_\tau=v\rho$ and $\beta'=A/B_s$ on the open arc. The path has terminal position $(-I,X)$, tangent $T=(-\cos\alpha,\sin\alpha)$ and normal $N=(\sin\alpha,\cos\alpha)$. The following closed forms follow from $M(1,0)-m(-I,X)=-\rho T+v\rho N$. Put $J(v)=\arctan v-v/(1+v^2)$. Then
+\[
+ (I,X)=
+ \begin{cases}
+ \big((\rho(\cos\alpha+v\sin\alpha)-M)/m,\ \rho(\sin\alpha-v\cos\alpha)/m\big)&m\ne0,\\
+ \big((1-\rho^2)/(2aM),\ M(J(v)-J(z))/(2a)\big)&m=0 .
+ \end{cases}
+\]
+The noiseless critical endpoint $v_0(z)>z$ is the unique root on $(z,\infty)$ of
+\begin{equation}\label{eq:phi}
+ \Phi(z,v)=
+ \begin{cases}
+ (\alpha-\arctan((v+mz)/n))/m & m\ne0,\\
+ (J(v)-J(z))/(2a)-(v+z)/(1+v^2) &m=0.
+ \end{cases}
+\end{equation}
+In particular $0<\alpha<\pi/2$ for $z<v\le v_0(z)$. In this range define
+\begin{equation}\label{eq:pc}
+ P_c=\frac{X}{M\sin\theta},\qquad
+ d=I/M-P_c\cos\theta,\qquad
+ (-I,X)+dM(1,0)=P_c(T+zN).
+\end{equation}
+At $v_0(z)$, $P_c=\rho$. This is the unique such endpoint with $\alpha<\pi/2$: for $m\ne0$, substituting in the two components gives $\tan\alpha=(v+mz)/n$, and for $m=0$ it gives the second equation in \eqref{eq:phi}. At this endpoint $1+d$ runs through the noiseless critical steps as $z$ increases from zero to infinity, and the amplitude equals $\rho$. Before the first critical step, $z=0$ and $v$ increases from zero to $v_0(0)$. There one appends a straight segment of length $(\rho-P_c)/(1+a)$ to the arc. The amplitude is $(\rho+aP_c)/(1+a)$. Beyond the limiting critical step the unit quadratic suffices. These are the only exact-gradient rate facts used in this section.
+
+\subsection{Stopping at a positive error}
+\begin{thm}\label{thm:direct}
+For each $z\ge0$ there is a unique $v_e(z)\in(z,v_0(z)]$ solving
+\begin{equation}\label{eq:match}
+ P_c+e(1+d)=\rho .
+\end{equation}
+Let $h_e(z)=1+d(z,v_e(z))$, $h_0=h_e(0)$ and $h_1=1+d_1$ from \eqref{eq:end}. The function $h_e$ increases continuously from $h_0$ to $h_1$, excluding $h_1$. In the strict interval of Theorem~\ref{thm:strict},
+\begin{equation}\label{eq:closed}
+ r(h,e)=
+ \begin{cases}
+ (\rho+aP_c)/(1+a)+phe,&1<h<h_0,\quad z=0,\quad 1+d(0,v)=h,\\
+ \rho,& h_0\le h<h_1,\quad h_e(z)=h,\quad v=v_e(z).
+ \end{cases}
+\end{equation}
+The first inversion uses $0<v<v_e(0)$. Both inversions in this description are monotone.
+\end{thm}
+
+\begin{proof}
+At fixed $z$, differentiate with respect to $\tau$. We have
+\[
+ P_c'=\frac{\sin\alpha}{M\sin\theta}-P_c\cot\theta\,\theta',\qquad
+ d'=\frac{z/M^2+P_c\theta'}{\sin\theta}>0,\qquad
+ \theta'=A/B_\tau .
+\]
+Also $P_c'>0$. This is immediate if $\cos\theta\le0$. Otherwise $X<\tau\sin\alpha$, and concavity of $\sin\beta$ implies $\tau\theta'\cos\alpha\le\sin\alpha$. Now use $\cot\theta\le\cot\alpha$. Both $P_c$ and $d$ start at zero, including for $z=0$ by $X\le\tau\sin\alpha$. At the other endpoint $P_c=\rho$. Hence \eqref{eq:match} has one solution, continuous in $z,e$ by strict bracketing and continuity of the noiseless root.
+
+At this solution take $\lambda=he/\rho$, so $P_c=b\rho$. Replacing $a,m$ by $ba,bm$ leaves $K$ unchanged. Rescale the path parameter from $s$ to $s/b$. The angle, weight and normal coefficient stay fixed, and $X,I,P_c,d$ are divided by $b$. Thus the transformed arc is exactly critical at $h'=1+d/b$. In particular \eqref{eq:lag} holds. A repeated value of $h_e$ would give the same lag, transformed step and critical parameter $z$. This proves injectivity. Every finite $z$ corresponds to a strict gap by Theorem~\ref{thm:strict} and the strict transformed gap.
+
+For the limiting endpoint, $B_s=z+O(z^{-1})$ and
+$\beta(s)=\pi/2-(1-As)/z+O(z^{-3})$ uniformly on the bounded arc. Take any subsequential limit in \eqref{eq:pc}--\eqref{eq:match}. Using $M\sin\theta=2-A\tau+o(1)$ gives
+\[
+ P_c=d,\qquad d(2-A\tau)=\tau,\qquad 1-a\tau=d+e(1+d).
+\]
+Eliminating $\tau$ gives \eqref{eq:end}. Thus $h_e$ is increasing and covers the asserted interval.
+
+For the remaining steps $z=0$ and $P_c+he<\rho$. Put $r=(\rho+aP_c+ahe)/(1+a)$ and $\lambda=he/r$. Then
+\[
+ r(b\rho-P_c)=\frac{(\rho+aP_c)(\rho-P_c-he)}{1+a}>0 .
+\]
+In particular the lag is below one and the transformed short arc ends before its critical endpoint. Its amplitude is $(\rho+aP_c)/(1+ba)=r$. This proves \eqref{eq:closed}.
+\end{proof}
+
+\head{How to form the extremizer}
+The transformed model can be taken directly from \cite[Section 6]{Core} and pulled back by \eqref{eq:lower}. Here are the corresponding original coordinates. Consecutive joints are $Z_i=x_i-G_i$ and
+\begin{equation}\label{eq:joints}
+ Z_{i+1}-Z_i=-(h-1)G_i-(1-\lambda)G_{i+1}.
+\end{equation}
+Indeed $u_i-\nabla G(u_i)=x_i-G_i$. Each transformed lifted arc has weight and normal coefficient $b$ times the original ones. Arclength in physical coordinates is unchanged. Its energy before lifting is divided by $b$, restoring $w^2/(2a)$. If $G$ is a Moreau envelope with parameter one of an energy $E'$, then \eqref{eq:lower} is the envelope with parameter one of $E'/b$. This follows by minimizing the sum of two squared distances in the intermediate variable. In particular all prescribed upper quadratics of $G$ transfer with the same centers and their heights divided by $b$.
+
+In units where the starting weight is one and $G_i=M(1,0)$, use the arc just described, followed by a segment of length $(\rho-P_c-he)/(1+a)$ in the short case. At the next joint the gradient is $-r(T+zN)$. Subsequent arcs are reflected and scaled by $r$. The energy is lifted by adding $m\norm{Z}^2/2$ before taking the closed convex hull of the upward rays, then the lift is subtracted before taking the envelope. This construction gives, with $\eta=(1+z^2)/(1/p+z^2)$,
+\begin{equation}\label{eq:energyno}
+ \norm{G_i}^2=2\eta F(x_i),\qquad
+ \ip{G_i}{G_{i+1}}=r\cos\theta\,\norm{G_i}^2 .
+\end{equation}
+The energy formula follows also from $1/\eta=b/\eta'+\lambda$.

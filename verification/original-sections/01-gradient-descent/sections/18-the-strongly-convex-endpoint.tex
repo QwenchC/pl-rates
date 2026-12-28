@@ -1,0 +1,18 @@
+\section{The strongly convex endpoint}\label{a:strong}
+Let $0<p<1$ and $\ell=p$. The global minimum is attained, for instance by the finite-length argument of Theorem~\ref{t:limit}, which uses only elementary descent. Normalize the minimum to zero at $v$. Steps outside $1<h<2$ have already been handled. For $1<h<2$ write $g=\nabla f(x)$, $u=x-g$, $D=v-u$ and $B=2f(x)-\norm g^2$. Smoothness gives two upper bounds
+\[
+ 2f(y)\le B+\norm{y-u}^2,\qquad 2f(y)\le\norm{y-v}^2.
+\]
+More generally, compare an upper bound $2f(y)\le B_0+\norm{y-c}^2$ with the strong convexity lower bound at $z$. Testing $y=z+(\nabla f(z)-(z-c))/(1-p)$ gives
+\begin{equation}\label{e:sc}
+ 2f(z)+\frac{\norm{\nabla f(z)-(z-c)}^2}{1-p}\le B_0+\norm{z-c}^2 .
+\end{equation}
+Apply this at the two centers with weights $1-t,t$, $0\le t\le1$. Expanding and dropping a nonnegative square,
+\[
+ 2f(z)\le(1-t)B+\norm{z-u-tD}^2-\frac{p}{1-p}t(1-t)\norm D^2 .
+\]
+Equation \eqref{e:sc} with $z=x,c=v,B_0=0$ gives $2\ip gD\le-B-p\norm D^2/(1-p)$. Substituting $z=x-hg$ thus gives
+\[
+ 2f(z)\le(1-ht)B+(h-1)^2\norm g^2+\frac{t(t-ph)}{1-p}\norm D^2 .
+\]
+If $h-1\le1-ph$, take $t=ph$ and use $\norm g^2\ge2pf(x)$, obtaining the factor $(1-ph)^2$. Otherwise take $t=2-h<ph$ and obtain $(h-1)^2$. Quadratics with curvature $p$ or $1$ attain the corresponding bounds.

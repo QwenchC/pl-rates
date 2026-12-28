@@ -1,0 +1,82 @@
+[
+  {
+    "module": "Papers.LWAlgebraicPart",
+    "origin": "https://github.com/leanprover-community/mathlib4/blob/5c8ad56960976888c5b34594e3854b60b45f7f8c/Mathlib/NumberTheory/Transcendental/Lindemann/AlgebraicPart.lean",
+    "upstream_sha256": "11a416c5b09fcf12602ebdbc26a4b3d7a5807bb60944c7d89866a67f5d5f4d05"
+  },
+  {
+    "module": "Papers.LWEval",
+    "origin": "https://github.com/leanprover-community/mathlib4/blob/5c8ad56960976888c5b34594e3854b60b45f7f8c/Mathlib/RingTheory/MvPolynomial/Symmetric/Eval.lean",
+    "upstream_sha256": "802875d937c674300bc4ec67ae5349e434441f6283b144c28d4a44c1fb7d48cb"
+  },
+  {
+    "module": "Papers.LWBasic",
+    "origin": "https://github.com/leanprover-community/mathlib4/blob/5c8ad56960976888c5b34594e3854b60b45f7f8c/Mathlib/NumberTheory/Transcendental/Lindemann/Basic.lean",
+    "upstream_sha256": "17c7318f3f98a8af646fbd5dc9616f894e3f9e7d5fb671c94ca4ba6ad0390f44"
+  },
+  {
+    "module": "Papers.GSAnalyticPart",
+    "origin": "https://github.com/mkaratarakis/mathlib4/blob/9710b82b966813f7664819bc5d25b82d209a05e7/Mathlib/NumberTheory/Transcendental/GelfondSchneider/AnalyticPart.lean",
+    "upstream_sha256": "be25895ae3283a30e65cfab59d7938b976cadaa3e1e07b013950cafdf3f55b5b"
+  },
+  {
+    "module": "Papers.GSMainAlg",
+    "origin": "https://github.com/mkaratarakis/mathlib4/blob/9710b82b966813f7664819bc5d25b82d209a05e7/Mathlib/NumberTheory/Transcendental/GelfondSchneider/MainAlg.lean",
+    "upstream_sha256": "8abc5b038ac14cdfbd07bd62292cd8055ad2de10cd4c6401125e4957085eacb4"
+  },
+  {
+    "module": "Papers.GSMainAlgSetup",
+    "origin": "https://github.com/mkaratarakis/mathlib4/blob/9710b82b966813f7664819bc5d25b82d209a05e7/Mathlib/NumberTheory/Transcendental/GelfondSchneider/MainAlgSetup.lean",
+    "upstream_sha256": "cc48fad131262fc4fdcddffb18c1b040b4fb3100ab58df0def51006e23a48a13"
+  },
+  {
+    "module": "Papers.GSMainAnalytic",
+    "origin": "https://github.com/mkaratarakis/mathlib4/blob/9710b82b966813f7664819bc5d25b82d209a05e7/Mathlib/NumberTheory/Transcendental/GelfondSchneider/MainAnalytic.lean",
+    "upstream_sha256": "2196e6fbb479ca04cd6da27e8e93f6703e9be3df2d4f188a137af51e0f59c578"
+  },
+  {
+    "module": "Papers.GSMainAnalyticBounds",
+    "origin": "https://github.com/mkaratarakis/mathlib4/blob/9710b82b966813f7664819bc5d25b82d209a05e7/Mathlib/NumberTheory/Transcendental/GelfondSchneider/MainAnalyticBounds.lean",
+    "upstream_sha256": "4bdc9f68ce731de405f3388e3828d7957cc5ef2f2a22e3a65f3b8a107686be4c"
+  },
+  {
+    "module": "Papers.GSMainBounds",
+    "origin": "https://github.com/mkaratarakis/mathlib4/blob/9710b82b966813f7664819bc5d25b82d209a05e7/Mathlib/NumberTheory/Transcendental/GelfondSchneider/MainBounds.lean",
+    "upstream_sha256": "cb7f46a83d00228ff846922f4ff150f7c48fd08561ae1f36f9f1d84cf08a0f32"
+  },
+  {
+    "module": "Papers.GSMainHol",
+    "origin": "https://github.com/mkaratarakis/mathlib4/blob/9710b82b966813f7664819bc5d25b82d209a05e7/Mathlib/NumberTheory/Transcendental/GelfondSchneider/MainHol.lean",
+    "upstream_sha256": "b5404662254cd3dd2c692ef0200b8515d272c23083bbe9ff6705068f0ea648ac"
+  },
+  {
+    "module": "Papers.GSMainOrder",
+    "origin": "https://github.com/mkaratarakis/mathlib4/blob/9710b82b966813f7664819bc5d25b82d209a05e7/Mathlib/NumberTheory/Transcendental/GelfondSchneider/MainOrder.lean",
+    "upstream_sha256": "2ac67cbf8e715710c918503b370a5368796784c2c78feaea4ad5fbf33d6121c6"
+  },
+  {
+    "module": "Papers.GSMainPostAnalytic",
+    "origin": "https://github.com/mkaratarakis/mathlib4/blob/9710b82b966813f7664819bc5d25b82d209a05e7/Mathlib/NumberTheory/Transcendental/GelfondSchneider/MainPostAnalytic.lean",
+    "upstream_sha256": "6378f06aa677c818c9bb6cf4839cd28c354f88719cef0306a9ba1467226998b1"
+  },
+  {
+    "module": "Papers.GSStatement",
+    "origin": "https://github.com/mkaratarakis/mathlib4/blob/9710b82b966813f7664819bc5d25b82d209a05e7/Mathlib/NumberTheory/Transcendental/GelfondSchneider/statement.lean",
+    "upstream_sha256": "8e2077e7e6b4832b0cc589c24f33cb4821be0eca4d1dc8958089cd866564f9ad"
+  },
+  {
+    "module": "Papers.LWActions",
+    "origin": "https://github.com/leanprover-community/mathlib4/blob/5c8ad56960976888c5b34594e3854b60b45f7f8c/Mathlib/Algebra/MonoidAlgebra/Basic.lean",
+    "upstream_sha256": "8506f5e144f0c564203d6b28f8a59aed980145c74f42b0e9c26fb2432c125036"
+  },
+  {
+    "module": "Papers.LWQuotient",
+    "origin": "https://github.com/leanprover-community/mathlib4/blob/5c8ad56960976888c5b34594e3854b60b45f7f8c/Mathlib/Data/Finsupp/Quotient.lean",
+    "upstream_sha256": "818942b5d25da74572bbba483210bc6233f4001b94154dcd803ec4ace41c9a14"
+  },
+  {
+    "module": "Papers.LWNormalize",
+    "origin": "https://github.com/leanprover-community/mathlib4/blob/5c8ad56960976888c5b34594e3854b60b45f7f8c/Mathlib/RingTheory/Localization/Integral.lean",
+    "upstream_sha256": "58fb0b8076a11d7a80162181860027a787b300b2c1fdca74e91e173f3c191189"
+  }
+]

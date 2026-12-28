@@ -1,0 +1,300 @@
+[
+  {
+    "label": "t:fixed",
+    "title": "常步长的精确最坏比率",
+    "status": "proved",
+    "refs": [
+      "PL01.Family.worst_case",
+      "PL01.Family.global_sharp",
+      "PL01.Family.exact_rate",
+      "PL01.Family.factor_low",
+      "PL01.Family.factor_crit",
+      "PL01.Family.factor_high",
+      "PL01.Family.critical_zero_pos",
+      "PL01.Family.critical_mono",
+      "PL01.Family.lowD_mono",
+      "PL01.Family.boundary_eq",
+      "PL01.Family.boundary_lt",
+      "PL01.Family.lowSolve_spec",
+      "PL01.Family.critSolve_spec",
+      "PL01.Family.Search.five"
+    ],
+    "scope": "任意实步长和有限轮数。上界对实 Hilbert 空间成立，平面上的同一实例对所有轮数取等。分段函数通过 rate 的定义、两个逆函数的规格和严格单调性给出。已核准 p=1/2、ℓ=−1、h=4/3 的五轮最坏值小数开区间。",
+    "missing": ""
+  },
+  {
+    "label": "t:best",
+    "title": "二次基准、凸性与唯一最优步长",
+    "status": "proved",
+    "refs": [
+      "PL01.Family.Bend.compare",
+      "PL01.Family.Bend.exact_base",
+      "PL01.Family.Bend.global_convex",
+      "PL01.Family.Bend.strict_arc",
+      "PL01.Family.Bend.rate_strict",
+      "PL01.Family.star_characterization",
+      "PL01.Family.star_interval",
+      "PL01.Family.star_root",
+      "PL01.Family.optimal_N",
+      "PL01.Family.optimum_interior",
+      "PL01.Family.endpoint_values",
+      "PL01.Family.Search.origin_range",
+      "PL01.Family.Search.phase_low",
+      "PL01.Family.Search.phase_high",
+      "PL01.Family.Search.table"
+    ],
+    "scope": "振幅取 rate 的非负平方根。严格差距区间、全局凸性、弧段严格凸性、比率的严格凸性，以及两个端点类型的闭式最优值分别验证。第 2 节表中 14 个数字均按八位小数的舍入误差核准。",
+    "missing": ""
+  },
+  {
+    "label": "l:flow",
+    "title": "同一路径给出一族二次上界",
+    "status": "proved",
+    "refs": [
+      "PL01.Family.common_path",
+      "PL01.Family.translate_error"
+    ],
+    "scope": "在起点移到原点、初始权重归一化后得到原式。对每个固定球，证明给出统一的显式误差上界。路径速度连续。",
+    "missing": ""
+  },
+  {
+    "label": "p:compare",
+    "title": "停止条件推出单步比较界",
+    "status": "proved",
+    "refs": [
+      "PL01.Family.FreeArc.integral",
+      "PL01.Family.FreeArc.coord",
+      "PL01.Family.FreeArc.cvx",
+      "PL01.Family.FreeArc.compare",
+      "PL01.Family.Pattern.step_bound"
+    ],
+    "scope": "从切向量的区间积分与停止向量等式推出坐标证书，分别处理零曲率和非零曲率。用于比较的平面与被比较的模型可在不同空间。",
+    "missing": ""
+  },
+  {
+    "label": "l:cone",
+    "title": "转角余弦下界",
+    "status": "proved",
+    "refs": [
+      "PL01.Family.Pattern.cosine",
+      "PL01.Family.Pattern.sector_cos"
+    ],
+    "scope": "cone 在正 m 时正是原式右端，证明还覆盖扇区内任意两条切向量。",
+    "missing": ""
+  },
+  {
+    "label": "l:planes",
+    "title": "曲线及顶点处的支撑",
+    "status": "proved",
+    "refs": [
+      "PL01.Family.Pattern.supported",
+      "PL01.Family.Pattern.lifted_curve",
+      "PL01.Family.Pattern.lifted_vertex",
+      "PL01.Family.Trace.least_raw"
+    ],
+    "scope": "提升空间采用闭凸包。曲线上每个纤维有指定的最低能量，顶点使用与弱凸次梯度等价的支撑不等式。",
+    "missing": ""
+  },
+  {
+    "label": "l:earliest",
+    "title": "最早接触点与 PL 下界",
+    "status": "proved",
+    "refs": [
+      "PL01.Family.Trace.support_pl",
+      "PL01.Family.Trace.objective_pl",
+      "PL01.Family.residual",
+      "PL01.Family.Ties.identify"
+    ],
+    "scope": "对闭凸包内的任意支撑点证明能量下界。另对正 m 的截断曲线证明取等时接触点和切向量的位置。",
+    "missing": ""
+  },
+  {
+    "label": "p:one",
+    "title": "实直线的精确界与平面的严格差距",
+    "status": "proved",
+    "refs": [
+      "PL01.Family.line_family",
+      "PL01.Family.Bend.compare",
+      "PL01.Family.global_sharp"
+    ],
+    "scope": "本节限定 0<h<2。实直线结论形式化到所有正步长。结合严格差距区间和平面取等实例，得到最小维数的判定。",
+    "missing": ""
+  },
+  {
+    "label": "t:regular",
+    "title": "有限步取等时的不可微性",
+    "status": "proved",
+    "refs": [
+      "PL01.Family.irregular",
+      "PL01.Family.irregular_orbit"
+    ],
+    "scope": "严格差距区间内，若正初值取等，则每个非末端点的梯度均不具有 Fréchet 导数。",
+    "missing": ""
+  },
+  {
+    "label": "t:analytic",
+    "title": "实解析与光滑子类的上确界",
+    "status": "proved",
+    "refs": [
+      "PL01.Family.Gauss.preservation",
+      "PL01.Family.Gauss.approximate",
+      "PL01.Family.Gauss.analytic_sup",
+      "PL01.Family.Gauss.smooth_sup",
+      "PL01.Family.Gauss.analytic_excluded",
+      "PL01.Family.Gauss.smooth_excluded"
+    ],
+    "scope": "平面、唯一极小点、逐个固定有限轮数。使用高斯平滑，重新减去极小值，控制 PL 和下曲率。严格差距区间中排除解析及至少二阶连续可微函数取等。",
+    "missing": ""
+  },
+  {
+    "label": "l:local",
+    "title": "截断模型的局部强凸性",
+    "status": "proved",
+    "refs": [
+      "PL01.Family.Tail.both",
+      "PL01.Family.Tail.strong_local",
+      "PL01.Family.Tail.local_quadratic",
+      "PL01.Family.Tail.basin"
+    ],
+    "scope": "验证极小点两侧的二次界，并给出同一邻域内任意两点之间的强凸不等式。",
+    "missing": ""
+  },
+  {
+    "label": "t:limit",
+    "title": "极限点、渐近比率及其锐性",
+    "status": "proved",
+    "refs": [
+      "PL01.orbit_limit",
+      "PL01.Family.terminal_rate",
+      "PL01.Family.terminal_quadratic",
+      "PL01.Family.terminal_irregular"
+    ],
+    "scope": "0<h<2 时给出轨道收敛、极限处梯度可微时的最终上界，以及逐步取等导致的不可微性。平面标量二次函数展示锐性。",
+    "missing": ""
+  },
+  {
+    "label": "t:rigid",
+    "title": "临界分支的取等刚性",
+    "status": "proved",
+    "refs": [
+      "PL01.Family.Peak.gradient_energy",
+      "PL01.Family.Peak.next_energy",
+      "PL01.Family.Peak.angle",
+      "PL01.Family.Peak.rigidity",
+      "PL01.Family.peak_chain",
+      "PL01.Family.on_plane",
+      "PL01.Family.zig_cos"
+    ],
+    "scope": "对正临界参数验证相邻梯度的能量及夹角、两步后的梯度向量恒等式、整个取等轨道的仿射维数至多为二。最优参数时夹角余弦为零。",
+    "missing": ""
+  },
+  {
+    "label": "l:sharing",
+    "title": "有限测试点共享同一二次上界",
+    "status": "proved",
+    "refs": [
+      "PL01.Family.simultaneous_finite",
+      "PL01.Family.Pattern.share_finite"
+    ],
+    "scope": "各测试点使用同一个中心。误差可任意小，无需假定当前点取等。",
+    "missing": ""
+  },
+  {
+    "label": "t:line",
+    "title": "全局精确线搜索和并列规则",
+    "status": "proved",
+    "refs": [
+      "PL01.Family.global_saddle",
+      "PL01.Family.line_one",
+      "PL01.Family.Remote.plane_run",
+      "PL01.Family.Remote.smooth_line",
+      "PL01.Family.Ties.farther",
+      "PL01.Family.exact_line",
+      "PL01.Family.selection",
+      "PL01.Family.chosen_iff",
+      "PL01.Family.Param.general_blocks",
+      "PL01.Family.general_line_supremum",
+      "PL01.Family.Search.arbitrary_attainment",
+      "PL01.Family.Search.all_rules",
+      "PL01.Family.Search.finite_iff",
+      "PL01.Family.Search.one_step",
+      "PL01.Family.Search.criterion"
+    ],
+    "scope": "分别核查平面鞍点、唯一搜索、四维 C∞ 逼近、恰好两点等高且取较远点、最短步长与唯一点的充要条件。较远点的构造先延拓有界提升的闭凸包，再以两侧二次界拼接，证明整条实线上其余参数均严格较差。补充显式的有限步搜索模型。任意并列选择对应最大值，另两种规则有相同上确界。一轮时都能取到。对 N≥2 在仅要求前 N 轮唯一的模型中证明同样的取等充要条件。",
+    "missing": ""
+  },
+  {
+    "label": "t:compact",
+    "title": "有限或可数次观测的紧性",
+    "status": "proved",
+    "refs": [
+      "PL01.Family.Ultra.compact_range",
+      "PL01.Family.Ultra.compact_observations",
+      "PL01.Family.Ultra.Point.attain"
+    ],
+    "scope": "在归一化实 Hilbert 模型上，对由固定梯度表达式给出的值和内积进行联合观测。指标集可数。",
+    "missing": ""
+  },
+  {
+    "label": "l:common",
+    "title": "极大化模型给出共同导数",
+    "status": "proved",
+    "refs": [
+      "PL01.Family.Ultra.Point.common_derivative",
+      "PL01.Family.Ultra.Point.variation",
+      "PL01.Family.Ultra.Point.uniform_slope"
+    ],
+    "scope": "固定测量表达式，假设所有取等模型的方向导数相同。验证最坏值函数在零点的双侧导数。",
+    "missing": ""
+  },
+  {
+    "label": "t:schedule",
+    "title": "任意有限实步长序列的乘法判据",
+    "status": "proved",
+    "refs": [
+      "PL01.Family.Schedule.schedule_result",
+      "PL01.Family.Schedule.product_iff",
+      "PL01.Family.Schedule.short_sharp",
+      "PL01.Family.Schedule.strict"
+    ],
+    "scope": "对非零项直接给出三种全局情形和其余情形的严格改进。全短步构造用 Fin (N+2) 上的欧氏空间。",
+    "missing": ""
+  },
+  {
+    "label": "t:derivative",
+    "title": "最终梯度修正的一阶变分",
+    "status": "proved",
+    "refs": [
+      "PL01.Family.Ultra.Critical.corrected_point",
+      "PL01.Family.Ultra.Critical.overlap_formula",
+      "PL01.Family.Ultra.Critical.first_variation"
+    ],
+    "scope": "任意有限长度、正临界参数和实系数。证明终点表达式、取到最大值、零点值和包含奇偶项的导数公式。",
+    "missing": ""
+  },
+  {
+    "label": "c:gain",
+    "title": "两步重启动量严格改进",
+    "status": "proved",
+    "refs": [
+      "PL01.Family.restart_gain",
+      "PL01.Family.PairBound.repeat",
+      "PL01.Family.PairBound.odd",
+      "PL01.Family.compare_constant"
+    ],
+    "scope": "同一小正参数可用于任意轮数。偶数与奇数长度分别给出上界，并同所有固定步长的最坏值比较。",
+    "missing": ""
+  },
+  {
+    "label": "p:matrix",
+    "title": "两步法的半正定矩阵证书",
+    "status": "proved",
+    "refs": [
+      "PL01.Family.Triple.full_psd",
+      "PL01.Family.matrix_bound",
+      "PL01.Family.matrix_critical"
+    ],
+    "scope": "两个开放临界参数，第一查询位移可任取实数。三阶矩阵允许奇异，经过有限维子空间论证后适用于任意实 Hilbert 空间。",
+    "missing": ""
+  }
+]

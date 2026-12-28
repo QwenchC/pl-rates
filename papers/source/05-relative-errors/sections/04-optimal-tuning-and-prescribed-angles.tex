@@ -1,0 +1,79 @@
+\section{Optimal tuning and prescribed angles}\label{sec:best}
+We now convert a single extremal trajectory into a certificate of optimality against all alternative step lengths.
+
+\begin{lem}\label{lem:terminal}
+For every step in the strict interval there is a one-step extremizer with the same gradients and values as \eqref{eq:energyno}, and with a global lower quadratic support of curvature $p$ at $x_1$.
+\end{lem}
+\begin{proof}
+In the exact-gradient construction stop at the last joint of the first step and attach a straight segment to height zero along the terminal tangent. For clarity we use the restored coordinates of Section~\ref{sec:arc}. At the joint let $Z_1$ be the center, $w_1$ the weight, and $E_1=w_1^2/(2a)$. A previous generating point $Z$ at backward arclength $s$ has
+\[
+ E(Z)-E_1=w_1s+as^2/2,\quad \norm{Z-Z_1}\le s,\quad
+ \ip{N}{Z-Z_1}\ge0 .
+\]
+As $G_1=-w_1(T+zN)$ this gives
+$E(Z)\ge E_1+\ip{G_1}{Z-Z_1}+a\norm{Z-Z_1}^2/2$.
+Equality holds on the new straight tail. Adding the lift makes the right side convex, so the support survives the hull. Taking the envelope gives the stated support with curvature $a/(1+a)=p$. The PL verification for this truncated curve is the same as for a finite sequence of arcs in \cite[Sections 6 and 7]{Core}. Equivalently one can truncate before applying \eqref{eq:lower}, which transforms curvature $p'$ into $p$.
+\end{proof}
+
+\begin{thm}\label{thm:best}
+For $0\le e<1$ the best constant step $H$ is unique at every positive horizon. For interior parameters, solve along \eqref{eq:match} for the unique $z>0$ with
+\begin{equation}\label{eq:cos}
+ \cos\theta=e,\qquad H=h_e(z),\qquad Q=r(H,e)^2=\rho^2 .
+\end{equation}
+For $\ell=0$ put $\sigma=\sqrt{1-e^2}$. The solution simplifies to
+\begin{equation}\label{eq:convex}
+ \arctan z+a z=\tfrac12\arccos e,\qquad
+ \sqrt Q=e+\sigma z,\qquad H=1-\frac{ez}{\sigma}+\frac{\sin(2az)}{2a\sigma}.
+\end{equation}
+For endpoint parameters $H=H_{\rm sc}$ and $\sqrt Q=B(H_{\rm sc},e)$. In all cases the maximum relative gap after exact line search along the reading is $Q$ in one step, even if the line minimizer must be unique.
+\end{thm}
+\begin{proof}
+For interior parameters let $k=1+md$ and $\sigma=\sqrt{1-e^2}$. At $z=0$, $k\cos\alpha=\rho-mP_c=nP_c+he$. This includes $m=0$. Since $k>0$ by the transformed critical equations and $h-k=nd>0$, $\cos\theta>e$. As $z$ increases to infinity, $\cos\theta\to-1$. At any crossing, take the one-step model of Lemma~\ref{lem:terminal}, and write $V=G_0-eG_1/r$. We have $V\perp G_1$, $\norm V^2=\sigma^2\norm{G_0}^2$. Thus for every real $t$,
+\begin{equation}\label{eq:saddle}
+ r(t,e)^2\ge F(x_0-tV)/F(x_0)\ge Q+p\eta(1-e^2)(t-H)^2.
+\end{equation}
+This proves uniqueness of $H$ and, by injectivity, of the crossing. Testing the step $H$ gives the line-search upper bound.
+
+When $m=0$ we have $\alpha=\arctan v$. Write $\phi=\theta-2\arctan z$. At the crossing $\rho=e+\sigma z$, $2aI/M=\sigma\sin\phi$, $2aX/M=\phi-e\sin\phi$. Substitution in \eqref{eq:match} gives $\phi=2az$ and \eqref{eq:convex}.
+
+At the endpoints use $\operatorname{diag}(p,1)$ with the two initial gradient components having squares $(1+e)/2,(1-e)/2$. Multiply them by $1-e,1+e$ to form the reading. At $H_{\rm sc}$ the true gradient components are multiplied by $B,-B$, so the new gradient is orthogonal to the reading. The quadratic is strongly convex and this works at all steps. For $p=1,e=0$ the first update reaches the minimizer.
+\end{proof}
+
+\subsection{Two independent displacement parameters}
+Write $T_0(h,w)$ for the largest ratio with
+$\norm{y-x+hg(x)}\le w\norm{g(x)}$, $w\ge0$.
+For $h>0$ this equals $r(h,w/h)^2$. For $h\le0$ it is $(1-h+w)^2$. For the strict interval take the model of Lemma~\ref{lem:terminal} and write $C=\cos\theta$. Testing a new displacement $-h'G_0+w'G_1/r$ gives
+\begin{align}
+ T_0(h',w')\ &\ge T_0(h,w)+2\eta r(\Delta w-C\Delta h)\nonumber\\
+ &\hspace{9mm}+p\eta(\Delta h^2+\Delta w^2-2C\Delta h\Delta w).
+ \label{eq:joint}
+\end{align}
+The exterior regions have analogous quadratic supports. Use $(\eta,C)=(p,1)$ on the contracting low branch and $(1,-1)$ on the high branch. For the remaining unit quadratic region choose the sign according to $1-h$. At a tie either supporting model suffices.
+
+Since the supports are global and convex, $T_0$ is jointly convex. For fixed $e<1$, on the positive axis the ratio is strongly convex with modulus at least $2p^2(1-e)^2$. The negative axis has the same property and the one-sided slopes at zero are ordered. At interior parameters, on the open branches the coefficients in \eqref{eq:joint} are continuous by strict bracketing. At the joining steps the limits coincide. At $h=1$ the angle tends to zero, and at the high boundary $z\to\infty$ and $C\to-1$. Applying the support both ways therefore gives
+\[
+ \frac{\dd}{\dd h} r(h,e)^2=2\eta r(e-C)\quad(h>0),\qquad
+ \frac{\dd}{\dd e}\sqrt{Q(e)}=\eta_\star H .
+\]
+In the second formula $\eta_\star$ refers to the optimal step. To justify it, use $\partial_w T_0=2\eta r$ and test each of the two nearby optimal steps at the other error level. The optimizers converge by uniqueness and continuity. At zero error the derivative is taken from the right.
+
+\subsection{A prescribed transverse component}
+Fix real $\xi$ and nonnegative $\delta$. Consider the steps
+\[
+ y=x-\xi g(x)+\delta\norm{g(x)}u,\qquad \norm u=1,\qquad u\perp g(x).
+\]
+The orthogonal direction can be chosen separately at each step.
+\begin{prop}\label{prop:angular}
+The largest possible ratio after $N$ steps is $D^N$ where
+\[
+ D=\min_{h\in\R} T_0\big(h,\sqrt{(h-\xi)^2+\delta^2}\big).
+\]
+It is attained on the plane, also when $\delta$ only bounds the transverse length in gradient units.
+\end{prop}
+\begin{proof}
+Each enclosing ball gives an upper bound. If $\delta=0$ use $h=\xi$. If $(1-\xi)^2+\delta^2\ge1$ or $p=1$, take $h=1$ and the unit quadratic. Otherwise let $w(h)=\sqrt{(h-\xi)^2+\delta^2}$. Then $w(h)<h$ for $h\ge1$.
+
+For interior parameters, as $h$ increases from one to a sufficiently large value the coefficient $C$ at $(h,w(h))$ varies continuously from 1 to $-1$. Thus an intermediate step has $C=(h-\xi)/w(h)$. At this contact the displacements $-hG_i+w(h)G_{i+1}/r$ have precisely the prescribed components. For strong convexity choose the unique solution of $(1+p)h+(1-p)w(h)=2$. It is greater than one. Set $C=(h-\xi)/w(h)$ and use $\operatorname{diag}(p,1)$ with initial gradient component squares $(1+C)/2,(1-C)/2$. The two components scale by $r,-r$ at the contact. In both cases this gives equality for all horizons.
+\end{proof}
+
+For unit directions $d_i$ with $\ip{d_i}{G_i}\ge s\norm{G_i}$, $0<s\le1$, the step $-t\norm{G_i}d_i$ with $t>0$ has the same worst case as the prescribed pair $(ts,t\sqrt{1-s^2})$. Indeed the enclosing ball in the proof has nonnegative central step and includes every smaller angle. Its unique optimal length is $t=Hs$ with $e=\sqrt{1-s^2}$. The optimal reading has norm $s\norm{G_0}$ and direction cosine $s$, so \eqref{eq:saddle} proves strictness for every other length. Alternatively, if the error is measured by $\norm{V-g}\le e\norm V$ with $e<1$, completing the square reduces this model to \eqref{eq:model} with step $h/(1-e^2)$.

@@ -1,0 +1,102 @@
+\section{A scalar parametrization}\label{sec:scalar}
+
+Assume $\ell<p<1$. Set
+\[
+ H=1-p,\qquad J=p-\ell,\qquad k=\sqrt{J/H}.
+\]
+For $0<z<1$ put $q=z^2$. Define $\omega_\theta=1-\theta^2$, $\nu_\theta=1-\ell\theta^2$, $n_\theta=\sqrt{\omega_\theta\nu_\theta}$ and $r_\theta=\omega_\theta/\nu_\theta$.
+Without a subscript, $\omega,\nu$ refer to $\theta=z$ in this section.
+Take the transfer of the linear system
+\begin{equation}\label{eq:linear}
+ S'=\frac{\theta S}{\omega_\theta}+\frac{V}{\nu_\theta},
+ \qquad V'=\frac{pS}{\omega_\theta}+\frac{\ell\theta V}{\nu_\theta},
+ \qquad
+ \binom{S_+}{V_+}=
+ \begin{pmatrix}A&zG\\pzB&A\end{pmatrix}\binom{S_-}{V_-},
+\end{equation}
+from $-z$ to $z$. The diagonal entries agree by reflection with a sign change of the second coordinate. The determinant is 1 by the odd trace. In particular
+$A^2=1+pqGB$. The variables $\sqrt{\omega_\theta}S,\sqrt{\nu_\theta}V$ satisfy a cooperative system with zero diagonal. Thus $A,G,B>0$, and they extend continuously to $(1,2,2)$ at $z=0$.
+
+Let $z_c$ be the unique zero of $\delta=1+q-\Delta qG$ and put $q_c=z_c^2$. We use $0<z\le z_c$. The join is at $\beta_c=(1+\ell q_c)/(1+q_c)$.
+
+\begin{description}[style=nextline,leftmargin=0pt,labelwidth=0pt,labelsep=0pt]
+\item[\color{jade}Radial branch \quad $\beta_-\le\beta\le\beta_c$]
+Let $h_0\ge0$ solve
+\begin{equation}\label{eq:rad}
+ \Delta p B h_0^2+(2\Delta A-1-\ell)h_0=\delta .
+\end{equation}
+At $z_c$ use $h_0=0$. Compute
+\[
+ d=\frac{\Delta}{(1+\ell)h_0+1+q},\quad
+ \beta=1-d(h_0+q),\quad D=\frac{1}{A+pB h_0},
+ \quad m=1,\quad \alpha=d h_0.
+\]
+Here $h_0$ is a scalar separate from the regularizer $h$.
+\item[\color{jade}Straight branch \quad $\beta_c\le\beta\le\beta_+$]
+Solve $1/o-o=\Delta(1-q)G$ for the positive root $o$. Compute
+\begin{equation}\label{eq:straight}
+ \beta=\frac{1+\ell o}{1+o},\qquad
+ D=\frac{1}{A+p(1/b-qG)},\quad m=q/o,\quad\alpha=0,\quad d=b.
+\end{equation}
+\end{description}
+In either formula $z$ is selected by the equation for $\beta$. The name refers to what follows the same type of contact arc. Below, $o=q/m$ also on the radial branch. The single $z=0$ endpoint of each formula is interpreted by continuity.
+
+\begin{prop}[Unique root and optimal step]\label{prop:mon}
+$\beta$ increases strictly with $z$ on the radial branch and decreases strictly with $z$ on the straight branch. In order of increasing $\beta$, the quantity
+\begin{equation}\label{eq:Y}
+ Y=\frac{z}{mk}
+\end{equation}
+increases continuously from 0 to infinity. The unique optimal constant step is the one with $Y=1$. Thus take $z=k$ on the radial branch if $k\le z_c$, and otherwise solve $o=kz$ on the straight branch. For Theorem~\ref{th:main}(i) the optimum is $\beta=(1+p)/2$, and for item (ii) it is $\beta_+$.
+\end{prop}
+
+\subsection{Transfer comparisons}
+We prove all the monotonicity claims here, leaving the optimality calculation for Section~\ref{sec:opt}. Differentiating both endpoints in \eqref{eq:linear} gives
+\begin{equation}\label{eq:transder}
+ A'=pz(G/\omega+B/\nu),\quad
+ (zG)'=\frac{2A}{\nu}+\frac{q\Delta G}{\omega\nu},\quad
+ (zB)'=\frac{2A}{\omega}-\frac{q\Delta B}{\omega\nu}.
+\end{equation}
+Consequently $qG/(1+q)$ is strictly increasing. It diverges as $z\uparrow1$. For $\ell\ge0$ compare with $p=\ell$, where $V-\ell\theta S$ stays constant and
+\begin{equation}\label{eq:matmin}
+ G_0=\frac{2\Gamma_0}{n_z},\quad A_0=1+\ell q G_0,\quad
+ B_0=1+A_0,\qquad \Gamma_0=\int_0^1\sqrt{r_{zt}}\,\dd t.
+\end{equation}
+These formulas follow by integrating $(n_\theta S)'=(V-\ell\theta S)\sqrt{r_\theta}$. At $p=\ell=0$ use $B_0=2$ by continuity.
+For $\ell\le0$ compare with $p=0$, obtaining
+\[
+ G\ \ge\ \sqrt{\nu/\omega}\int_{-1}^1
+ \frac{\sqrt{1-qt^2}}{(1-\ell qt^2)^{3/2}}\,\dd t
+ \ \ge\ \frac{4}{3\nu\sqrt\omega}.
+\]
+All transfer comparisons use nonnegative initial data and the cooperative system above. At $p=1$, $S-\theta V$ is constant. Similarly
+\begin{equation}\label{eq:matmax}
+ B_1=\frac{2\Lambda_0}{n_z},\quad A_1=1+qB_1,\quad G_1=1+A_1,
+ \qquad \Lambda_0=\int_0^1 1/\sqrt{r_{zt}}\,\dd t .
+\end{equation}
+As $p$ increases, $A/G$ increases and $B/A$ decreases. For the first comparison use the second column and the scalar equation for $S/V$ with initial value 0, whose right side decreases with $p$. For the second use the first column and $V/(pS)$ with initial value 0. This equation has a continuous limit at $p=0$ and a quadratic term $-p(V/(pS))^2/\nu_\theta$.
+
+We will need the strict signs
+\begin{equation}\label{eq:uvw}
+ U=G(1-\ell q^2)-2A\omega>0,\quad
+ V_0=2A\nu-B(1-\ell q^2)>0,\quad T=G\nu-B\omega>0.
+\end{equation}
+Indeed $A/G\le A_1/(1+A_1)\le(1+q)/2$ since $\Lambda_0\sqrt{r_z}\le1$. If $\ell\ge0$, $B/A\le1+1/A_0\le2/(1+\ell q)$ using $G_0\ge2/\nu$. When $\ell=0$ strict decrease for $p>0$ gives strictness. For $\ell<0$, at $p=0$ the value of $B$ is $\sqrt{\omega/\nu}\int_{-1}^1\sqrt{1-\ell qt^2}(1-qt^2)^{-3/2}\,\dd t\le2$. This proves the first two signs. Combining their inequalities gives the third.
+
+\subsection{Inverting the branches}
+On the straight branch $w=\Delta\omega G=1/o-o$ has $zw'=-\Delta U/\nu<0$. Thus $o$ increases and $\beta$ decreases. Also $q\le o<1$. Since $V-\ell\theta S$ is increasing for the second column, $A\ge1+\ell qG$. With $\Delta qG\le1+q$ this gives $2A>q(1+\ell)G/(1+q)$. Inserting this last inequality in $zw'$ yields
+\[
+ -zw'<\frac{w(1+q^2)}{1-q^2}\le\sqrt{4+w^2}.
+\]
+The second inequality uses $w\le(1-q^2)/q$. It follows that $o/z$ decreases. At the join $o=q_c$.
+
+On the radial branch the root is positive until the join. There $2\Delta A-1-\ell>0$, by $A\ge1$ for $\ell\le0$ and $A\ge1+\ell qG$ otherwise. To see monotonicity, regard $d=(b-\ell a)/\nu$, $h_0=(a-qb)/(b-\ell a)$ as functions of $z,\beta$. Equation \eqref{eq:rad} becomes
+\[
+ \sS=d[pBh_0^2+2Ah_0+qG]=1.
+\]
+At its positive root $\sS_\beta<0$ since $\del_\beta h_0<0$ and the cleared quadratic has positive derivative there. Direct substitution from \eqref{eq:transder}, with $\beta$ fixed, gives
+\[
+ z\omega\nu\, \sS_z/d=p h_0^2 V_0+2p h_0 q T+q U>0.
+\]
+Thus $\beta$ increases and at the join agrees with \eqref{eq:straight}. The two amplitudes also agree, since $q_c G=1/b$ there.
+
+At $z=0$ the straight branch has $1/o-o=2\Delta$, giving $(2\beta-1)b=a$ and $D=b/(b+p)$. On the radial branch $a=h_0d$, $d=b-\ell a$ and $2ph_0^2+(2\Delta-1-\ell)h_0/\Delta=1/\Delta$. Equivalently $(2\beta-1)(b-\ell a)=2pa^2$ and $D=a/\beta$. The positive solution has $a<1/2$ and $a<b$ since $p>\ell$. This proves all branch and range assertions apart from optimality.

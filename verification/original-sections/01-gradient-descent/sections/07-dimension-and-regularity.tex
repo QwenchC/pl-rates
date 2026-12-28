@@ -1,0 +1,133 @@
+\section{Dimension and regularity}\label{s:regularity}
+In this section take $0<h<2$ and set $B_0=\max\{1-ph,h-1\}$. It is useful to distinguish three questions. How many dimensions are necessary for a gap above $B_0^2$? How regular can an extremizer be? What happens along a single infinite trajectory?
+
+\subsection{One dimension}
+\begin{prop}\label{p:one}
+On the real line the exact worst ratio is $B_0^{2N}$. Two is the least real dimension in which a strict gap can occur.
+\end{prop}
+\begin{proof}
+Write $g=f'(x)$ with $f(x)>0$. If $f'(x-tg)=0$ somewhere on $[0,h]$, PL gives $f(x-tg)=0$ and Lipschitz continuity of $f'$ gives $t\ge1$. Hence $2f(x-hg)\le(h-t)^2g^2\le2(h-1)^2 f(x)$. Otherwise $f'$ retains its sign along the segment and the objective stays positive. Applying PL at the two arguments yields
+\[
+ \frac{\dd}{\dd t}\sqrt{f(x-tg)}
+ =-\frac{|f'(x-tg)|\,|g|}{2\sqrt{f(x-tg)}}\le-p\sqrt{f(x)} .
+\]
+Integration proves the bound. Quadratic objectives of curvature $p$ or $1$ give equality. Section~\ref{s:construction} proves the dimension claim.
+\end{proof}
+
+\subsection{An obstruction at a single point}
+\begin{thm}\label{t:regular}
+In the main case, let $1<h<h_1$ and $f(x)>0$. Equality in the sharp one-step bound implies that the gradient has no Fr\'echet derivative at $x$. In case of equality at $N$ steps this failure occurs at $x_0,\ldots,x_{N-1}$.
+\end{thm}
+\begin{proof}
+Write $d=h-1$ and $R=\amp(h)$. Since $R>d>0$, we have $E>0$ and can normalize as in \eqref{e:scaling}. Write $x=g$, $y=-dg$, $g_+=\nabla f(y)$. In \eqref{e:cap} at $s=S$ take $u=y+(g_++Y(S)-y)/2$. Comparing with the lower smoothness estimate of curvature $-1$ at $y$ gives
+\[
+ 2f(y)+\hh\norm{g_++Y(S)-y}^2
+ \le R^2/a+\norm{y-Y(S)}^2+O(\varepsilon).
+\]
+The right side has upper limit at most $2f(y)$ by Proposition~\ref{p:compare} and equality. Therefore
+\begin{equation}\label{e:end}
+ Y(S)\longrightarrow Y_*=y-g_+,\qquad \norm{g_+}=RG .
+\end{equation}
+If $\Delta>0$, we must have $GP+\Delta=G(P+\Delta)$, so $G=1$.
+
+Suppose $H_x=D\nabla f(x)$ exists. It is self-adjoint by symmetry of second derivatives. The function $u\mapsto f(u-h\nabla f(u))-R^2f(u)$ attains its global maximum at $x$, giving
+\begin{equation}\label{e:station}
+ \ip{g_+}{v-hH_xv}=R^2\ip gv\qquad(v\in\HH).
+\end{equation}
+If $G=1$, PL is tight at $x$. Differentiating $\norm{\nabla f}^2-2pf$ at its minimum yields $H_xg=pg$. Taking $v=g$ in \eqref{e:station} and using \eqref{e:end} gives $R\le|1-ph|$, contradicting the strict gap.
+
+If $G>1$, then $\tau=S$. Retaining the term in $D_\varepsilon$ from \eqref{e:potential} improves the right side of \eqref{e:distance} by at least
+\[
+ \lambda_1 A\int_{\tau/2}^{\tau} D_\varepsilon(s)B(s)^{-3}\,\dd s.
+\]
+This integral tends to zero by \eqref{e:end}. The functions $D_\varepsilon$ have a common Lipschitz bound by the speed constraint. Thus $D_\varepsilon(\tau)\to0$ and
+\[
+ 2\ip g{Y_*}-m\norm{Y_*}^2=\Lambda(\tau).
+\]
+In \eqref{e:cap} use $s=\tau$, $u=x+nY_*$. Passing to the limit, the last identity makes the upper bound exactly $2f(x)+2n\ip g{Y_*}+\ell n^2\norm{Y_*}^2$. This is the lower support in \eqref{e:taylor}. The convex function $f-\ell\norm{\cdot}^2/2$ coincides on $[x,u]$ with its affine support at $x$. Hence $H_xY_*=\ell Y_*$.
+
+Set $c_1=1-h\ell=(1+md)/n=R M(t)/M(z)>R$ by the critical equations. Taking $v=Y_*=-dg-g_+$ in \eqref{e:station} gives
+\[
+ (R^2-c_1d)\ip g{g_+}=(c_1-d)R^2G^2.
+\]
+But $|R^2-c_1d|<(c_1-d)R$ since $c_1>R>d$. This contradicts Cauchy--Schwarz and \eqref{e:end}. Finally, equality at $N$ steps forces equality at every step with positive initial value.
+\end{proof}
+
+\subsection{Smoothing at any fixed horizon}
+\begin{thm}\label{t:analytic}
+Even among real analytic functions on the plane with a unique minimizer, the supremum in \eqref{e:target} equals $\amp(h)^{2N}$. The same holds in the $C^\infty$ and $C^2$ classes. In the strict gap interval these suprema are unattained.
+\end{thm}
+Only the lower bound for $1<h<h_1$ remains to be proved.
+
+\head{Truncation}
+Keep the curve of Section~\ref{s:construction} up to $s_N$. Follow the tangent there for its remaining length $R^N/a$, and call the new endpoint $o$. Use the same lifting and envelope. All earlier supports persist by the same monotonicity argument. The slope $g_N+mZ_N$ also remains a support, since its component along the last line agrees with the right derivative of the lifted height and this height is convex on the line. It supports the earlier pieces by the original construction. The sector and earliest-contact arguments still apply. Thus \eqref{e:orbit} holds through step $N$ and PL holds everywhere.
+
+\begin{lem}\label{l:local}
+The truncated objective satisfies
+\[
+ p\norm{x-o}^2/2\le f(x)\le\norm{x-o}^2/2
+\]
+and is $p$-strongly convex on a neighborhood of $o$.
+\end{lem}
+\begin{proof}
+The bounds follow by taking the envelope of the lower bound in \eqref{e:emin} and testing $y=o$ in \eqref{e:moreau}. Consider the supporting plane at $(P_x,\psi(P_x))$ of slope $x-P_x+mP_x$. For $x=o$ the vertical difference from each lift up to time $s_N$ is at least
+\[
+ E_s+m\norm{Z(s)-o}^2/2
+ \ \ge\ \min\{1,1+m/a\}R^{2N}/(2a)>0.
+\]
+Both $P_x$ and $\psi(P_x)=f(x)-\norm{x-P_x}^2/2+m\norm{P_x}^2/2$ are continuous. Compactness keeps these differences positive for $x$ near $o$. All contact points in any representation of $(P_x,\psi(P_x))$ must therefore lie on the last segment $I$. The lifted height there is strictly convex, so the support can touch only one point. Hence locally
+\[
+ f(x)=\min_{y\in I}\left\{\tfrac a2\norm{y-o}^2+\tfrac12\norm{x-y}^2\right\}
+ =\tfrac p2\norm{x-o}^2+\tfrac{1+a}2
+ \operatorname{dist}\left((x+ao)/(1+a),I\right)^2 .
+\]
+The last term is convex.
+\end{proof}
+
+\head{Slack in the PL parameter}
+For fixed $\ell,h$, $\rate(p',\ell,h)\to\rate(p,\ell,h)$ as $p'\downarrow p$. To see this inside the gap, fix the parameter $v$ on the open short branch, or $z$ on the critical branch including its left endpoint. Recompute $h'$ for $p'$. By $\Phi_v>0$ at the critical root, the parameters and values vary continuously, with $h'\to h$. For every nonnegative $1$-smooth function, $\sqrt{2f}$ is $1$-Lipschitz by \eqref{e:taylor}, since
+\[
+ 2f(x+v)\le(\sqrt{2f(x)}+\norm v)^2 .
+\]
+Consequently the normalized amplitude of each test trajectory at one step is $1$-Lipschitz in $h$. Taking the supremum preserves this property and gives the assertion. Outside the gap, class inclusion and quadratics suffice.
+
+\head{Gaussian smoothing}
+Use $p'>p$ close enough that $h$ stays in the gap and form the truncated objective $F$ for $p'$. Let $Z$ be a standard Gaussian vector in the plane, and put $F_\sigma(x)=\mathbb E F(x+\sigma Z)$. This is real analytic. Indeed the Gaussian kernel extends to complex $x$ by using $\sum_i(x_i-y_i)^2$ in its exponent. On compact sets of such $x$ the quadratic bound of Lemma~\ref{l:local} gives an integrable majorant with Gaussian decay in $y$, so the integral is entire. Averaging retains the curvature and Lipschitz gradient bounds, and
+\begin{equation}\label{e:mollify}
+ |F_\sigma-F|\le\sigma^2,\qquad
+ \norm{\nabla F_\sigma-\nabla F}\le\sqrt{2}\sigma .
+\end{equation}
+These follow from \eqref{e:taylor}, zero mean and Cauchy--Schwarz.
+
+Coercivity ensures a minimum $m_\sigma\in[0,\sigma^2]$, and every minimizer tends to $o$ as $\sigma\downarrow0$. Choose $\delta>0$ so that $F$ is $p'$-strongly convex on the ball of radius $2\delta$ about $o$. For any two points in the ball of radius $\delta$, apply strong convexity to the translated points when $\norm{\sigma Z}<\delta$, and the global lower curvature otherwise. Averaging gives a local modulus at least
+\[
+ p'-(p'-\ell)\Pr(\norm{\sigma Z}\ge\delta)>p
+\]
+for small $\sigma$. This proves uniqueness of the minimizer and PL with parameter $p$ inside the smaller ball by testing its minimizer in the lower quadratic support. Outside the ball $F\ge p'\delta^2/2$. For small $\sigma$ uniformly there,
+\[
+ \norm{\nabla F_\sigma}\ge\sqrt{2p'F}-\sqrt{2}\sigma
+ \ge\sqrt{2p(F+\sigma^2)}\ge\sqrt{2p(F_\sigma-m_\sigma)} .
+\]
+For the middle inequality divide by $\sqrt F$ and use $\sqrt{p'}>\sqrt p$. Thus PL holds globally. At fixed $N$ the iterates and values converge to the prescribed ones by \eqref{e:mollify}. Taking first $\sigma\downarrow0$ and then $p'\downarrow p$ proves Theorem~\ref{t:analytic}.\hfill$\square$
+
+\subsection{One objective and an infinite trajectory}
+\begin{thm}\label{t:limit}
+For $0<h<2$, the trajectory converges to a global minimizer $o$. If the gradient has a Fr\'echet derivative at $o$, then for every $\varepsilon>0$ eventually
+\[
+ f(x_{j+1})\le(B_0^2+\varepsilon)f(x_j).
+\]
+This is sharp even for planar quadratics. In the gap interval, an objective attaining the bound step after step from a positive value must also have a gradient without a Fr\'echet derivative at its limit.
+\end{thm}
+\begin{proof}
+Take $q=\sqrt{1-ph(2-h)}<1$. As $f(x_{j+1})\le q^2f(x_j)$ and $\norm{x_{j+1}-x_j}\le h\sqrt{2f(x_j)}$, the trajectory has finite length. Its limit $o$ satisfies $f(o)=0$ and
+\[
+ \norm{x_j-o}^2\le 2h^2 f(x_j)/(1-q)^2 .
+\]
+Let $T=D\nabla f(o)$ and $B(v)=\ip{Tv}v$. This operator is self-adjoint, and integrating the first-order expansion of the gradient gives $2f(o+v)=B(v)+o(\norm v^2)$. Applying \eqref{e:taylor} along rays and passing to the limit yields
+\[
+ 0\le pB(v)\le\norm{Tv}^2\le B(v).
+\]
+By the spectral theorem the spectrum lies in $\{0\}\cup[p,1]$, so $B(v-hTv)\le B_0^2 B(v)$. For $v=x_j-o$ the next displacement equals $v-hTv+o(\norm v)$. Thus $f(x_{j+1})\le B_0^2 f(x_j)+o(\norm v^2)$, which gives the result by the distance bound. If an iterate reaches $o$ the assertion is immediate. Curvatures $p$ and $1$ prove sharpness, and the final assertion follows by the strict gap.
+\end{proof}
+
+For example, at $p=1/2,\ h=4/3,\ \ell=-1$ each fixed horizon admits an analytic example arbitrarily close to the factor $0.182561539\ldots$ per step in geometric mean. Along any one such trajectory the limiting upper bound for successive ratios is $1/9$.

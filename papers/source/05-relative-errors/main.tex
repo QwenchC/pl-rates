@@ -1,0 +1,77 @@
+% !TeX program = pdflatex
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[a4paper,top=25mm,bottom=25mm,left=27mm,right=27mm,headheight=15pt,headsep=8mm]{geometry}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{lmodern,amssymb}
+\usepackage{microtype,booktabs,graphicx,enumitem,fancyhdr,titlesec}
+\DisableLigatures[-]{encoding = T1, family = lmtt}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage[pdfencoding=auto,colorlinks,bookmarksnumbered=true]{hyperref}
+\definecolor{ink}{HTML}{172F46}
+\definecolor{jade}{HTML}{006D67}
+\definecolor{slate}{HTML}{4C6575}
+\definecolor{redclay}{HTML}{B44924}
+\definecolor{grid}{HTML}{CBD8DE}
+\definecolor{mint}{HTML}{E7F4F0}
+\input{metadata}
+\input{article-style}
+\theoremstyle{plain}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{definition}
+\newtheorem{rem}[thm]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Ccal}{\mathcal C}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\hh}{\tfrac12}
+\newcommand{\rate}{\mathcal R}
+\newcommand{\amp}{\mathcal A}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Nrm}{\mathsf N}
+\newcommand{\PL}{\mathrm{PL}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv\kern.17em#1}}
+\newcommand{\head}[1]{\par\smallskip\noindent\textbf{\color{ink}#1.}\enspace}
+\numberwithin{equation}{section}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ds}{\displaystyle}
+\newcommand{\eqq}[1]{\textup{(\ref{#1})}}
+\newcommand{\ve}{\varepsilon}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\tb}{\textbf}
+\newcommand{\X}{\mathcal X}
+\newcommand{\ang}{\vartheta}
+\newcommand{\vl}{\lambda}
+\newcommand{\bs}{\bar s}
+\newcommand{\bB}{B_\star}
+\newcommand{\Bcal}{\mathcal B}
+\newcommand{\fG}{\mathcal F}
+\newcommand{\ttn}{\widetilde n}
+\newcommand{\gstar}{g_\star}
+\input{rxfig}
+
+\begin{document}
+\PaperOpening
+\input{sections/01-introduction}
+\input{sections/02-an-exact-scalar-reduction}
+\input{sections/03-direct-formulas-for-the-intermediate-branch}
+\input{sections/04-optimal-tuning-and-prescribed-angles}
+\input{sections/05-regularity-and-varying-the-step}
+\input{sections/06-line-search-and-the-equality-criterion}
+\input{sections/07-a-uniform-threshold}
+\input{sections/08-the-value-of-one-oracle-call}
+\input{sections/09-unit-pl-constant}
+\input{sections/10-certified-step-selection}
+\input{sections/11-discussion}
+\input{sections/12-verification-and-computational-scope}
+
+\input{disclosure}
+\input{references}
+\end{document}

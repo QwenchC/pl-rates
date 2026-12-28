@@ -1,0 +1,15 @@
+\section{Discussion}\label{part:discussion}
+\subsection{The effect of the information budget}
+For fixed $N$ the deterministic solution has a local analytic description. Its leading correction can be removed by randomizing over preassigned tables, and only one table needs to be executed on each run. This is a statement about the support size of a distribution. Producing an arbitrary distribution from a fair coin and computing its optimal weights are separate tasks.
+
+At two calls one can measure the cost of limiting the seed support. From \eqref{ra:mainrate} and \eqref{ra:separate} the loss in going from three seed values to two is
+$(C_2-C_3)p^{5/3}+O(p^2)$. It is smaller in order than the loss in going from a randomized method to a deterministic one. A fair bit can therefore beat every deterministic method and still fail to attain the best randomized coefficient.
+
+\subsection{Two different error thresholds}
+At $\ve=c p^{2/3}$ the additional cost relative to exact randomized readings is
+\[
+ V(p,\ve)-V(p,0)=p^{5/3}\big(\HH(c)-\HH(0)\big)+o(p^{5/3}).
+\]
+The initial affine interval determines this cost explicitly for bounded $c$ below $c_*$. By contrast, when $\ve=b\sqrt p$ with $b>0$, the argument of $\HH$ tends to infinity. The asymptotic slope $\calL$ then determines the comparison with deterministic exact queries through $2m-b\calL$. The end of the affine interval and the change of sign in that comparison concern different reference algorithms.
+
+The asymptotic results fix $N$ before taking the limit. They do not supply a threshold uniform over growing budgets. At two calls they leave the next coefficient, the sign at the critical limiting comparison, and the full finite-$p$ randomized optimum open. Theorem~\ref{finite} provides a separate guarantee where explicit arithmetic tolerances are needed.

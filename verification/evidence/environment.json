@@ -1,0 +1,61 @@
+{
+  "toolchain": "leanprover/lean4:v4.34.0-rc2",
+  "lean": "Lean (version 4.34.0-rc2, x86_64-unknown-linux-gnu, commit 6a10ac8c22beadecabdbb0919c2b50214762f91d, Release)",
+  "lake": "Lake version 5.0.0-src+6a10ac8 (Lean version 4.34.0-rc2)",
+  "packages": {
+    "Cli": {
+      "revision": "ab3a82db9fea14cf0fd7f5a2de650f4b534640af",
+      "tracked_files_clean": true
+    },
+    "LeanSearchClient": {
+      "revision": "ba67e212be1197b84c1f1f6299488a10a3002713",
+      "tracked_files_clean": true
+    },
+    "Qq": {
+      "revision": "507746ab8f4b643ccdacb2ec4cdb5853fa9f8ab3",
+      "tracked_files_clean": true
+    },
+    "aesop": {
+      "revision": "18889deb9e83ea7420ef51c160d6f88552e744e3",
+      "tracked_files_clean": true
+    },
+    "batteries": {
+      "revision": "4cac2177c37f5530c4da76aa8e4307f3fc9e4dcb",
+      "tracked_files_clean": true
+    },
+    "importGraph": {
+      "revision": "d8823026ac7ef130c253089d95685f9877b95323",
+      "tracked_files_clean": true
+    },
+    "mathlib": {
+      "revision": "15fe1e4eb92a37c66db923a0fa96596d7b504a35",
+      "tracked_files_clean": true
+    },
+    "plausible": {
+      "revision": "d9598f07b1bc701f1e3aae163d2681c1fd978793",
+      "tracked_files_clean": true
+    },
+    "proofwidgets": {
+      "revision": "a8acbfd87375ff4abe14ce09db5b7664d383bc7f",
+      "tracked_files_clean": true
+    }
+  },
+  "manifest_sha256": "c96611fc4b669cdf36b64200b4f5e7183cc460fc725915697c99447633a10777",
+  "local_sha256": {
+    "bin/lean": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+    "bin/leanchecker": "ccef1bfe9bfeecea65137d94a69033c1a89f360711f50fa3178e7ba3e696fcbe",
+    "bin/lake": "6f53827dab18010d6c690d14c8401cacabc1db958edb3552a877ed4cf1dd995d",
+    "src/lean/LeanChecker.lean": "2d18ec111d73c536b0bdee2533556bb9548c349f386797d3d3837b1f84d55dae",
+    "src/lean/Lean/Replay.lean": "c434b5b2bc5047ca58d4a095fcf1d9935d413c788ae98a4f21948e6a95ca3fb0"
+  },
+  "prebuilt_paths": [
+    "LeanSearchClient",
+    "Qq",
+    "aesop",
+    "batteries",
+    "importGraph",
+    "mathlib",
+    "plausible",
+    "proofwidgets"
+  ]
+}

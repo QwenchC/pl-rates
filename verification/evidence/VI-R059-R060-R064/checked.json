@@ -1,0 +1,22 @@
+{
+  "archive_sha256": "be7658a9cc472c362d2980e44ef6acc7a8bcd0516af9b80d339247699ad72c6d",
+  "members": 9,
+  "python_certificates": {
+    "R059": {
+      "cases": 15,
+      "matches_all_json_fields": true,
+      "archived_sha256": "a209c1df9c13b21e6d150b57606ae0f087a5aed53592f4b95c01ea7ad8b850fe"
+    },
+    "R060": {
+      "cases": 15,
+      "matches_all_json_fields": true,
+      "archived_sha256": "4c452749630ca6e33b7ea10cf8eeef0645865a88c3b90aee41eee12f6ed3c181"
+    },
+    "R064": {
+      "cases": 13,
+      "matches_all_json_fields": true,
+      "archived_sha256": "e4ba042a03d9a49256ad87947f69955e41e2c436c2db4186b05afbbde49ceff7"
+    }
+  },
+  "R064_lean_input_crosscheck": 6
+}

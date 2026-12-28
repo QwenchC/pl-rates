@@ -1,0 +1,112 @@
+\section{Solving the scalar equations}\label{s:calculus}
+
+\subsection{Existence, uniqueness and the endpoint equations}
+Set $C=n^2+(v+mz)^2$. Direct differentiation of both cases in \eqref{e:Phi} gives
+\begin{align}
+ \Phi_v&=\frac{(1+1/a)v^2+2bvz+bmz^2-bn}{(b+v^2)C},\notag\\
+ \Phi_z&=-\frac{z^2}{a(1+z^2)(b+z^2)}-\frac nC<0.\label{e:phider}
+\end{align}
+The numerator of $\Phi_v$ increases strictly for $v>0$. For $z>0$, $\Phi(z,z)<0$. When $m\ne0$ this follows by comparing $z$ with $(1+m)z/n$, and when $m=0$ it follows by substitution. At $z=0$, $\Phi(0,0)=0$ and the derivative in $v$ is negative at zero. In all cases $\Phi(v,z)$ has a strictly positive limit as $v\to\infty$. For $m\ne0$, the numerator in \eqref{e:Phi} tends to
+\[
+ K(\pi/2-\arctan(z/K))-(\pi/2-\arctan z).
+\]
+Its sign is the sign of $m$, by strict increase of the first term in $K$. For $m=0$ use $J'(v)=2v^2/(1+v^2)^2$. Hence the desired root exists and is unique, $\Phi_v>0$ there, and $v'=-\Phi_z/\Phi_v>0$. In particular the root is continuously differentiable up to the right endpoint at $z=0$.
+
+At the root, $\alpha=\arctan t$ for either value of $m$, and $t>z$ because $\alpha$ exceeds $\arctan z$. For $d=D(z)$ the quantities in \eqref{e:stopA} are
+\[
+ P=\rho,\qquad W=z\rho,\qquad \Delta=0,\qquad R=\rho .
+\]
+For $m\ne0$ this follows directly from \eqref{e:coord} and $1+mD=n\rho M(t)/M(z)$. To check $m=0$, note that $\rho=M(z)/M(v)$ and $\alpha=\arctan v$. Integrating \eqref{e:T} gives the endpoint coordinates in the fixed axes
+\begin{equation}\label{e:integral0}
+ Z_e=-\frac{1-\rho^2}{2aM(z)},\qquad
+ Z_u=\frac{M(z)}{2a}\{J(v)-J(z)\}.
+\end{equation}
+For example $\cos\beta=w/M(z)$, and with $s'=B/w$ the change of variables in the second integral gives $\sin\beta\,\dd s=M(z)s'^2\dd s'/(a(1+s'^2)^2)$. Substitution of \eqref{e:Phi} and \eqref{e:D} proves both coordinates of \eqref{e:stopA}.
+
+\subsection{The short arc and straight continuation}
+At $z=0$ the requirement $W=0$ yields exactly \eqref{e:short}. Use \eqref{e:coord} for $m\ne0$ and \eqref{e:integral0} for $m=0$. If $0<v\le v(0)$, the following comparisons hold,
+\[
+ \begin{array}{ll}
+ \arctan v<\alpha\le\arctan(v/n),&m>0,\\
+ \arctan(v/n)\le\alpha<\arctan v,&m<0 .
+ \end{array}
+\]
+Indeed $\alpha_v-1/(1+v^2)$ has the sign of $m$ at $v>0$, and $\Phi(v,0)\le0$. These give $0<P_{\rm s}\le\rho$. For $m=0$ positivity follows from $J(v)>0$ and the upper bound from $\Phi(v,0)\le0$. Equality at the upper bound occurs exactly at $v(0)$, where $d_{\rm s}=D(0)$.
+
+For $m\ne0$,
+\[
+ \frac{\dd}{\dd v}\frac{\rho v}{\sin\alpha}
+ =\frac{\rho b}{b+v^2}\frac{\sin\alpha-v\cos\alpha}{\sin^2\alpha}.
+\]
+Thus $d_{\rm s}'>0$. For $m=0$ the derivative is $J(v)/(2av^2)>0$. As $v\downarrow0$, $\alpha/v\to1$, which also gives $P_{\rm s}\to0$. Differentiation of \eqref{e:short}, with $\rho'=-v\rho/(b+v^2)$ and $\alpha'=b/(b+v^2)$, gives in both cases
+\begin{equation}\label{e:sslope}
+ \frac{\dd r_{\rm s}}{\dd d_{\rm s}}=-p\cos\alpha .
+\end{equation}
+In particular, $D(0)>0$. The short branch decreases strictly and its slope increases strictly from $-p$.
+
+\subsection{Monotonicity of the critical step}
+All quantities in this subsection are evaluated at $v=v(z)$. Define
+\[
+ \Sigma=b(v+z)(1+z^2)-\frac{vz}{a}\big(v+(2m-1)z\big),\qquad
+ \mathcal D=(b+v^2)(b+z^2)(1+z^2)C.
+\]
+Logarithmic differentiation of $r$ and, for $m\ne0$, of $1+mD$, followed by substitution of $\Phi_v v'=-\Phi_z$, gives
+\begin{equation}\label{e:dd}
+ \Phi_v\frac{r'}r=\frac{n(zt-1)\Sigma}{\mathcal D},\qquad
+ \Phi_v\frac{D'}{1+mD}=\frac{(1/p+z^2)\Sigma}{\mathcal D}.
+\end{equation}
+For clarity, the two starting expressions for this reduction are
+\[
+ \frac{r'}r=\frac{z}{b+z^2}-\frac{vv'}{b+v^2},\qquad
+ \frac{mD'}{1+mD}=\frac{r'}r+\frac{(v+mz)(v'+m)}C-\frac z{1+z^2}.
+\]
+At $m=0$ differentiate the second line of \eqref{e:D} directly using
+\[
+ D'=\frac{-z}{a(1+z^2)^2}+\frac{vv'}{a(1+v^2)^2}
+ +\frac{v+zv'}{1+v^2}-\frac{2vv'(zv-1)}{(1+v^2)^2}.
+\]
+This gives the same second identity in \eqref{e:dd} without division by zero.
+
+The sign of $\Sigma$ is the key issue. Put $\phi=\alpha-\arctan z$. Then $\phi,\phi/K$ both lie in $(0,\pi/2)$. For $m\ne0$, subtract the cotangents given by the angle differences,
+\begin{align}
+ \frac{\cot(\phi/K)}K-\cot\phi
+ &=\frac{b+zv}{b(v-z)}-\frac{n+z(v+mz)}{v+(2m-1)z}\notag\\
+ &=\frac{m\Sigma}{b(v-z)(v+(2m-1)z)}.\label{e:sigma}
+\end{align}
+The last factor in the denominator equals $n(t-z)>0$. Since $x\cot x$ decreases strictly on $(0,\pi/2)$, the left side has the sign of $K-1$, hence of $m$. At $m=0$, expanding $\sin\phi\cos\phi$ and using \eqref{e:Phi} yields
+\[
+ \frac{a\Sigma}{(1+v^2)(1+z^2)}=\frac{\phi-\sin\phi\cos\phi}{2}>0.
+\]
+Thus $\Sigma>0$, so $D'>0$. The resulting slope is
+\begin{equation}\label{e:slope}
+ \frac{\dd r}{\dd D}=\frac{M(z)}{M(t)}\frac{zt-1}{1/p+z^2}\in(-p,1).
+\end{equation}
+For its lower bound use $t>z$ and $zt\ge0$. For the upper bound use $t<M(t)$ and $zM(z)<1+z^2$.
+
+This slope increases strictly. Indeed
+\[
+ t'=\frac{m\Phi_v-\Phi_z}{n\Phi_v}>0,\qquad
+ m\Phi_v-\Phi_z=\frac b{b+v^2}+\frac{z^2}{a(1+z^2)(b+z^2)} .
+\]
+Treating $z,t$ as independent in \eqref{e:slope}, the derivative in $t$ is positive since $z+t>0$. The derivative in $z$ has numerator
+$(t+z)(1+z^2)+(t-z+2tz^2)/a>0$ after multiplication by the positive denominator $M(t)M(z)(1/p+z^2)^2$. At $z=0$ the slope is $-p/M(t)$, precisely \eqref{e:sslope} at the join.
+
+\subsection{Limit and optimal step}
+For fixed $q>0$ with $1+mq>0$, expansion of $\arctan u=\pi/2-\arctan(1/u)$ as $u\to+\infty$ gives
+\begin{equation}\label{e:ray}
+ \lim_{z\to\infty}z\Phi(z/q,z)
+ =\frac{1-(1+a-m)q-Aq^2}{a(1+mq)} .
+\end{equation}
+For example, at $m=0$ the two terms give $(1-q)/a$ and $-q(1+q)$. For $m\ne0$, before simplification the expression is $(-1+b(1-q)+nq/(1+mq))/m$.
+The numerator in \eqref{e:ray} has a unique positive root $q_\infty<1$, with $1/q_\infty=1+a-m+Aq_\infty>-m$. Choose $q$ on both sides, arbitrarily close to $q_\infty$. The signs in \eqref{e:ray} and uniqueness of $v(z)>z$ squeeze $z/v(z)$ to $q_\infty$. It follows that $r(z)\to q_\infty$, and \eqref{e:D} gives $D(z)\to q_\infty$ in both cases.
+
+Consequently $0<D(0)<q_\infty<1$. All stopping conditions are valid throughout the intermediate interval. Proposition~\ref{p:compare} proves its upper bound. By continuity in $h$ for each fixed objective and point, the upper bound at $h_1$ follows too. For $d\ge q_\infty$ apply \eqref{e:taylor} at $y=x-h_1 g(x)$ to obtain
+\[
+ f(x-(1+d)g(x))\le
+ \left(\sqrt{f(y)}+(d-q_\infty)\sqrt{f(x)}\right)^2\le d^2 f(x).
+\]
+This proof remains valid when $m<0$ and $1+md\le0$. Quadratics realize the outer bounds.
+
+Between $1$ and $h_1$ the amplitude joins $1-p$ to $h_1-1$, with strictly increasing slope in $(-p,1)$. Comparing with the two endpoint lines gives the strict gap in Theorem~\ref{t:best}. The other branches fit with nondecreasing slopes, so the amplitude is convex on $\R$. Its square is strictly convex, since no interval of constant amplitude occurs. As $zt$ increases from zero to infinity, the sign in \eqref{e:slope} changes exactly once. At that point $zt=1$, giving \eqref{e:star}. For $m=0$, $v=1/z$ there, and substitution into \eqref{e:Phi} yields \eqref{e:cvx}. For $m=1/2$, the boundary equation reads $Aq(1+q)=1$. Since $A(1-p)(2-p)>1$, the stated inequality $h_1<2-p$ follows.
+
+For the remaining endpoint $\ell=p$ use the direct argument in Appendix~\ref{a:strong}. We now establish the lower bounds on the intermediate interval.
