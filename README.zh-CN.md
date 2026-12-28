@@ -1,8 +1,8 @@
 # 全局 Polyak–Łojasiewicz 不等式下的精确最坏速率
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25726065.svg)](https://doi.org/10.5281/zenodo.25726065)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25726065.svg)](https://zenodo.org/records/25726065)
 
-**整套成果（所有版本）** [10.5281/zenodo.25726065](https://doi.org/10.5281/zenodo.25726065) · **引用 v1.0.1** [10.5281/zenodo.25726066](https://doi.org/10.5281/zenodo.25726066)
+**整套成果（所有版本）** [10.5281/zenodo.25726065](https://doi.org/10.5281/zenodo.25726065) · **引用 v1.0.1** [10.5281/zenodo.25726066](https://doi.org/10.5281/zenodo.25726066) · [Zenodo 归档](https://zenodo.org/records/25726066)
 
 **Qinqi Sun** · 六篇研究稿 · [English](README.md) · [研究过程与 AI 披露](DISCLOSURE.md)
 

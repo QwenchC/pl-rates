@@ -1,8 +1,8 @@
 # Sharp rates under the global Polyak–Łojasiewicz inequality
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25726065.svg)](https://doi.org/10.5281/zenodo.25726065)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25726065.svg)](https://zenodo.org/records/25726065)
 
-**Cite the collection** [10.5281/zenodo.25726065](https://doi.org/10.5281/zenodo.25726065) · **Cite v1.0.1** [10.5281/zenodo.25726066](https://doi.org/10.5281/zenodo.25726066)
+**Cite the collection** [10.5281/zenodo.25726065](https://doi.org/10.5281/zenodo.25726065) · **Cite v1.0.1** [10.5281/zenodo.25726066](https://doi.org/10.5281/zenodo.25726066) · [Zenodo archive](https://zenodo.org/records/25726066)
 
 **Qinqi Sun** · Six working papers · [中文导读](README.zh-CN.md) · [Research disclosure](DISCLOSURE.md)
 
