@@ -1,5 +1,9 @@
 # Sharp rates under the global Polyak–Łojasiewicz inequality
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25726065.svg)](https://doi.org/10.5281/zenodo.25726065)
+
+**Cite the collection** [10.5281/zenodo.25726065](https://doi.org/10.5281/zenodo.25726065) · **Cite v1.0.1** [10.5281/zenodo.25726066](https://doi.org/10.5281/zenodo.25726066)
+
 **Qinqi Sun** · Six working papers · [中文导读](README.zh-CN.md) · [Research disclosure](DISCLOSURE.md)
 
 [Read Paper I](papers/pdf/01-gradient-descent.pdf) · [Inspect the main theorem](verification/formal/Family/Global.lean#L73) · [Check the evidence](verification/REPRODUCE.md)
