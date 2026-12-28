@@ -10,3 +10,17 @@ keywords:
   - performance estimation
   - Lean 4
   - formal verification
+type: software
+version: "1.0.1"
+repository-code: "https://github.com/QwenchC/pl-rates"
+license: Apache-2.0
+abstract: >-
+  This collection includes six working papers and their Lean 4 proofs on sharp rates
+  under the global Polyak–Łojasiewicz inequality. The first paper addresses the
+  intermediate-step question for gradient descent. Subsequent papers treat
+  interpolation, two adaptive queries, proximal gradient methods, relative errors
+  and randomized methods with fixed query budgets. The archive includes 4,210
+  local Lean modules, replay evidence, manuscript corrections and AI disclosures.
+  Software and formal proofs are licensed under Apache-2.0. Papers and written
+  materials are licensed separately under CC BY 4.0. Third-party notices apply.
+  Independent human review is pending.
