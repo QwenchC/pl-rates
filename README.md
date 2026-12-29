@@ -1,5 +1,7 @@
 # Sharp rates under the global Polyak–Łojasiewicz inequality
 
+**[Explore the website](https://qwenchc.github.io/pl-rates/?lang=en)** · [Research story](https://qwenchc.github.io/pl-rates/story.html?lang=en) · [中文网站](https://qwenchc.github.io/pl-rates/) · [Bilingual PDF](https://qwenchc.github.io/pl-rates/article.pdf)
+
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25726065.svg)](https://zenodo.org/records/25726065)
 
 **Cite the collection** [10.5281/zenodo.25726065](https://doi.org/10.5281/zenodo.25726065) · **Cite v1.0.1** [10.5281/zenodo.25726066](https://doi.org/10.5281/zenodo.25726066) · [Zenodo archive](https://zenodo.org/records/25726066)
